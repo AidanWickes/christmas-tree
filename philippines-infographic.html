@@ -1,0 +1,2187 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Christmas in the Philippines — Version 50</title>
+<style>html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#061426;font-family:Arial,sans-serif}canvas{display:block}
+#intro{position:fixed;z-index:5;left:14px;top:14px;width:min(320px,calc(100vw - 28px));color:#fff;pointer-events:none}
+#intro h1{font-size:21px;margin:0 0 7px}
+#ui{position:fixed;z-index:5;left:14px;top:50%;width:min(240px,calc(100vw - 14px));max-height:calc(100vh - 24px);box-sizing:border-box;padding:0;color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;transform:translate3d(0,-50%,0);transition:transform .42s cubic-bezier(.22,.8,.24,1);will-change:transform;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+#ui.is-collapsed{transform:translate3d(calc(-100% + 46px),-50%,0)}
+#uiContent{min-width:0}
+.sub{font-size:13px;line-height:1.4;color:#dcecff}
+.actions{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:0}
+#ui .actions button{width:100%;min-height:38px;text-align:left}
+#ui .ui-expander{position:relative;display:grid;place-items:center;width:42px;height:34px;min-width:42px;min-height:34px;margin:0 0 3px auto;padding:0;border:0;border-radius:0;background:transparent!important;color:#fff!important;font-size:28px;line-height:1;box-shadow:none!important;cursor:pointer;touch-action:manipulation}
+#ui .ui-expander span{display:block;transform:rotate(180deg);transition:transform .32s ease}
+#ui.is-collapsed .ui-expander span{transform:rotate(0deg)}
+#ui .ui-expander:focus-visible{outline:2px solid #fff;outline-offset:1px}button{border:0;border-radius:10px;padding:9px 12px;font-weight:700;background:#ffd447;color:#242000;cursor:pointer}#status{position:fixed;z-index:20;inset:0;display:grid;place-items:center;color:#fff;background:#061426;font-size:18px}.hint{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;color:#fff;background:#0008;padding:7px 12px;border-radius:999px;font-size:12px;white-space:nowrap}#factLayer{position:fixed;inset:0;pointer-events:none;z-index:7}.fact-card{position:absolute;width:460px;padding:18px 24px 20px;background:rgba(255,255,255,.97);color:#10213a;border:5px solid #e2aa00;border-radius:20px;box-shadow:0 12px 34px #0008;font-size:24px;line-height:1.4;transform:translate(28px,-50%) scale(.72);transform-origin:left center;display:none;pointer-events:auto;z-index:9}.fact-card:before{content:"";position:absolute;left:-27px;top:50%;margin-top:-16px;border-width:16px 27px 16px 0;border-style:solid;border-color:transparent #e2aa00 transparent transparent}.popup-header{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 9px}.popup-header strong{display:block;flex:1;min-width:0;margin:0;color:#b11d3c;font-size:27px;line-height:1.15}.present-fact .popup-header{margin:0 0 7px;text-align:left}.present-fact .popup-header strong{font-size:17px;line-height:1.2;color:#a51e3b}.present-fact{position:absolute;display:none;width:280px;max-width:calc(100vw - 36px);padding:12px 16px 13px;background:rgba(255,255,255,.97);color:#17243a;border:3px solid #f3d36a;border-radius:15px;box-shadow:0 8px 28px #0009;font-size:14px;line-height:1.4;text-align:center;transform:translate(-50%,-112%);z-index:9;pointer-events:auto}.popup-close{position:relative;inset:auto;display:grid;place-items:center;flex:0 0 44px;box-sizing:border-box;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px;padding:0;border:2px solid #d9a52a;border-radius:10px;background:#fff;color:#9e1838;font:700 27px/1 Arial,sans-serif;box-shadow:0 2px 8px #0002;cursor:pointer;z-index:3;touch-action:manipulation;pointer-events:auto}.fact-card .popup-close{flex-basis:61.12px;width:61.12px;height:61.12px;min-width:61.12px;min-height:61.12px;max-width:61.12px;max-height:61.12px;font-size:37px}.present-fact .popup-close{flex-basis:44px;width:44px;height:44px;min-width:44px;min-height:44px;max-width:44px;max-height:44px}.popup-close:hover{background:#fff7df}.popup-close:focus-visible{outline:3px solid #1769aa;outline-offset:2px}.present-fact:after{content:"";position:absolute;left:50%;bottom:-13px;transform:translateX(-50%);border-width:13px 11px 0;border-style:solid;border-color:#f3d36a transparent transparent transparent} .regen-metrics{margin-top:8px;color:#b7cde1;font-size:10px;line-height:1.35;max-height:3.6em;overflow:hidden;overflow-wrap:anywhere;opacity:.82}</style></head><body>
+<div id="status">Loading the Christmas scene…</div><div id="intro"><h1>🎄 Christmas in the Philippines</h1><div class="sub">Facts appear beside the ornaments in 3D. Click a bauble to show or hide its label, open a present for a Christmas fact and three tambourine strikes, or hold the train to sound its horn. Click the snowman to dance.</div></div><div id="ui"><button id="uiExpander" class="ui-expander" type="button" aria-controls="uiContent" aria-expanded="true" aria-label="Collapse controls"><span aria-hidden="true">&gt;</span></button><div id="uiContent"><div class="actions"><button id="snowBtn">Toggle snow</button><button id="fireBtn">Fireworks</button><button id="resetBtn">Reset view</button><button id="routeBtn">Regenerate</button></div><div id="regenMetrics" class="regen-metrics" aria-live="polite">Regeneration timings appear here after you regenerate.</div><div id="liveMetrics" class="regen-metrics" aria-live="polite">FPS: measuring · adaptive rendering enabled</div></div></div><div id="factLayer"></div><div class="hint">Drag to orbit • Scroll to zoom • Click decorations</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script><script>(function(){const status=document.getElementById('status');const uiPanel=document.getElementById('ui'),uiExpander=document.getElementById('uiExpander');uiExpander.addEventListener('click',()=>{const collapsed=uiPanel.classList.toggle('is-collapsed');uiExpander.setAttribute('aria-expanded',String(!collapsed));uiExpander.setAttribute('aria-label',collapsed?'Expand controls':'Collapse controls')});if(!window.THREE){status.innerHTML='Three.js could not load.<br><small>Connect to the internet and refresh.</small>';return}try{
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x061426);scene.fog=new THREE.Fog(0x061426,34,94);const camera=new THREE.PerspectiveCamera(52,innerWidth/innerHeight,.1,200);const renderer=new THREE.WebGLRenderer({antialias:true});
+// Small, procedural sound effects are created only after a user gesture so
+// browser autoplay policies are respected. One shared Web Audio bus serves both.
+let sceneAudioContext=null,sceneAudioBus=null,trainHornVoice=null;
+const presentJingleVoices=new Map();let hornTargets=[];
+const TAMBOURINE_AUDIO_URL='https://cdn.pixabay.com/download/audio/2025/01/27/audio_822ea58617.mp3?filename=u_eqoypbrzpc-tamp-293503.mp3';
+function getSceneAudioContext(){
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!AudioContextClass)return null;
+  if(!sceneAudioContext){
+    sceneAudioContext=new AudioContextClass();
+    const compressor=sceneAudioContext.createDynamicsCompressor();
+    compressor.threshold.value=-14;compressor.knee.value=18;compressor.ratio.value=3.4;compressor.attack.value=.004;compressor.release.value=.2;
+    sceneAudioBus=sceneAudioContext.createGain();sceneAudioBus.gain.value=.78;sceneAudioBus.connect(compressor);compressor.connect(sceneAudioContext.destination);
+  }
+  if(sceneAudioContext.state==='suspended')sceneAudioContext.resume().catch(()=>{});
+  return sceneAudioContext;
+}
+function beginTrainHornSound(){
+  const ctx=getSceneAudioContext();if(!ctx||trainHornVoice)return;
+  const now=ctx.currentTime,filter=ctx.createBiquadFilter(),envelope=ctx.createGain();
+  filter.type='lowpass';filter.frequency.setValueAtTime(1780,now);filter.Q.value=.62;filter.connect(envelope);envelope.connect(sceneAudioBus);
+  envelope.gain.setValueAtTime(.0001,now);envelope.gain.exponentialRampToValueAtTime(.44,now+.12);
+  const oscillators=[],gains=[];
+  // Slightly brighter, louder layered steam-horn chord, retaining a rounded brass character.
+  [[220,0,.18],[277.18,-5,.135],[329.63,4,.105]].forEach(([frequency,detune,level])=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(frequency,now);osc.detune.setValueAtTime(detune,now);gain.gain.value=level;osc.connect(gain);gain.connect(filter);osc.start(now);oscillators.push(osc);gains.push(gain);
+  });
+  const vibrato=ctx.createOscillator(),vibratoGain=ctx.createGain();vibrato.frequency.value=5.3;vibratoGain.gain.value=1.7;vibrato.connect(vibratoGain);oscillators.forEach(o=>vibratoGain.connect(o.detune));vibrato.start(now);
+  trainHornVoice={filter,envelope,oscillators,vibrato,gains};
+}
+function stopTrainHornSound(){
+  const voice=trainHornVoice;if(!voice)return;trainHornVoice=null;
+  const ctx=sceneAudioContext,now=ctx?ctx.currentTime:0;
+  if(ctx){voice.envelope.gain.cancelScheduledValues(now);voice.envelope.gain.setTargetAtTime(.0001,now,.045);}
+  const stopAt=now+.22;voice.oscillators.forEach(o=>{try{o.stop(stopAt)}catch(_){}});voice.vibrato.stop(stopAt);
+  setTimeout(()=>{voice.oscillators.forEach(o=>{try{o.disconnect()}catch(_){}});voice.vibrato.disconnect();voice.gains.forEach(g=>g.disconnect());voice.filter.disconnect();voice.envelope.disconnect();},260);
+}
+// Play the supplied Pixabay recording three times per opening.
+// Separate HTMLAudioElement instances avoid restarting a clip that is still playing.
+function playPresentTambourine(present){
+  if(presentJingleVoices.has(present))return;
+  const voice={timers:[],audios:[],cancelled:false};presentJingleVoices.set(present,voice);
+  [0,360,720].forEach(delay=>{
+    const launch=()=>{
+      if(voice.cancelled||presentJingleVoices.get(present)!==voice)return;
+      const audio=new Audio(TAMBOURINE_AUDIO_URL);audio.preload='auto';audio.volume=.82;voice.audios.push(audio);
+      const cleanup=()=>{const i=voice.audios.indexOf(audio);if(i>=0)voice.audios.splice(i,1);};
+      audio.addEventListener('ended',cleanup,{once:true});audio.addEventListener('error',cleanup,{once:true});
+      const result=audio.play();if(result&&typeof result.catch==='function')result.catch(()=>cleanup());
+    };
+    if(delay===0)launch();else voice.timers.push(setTimeout(launch,delay));
+  });
+  // Release the per-present state after the third clip has had time to finish.
+  voice.timers.push(setTimeout(()=>{if(presentJingleVoices.get(present)===voice)presentJingleVoices.delete(present);},4200));
+}
+function stopPresentTambourine(present){
+  const voice=presentJingleVoices.get(present);if(!voice)return;presentJingleVoices.delete(present);voice.cancelled=true;
+  voice.timers.forEach(clearTimeout);voice.audios.forEach(audio=>{try{audio.pause();audio.currentTime=0;}catch(_){}});voice.audios.length=0;
+}
+function stopAllPresentTambourines(){for(const present of Array.from(presentJingleVoices.keys()))stopPresentTambourine(present);}
+function setPresentJingleState(present,isOpen){if(isOpen)playPresentTambourine(present);else stopPresentTambourine(present);}
+function beginTrainHornFromPointer(event){
+  if(event.button!==0)return;
+  // Honour normal scene occlusion: only the closest visible hit can activate the horn.
+  hornMouse.set(event.clientX/innerWidth*2-1,-event.clientY/innerHeight*2+1);hornRaycaster.setFromCamera(hornMouse,camera);
+  if(!hornTargets.length)return;
+  const hits=hornRaycaster.intersectObjects(hornTargets,true);if(hits.length)beginTrainHornSound();
+}
+// Adaptive internal resolution keeps the scene responsive on lower-end GPUs.
+const renderQuality={min:Math.min(devicePixelRatio,.85),max:Math.min(devicePixelRatio,1.35),scale:Math.min(devicePixelRatio,1.15),sampleTime:0,sampleFrames:0,sampleTotal:0,slowWindows:0};renderer.setPixelRatio(renderQuality.scale);renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;document.body.appendChild(renderer.domElement);
+const hornRaycaster=new THREE.Raycaster(),hornMouse=new THREE.Vector2();let yaw=0,pitch=.02,dist=23,drag=false,px=0,py=0,moved=false,lastDrawCalls=0,lastTriangles=0;const target=new THREE.Vector3(0,5,0);
+function updateAdaptiveResolution(dt){renderQuality.sampleTime+=dt;renderQuality.sampleTotal+=dt;renderQuality.sampleFrames++;if(renderQuality.sampleTime<1)return;const avg=renderQuality.sampleFrames?renderQuality.sampleTotal/renderQuality.sampleFrames:1/60,fps=renderQuality.sampleTotal>0?renderQuality.sampleFrames/renderQuality.sampleTotal:0;renderQuality.sampleTime=0;renderQuality.sampleFrames=0;renderQuality.sampleTotal=0;let next=renderQuality.scale;if(avg>.023){renderQuality.slowWindows++;if(renderQuality.slowWindows>=1)next=Math.max(renderQuality.min,renderQuality.scale-.10)}else if(avg<.0175){renderQuality.slowWindows=0;next=Math.min(renderQuality.max,renderQuality.scale+.05)}else renderQuality.slowWindows=0;if(Math.abs(next-renderQuality.scale)>.001){renderQuality.scale=next;renderer.setPixelRatio(next);}const hud=document.getElementById('liveMetrics');if(hud)hud.textContent='FPS '+Math.round(fps)+' · render scale '+renderQuality.scale.toFixed(2)+'× · '+lastDrawCalls+' draw calls · '+lastTriangles.toLocaleString()+' triangles';}function placeCamera(){camera.position.set(Math.sin(yaw)*Math.cos(pitch)*dist,target.y+Math.sin(pitch)*dist,Math.cos(yaw)*Math.cos(pitch)*dist);camera.lookAt(target)}placeCamera();renderer.domElement.onpointerdown=e=>{beginTrainHornFromPointer(e);drag=true;moved=false;px=e.clientX;py=e.clientY;renderer.domElement.setPointerCapture(e.pointerId)};renderer.domElement.onpointermove=e=>{if(!drag)return;const dx=e.clientX-px,dy=e.clientY-py;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;yaw-=dx*.006;pitch=Math.max(-.25,Math.min(.5,pitch+dy*.004));px=e.clientX;py=e.clientY;placeCamera()};renderer.domElement.onpointerup=()=>{drag=false;stopTrainHornSound();};renderer.domElement.onpointercancel=()=>{drag=false;stopTrainHornSound();};renderer.domElement.addEventListener('lostpointercapture',stopTrainHornSound);window.addEventListener('blur',stopTrainHornSound);renderer.domElement.onwheel=e=>{dist=Math.max(14,Math.min(38,dist+e.deltaY*.012));placeCamera()};
+scene.add(new THREE.HemisphereLight(0x8dbdff,0x173618,2.1));const sun=new THREE.DirectionalLight(0xfff1d2,3.2);sun.position.set(8,15,12);sun.castShadow=true;// A 512px shadow map keeps walker silhouettes deliberately lightweight while reducing the cost of per-frame updates.
+sun.shadow.mapSize.set(512,512);sun.shadow.camera.left=-24;sun.shadow.camera.right=24;sun.shadow.camera.top=24;sun.shadow.camera.bottom=-24;sun.shadow.camera.near=.5;sun.shadow.camera.far=70;sun.shadow.bias=-.00015;sun.shadow.normalBias=.025;scene.add(sun);const fill=new THREE.PointLight(0xff2d75,30,22);fill.position.set(-7,7,5);scene.add(fill);const ground=new THREE.Mesh(new THREE.CircleGeometry(70,112),new THREE.MeshPhongMaterial({color:0xb8dff2,shininess:80}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+// Soft, shader-driven aurora curtains. The fragment shader supplies a broad
+// colour veil and gentle vertical variations, avoiding the hard white stripes
+// produced by the previous additive ribbon geometry.
+const auroraGroup=new THREE.Group();scene.add(auroraGroup);
+function makeAuroraCurtain(width,height,colourA,colourB,opacity,x,y,z,phase){
+  const geo=new THREE.PlaneGeometry(width,height,112,26);
+  const mat=new THREE.ShaderMaterial({
+    uniforms:{
+      uTime:{value:0},uOpacity:{value:opacity},uPhase:{value:phase},
+      uColourA:{value:new THREE.Color(colourA)},uColourB:{value:new THREE.Color(colourB)}
+    },
+    vertexShader:`
+      uniform float uTime;
+      uniform float uPhase;
+      varying vec2 vUv;
+      varying float vWave;
+      void main(){
+        vUv=uv;
+        vec3 p=position;
+        float x=p.x;
+        float broad=sin(x*0.105+uTime*0.16+uPhase)*1.15;
+        float secondary=sin(x*0.235-uTime*0.12+uPhase*1.7)*0.48;
+        p.y+=(broad+secondary)*(0.28+uv.y*0.72);
+        float foldA=sin(x*0.19+uTime*0.13+uPhase+uv.y*2.1);
+        float foldB=sin(x*0.34-uTime*0.10+uPhase*0.7+uv.y*1.3);
+        p.z+=foldA*0.58+foldB*0.22;
+        p.x+=sin(uv.y*2.0+uTime*0.08+uPhase)*0.16;
+        vWave=0.5+0.5*sin(uv.x*15.0+sin(uv.x*5.4+uTime*0.12+uPhase)*1.7-uTime*0.20);
+        gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.0);
+      }
+    `,
+    fragmentShader:`
+      uniform float uTime;
+      uniform float uOpacity;
+      uniform float uPhase;
+      uniform vec3 uColourA;
+      uniform vec3 uColourB;
+      varying vec2 vUv;
+      varying float vWave;
+      void main(){
+        float sideFade=smoothstep(0.0,0.075,vUv.x)*(1.0-smoothstep(0.925,1.0,vUv.x));
+        float bottomFade=smoothstep(0.015,0.24,vUv.y);
+        float topFade=1.0-smoothstep(0.62,0.98,vUv.y);
+        float broadVeil=0.78+0.22*sin(vUv.x*5.8+uTime*0.10+uPhase);
+        float softFold=0.82+0.18*vWave;
+        float verticalGlow=smoothstep(0.12,0.72,vUv.y)*(1.0-smoothstep(0.70,0.98,vUv.y));
+        vec3 colour=mix(uColourA,uColourB,smoothstep(0.05,0.95,vUv.x)*0.78+0.10*sin(vUv.x*3.4+uTime*0.055+uPhase));
+        colour*=0.88+0.16*verticalGlow+0.08*vWave;
+        float alpha=sideFade*bottomFade*topFade*broadVeil*softFold*(0.15+0.11*verticalGlow)*uOpacity;
+        if(alpha<0.006)discard;
+        gl_FragColor=vec4(colour,alpha);
+      }
+    `,
+    transparent:true,depthWrite:false,depthTest:true,side:THREE.DoubleSide,
+    blending:THREE.AdditiveBlending,toneMapped:false
+  });
+  const mesh=new THREE.Mesh(geo,mat);mesh.position.set(x,y,z);mesh.renderOrder=1;
+  mesh.userData.auroraBaseOpacity=opacity;auroraGroup.add(mesh);return mesh;
+}
+const auroraRibbons=[
+  makeAuroraCurtain(78,17,0x00b987,0x087b9b,.82,0,33,-49,.7),
+  makeAuroraCurtain(69,14,0x078f89,0x1769a9,.62,-7,35,-53,2.1),
+  makeAuroraCurtain(61,12,0x087f87,0x315eae,.52,9,29,-45,4.2),
+  makeAuroraCurtain(49,13,0x009c75,0x287b9e,.46,15,32,-57,5.1)
+];
+function starShape(ro=.8,ri=.34){const s=new THREE.Shape();for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,r=i%2?ri:ro;i?s.lineTo(Math.cos(a)*r,Math.sin(a)*r):s.moveTo(Math.cos(a)*r,Math.sin(a)*r)}s.closePath();return s}function makeParol(x,y,z,c){const g=new THREE.Group(),m=new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(1.05,.42),{depth:.12,bevelEnabled:true,bevelSize:.04,bevelThickness:.04}),new THREE.MeshStandardMaterial({color:c,emissive:c,emissiveIntensity:1.2}));g.add(m);for(let i=0;i<3;i++){const tail=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,1.3,6),new THREE.MeshBasicMaterial({color:i%2?0x2296f3:0xffe14c}));tail.position.set((i-1)*.35,-1.45,0);g.add(tail)}g.position.set(x,y,z);scene.add(g);return g}const backgroundParols=[]; // Removed the four freestanding red, yellow, blue and green stars around the tree.
+// Low-poly Filipino Christmas village in the far background. The former flag line
+// is intentionally removed; the houses use the same bold, geometric materials as the train.
+const villageGroup=new THREE.Group();scene.add(villageGroup);
+// Batch static meshes inside each scenery object by material. This preserves
+// per-house/per-tree frustum culling while dramatically reducing draw calls.
+function staticMaterialKey(m){
+  const hex=c=>c&&c.isColor?c.getHex():null;
+  return JSON.stringify([
+    m.type,hex(m.color),hex(m.emissive),hex(m.specular),m.emissiveIntensity,
+    m.roughness,m.metalness,m.shininess,m.opacity,m.transparent,m.depthWrite,
+    m.depthTest,m.side,m.blending,m.alphaTest,m.flatShading,m.vertexColors,
+    m.wireframe,m.map?.uuid||null,m.alphaMap?.uuid||null
+  ]);
+}
+function mergeStaticMeshesIntoRoot(root,preserveRoots=new Set()){
+  root.updateMatrixWorld(true);
+  const inverseRoot=root.matrixWorld.clone().invert(),buckets=new Map(),sources=[];
+  root.traverse(obj=>{
+    if(!obj.isMesh||obj.isInstancedMesh||obj.isSkinnedMesh||!obj.geometry||!obj.material||Array.isArray(obj.material))return;
+    for(let p=obj;p&&p!==root;p=p.parent)if(preserveRoots.has(p))return;
+    if(obj.userData?.keepSeparate||obj.geometry.morphAttributes&&Object.keys(obj.geometry.morphAttributes).length)return;
+    const sourceGeometry=obj.geometry;
+    if(!sourceGeometry.attributes.position)return;
+    const geometry=sourceGeometry.clone();
+    const relative=inverseRoot.clone().multiply(obj.matrixWorld);
+    geometry.applyMatrix4(relative);
+    if(!geometry.attributes.normal)geometry.computeVertexNormals();
+    const schema=Object.keys(geometry.attributes).sort().map(name=>{
+      const a=geometry.attributes[name];return name+':'+a.itemSize+':'+(a.normalized?1:0);
+    }).join(',');
+    const key=staticMaterialKey(obj.material)+'|'+schema+'|'+(obj.castShadow?1:0)+'|'+(obj.receiveShadow?1:0);
+    let bucket=buckets.get(key);
+    if(!bucket){bucket={material:obj.material,castShadow:obj.castShadow,receiveShadow:obj.receiveShadow,geometries:[],schemaNames:Object.keys(geometry.attributes).sort()};buckets.set(key,bucket)}
+    bucket.geometries.push(geometry);sources.push({mesh:obj,geometry:sourceGeometry});
+  });
+  if(!sources.length)return 0;
+  let mergedCount=0;
+  for(const bucket of buckets.values()){
+    const names=bucket.schemaNames,totalVertices=bucket.geometries.reduce((n,g)=>n+g.attributes.position.count,0);
+    const mergedGeometry=new THREE.BufferGeometry();
+    for(const name of names){
+      const first=bucket.geometries[0].attributes[name],array=new Float32Array(totalVertices*first.itemSize);
+      let offset=0;
+      for(const g of bucket.geometries){const attr=g.attributes[name];array.set(attr.array,offset);offset+=attr.array.length;}
+      mergedGeometry.setAttribute(name,new THREE.BufferAttribute(array,first.itemSize,first.normalized));
+    }
+    let indexCount=0;
+    for(const g of bucket.geometries)indexCount+=g.index?g.index.count:g.attributes.position.count;
+    const indices=new Uint32Array(indexCount);let indexOffset=0,vertexOffset=0;
+    for(const g of bucket.geometries){
+      const vertexCount=g.attributes.position.count;
+      if(g.index){const src=g.index.array;for(let i=0;i<src.length;i++)indices[indexOffset++]=src[i]+vertexOffset;}
+      else for(let i=0;i<vertexCount;i++)indices[indexOffset++]=vertexOffset+i;
+      vertexOffset+=vertexCount;
+    }
+    mergedGeometry.setIndex(new THREE.BufferAttribute(indices,1));
+    mergedGeometry.computeBoundingSphere();
+    const mergedMesh=new THREE.Mesh(mergedGeometry,bucket.material.clone());
+    mergedMesh.castShadow=bucket.castShadow;mergedMesh.receiveShadow=bucket.receiveShadow;
+    mergedMesh.frustumCulled=true;root.add(mergedMesh);mergedCount++;
+    bucket.geometries.forEach(g=>g.dispose());
+  }
+  const disposed=new Set();
+  for(const source of sources){
+    if(source.mesh.parent)source.mesh.parent.remove(source.mesh);
+    if(!disposed.has(source.geometry)){source.geometry.dispose();disposed.add(source.geometry)}
+  }
+  // Discard now-empty construction groups while preserving groups containing
+  // animated lights or meshes that were explicitly excluded from batching.
+  const prune=parent=>{for(const child of parent.children.slice()){if(child.isGroup){prune(child);if(child.children.length===0)parent.remove(child)}}};
+  prune(root);
+  return mergedCount;
+}
+function batchStaticChildren(parent,preserveRoots=new Set()){
+  let count=0;
+  for(const child of parent.children.slice())if(child.isGroup)count+=mergeStaticMeshesIntoRoot(child,preserveRoots);
+  return count;
+}
+const sceneryLodMeshes=[];
+function registerSceneryLod(root){root.updateMatrixWorld(true);root.traverse(obj=>{if(!obj.isMesh||obj.isInstancedMesh||!obj.geometry)return;if(!obj.geometry.boundingSphere)obj.geometry.computeBoundingSphere();const centre=obj.geometry.boundingSphere.center.clone().applyMatrix4(obj.matrixWorld);sceneryLodMeshes.push({mesh:obj,centre,cast:obj.castShadow,receive:obj.receiveShadow});});}
+function updateSceneryLod(){for(const item of sceneryLodMeshes){const d2=camera.position.distanceToSquared(item.centre);const cast=d2<38*38&&item.cast,receive=d2<62*62&&item.receive;if(item.mesh.castShadow!==cast)item.mesh.castShadow=cast;if(item.mesh.receiveShadow!==receive)item.mesh.receiveShadow=receive;}}
+const villageSmokeSources=[];
+const villagePalettes=[
+  {wall:0xf0c783,upper:0xf6dfb0,roof:0x9e3032,trim:0x5a3324,wood:0x68452e,accent:0x20a99a},
+  {wall:0xd99b72,upper:0xf0c9a0,roof:0x6d4932,trim:0x3d3028,wood:0x725033,accent:0xffd447},
+  {wall:0xa9d5ce,upper:0xd5eee2,roof:0x263f54,trim:0x214c4a,wood:0x63452e,accent:0xff5577},
+  {wall:0xe9b8b0,upper:0xf4d7bd,roof:0x8d3d2c,trim:0x59352b,wood:0x69432d,accent:0x55c8ff},
+  {wall:0xe2d49b,upper:0xf2e8c6,roof:0x315d50,trim:0x374237,wood:0x765235,accent:0xff6a9d}
+];
+const villageBulbColours=[0xff4e69,0xffd84a,0x54dfff,0x65e58a,0xffa64d];
+// Shared, instanced decorative bulbs keep the extra lighting detail inexpensive.
+const festiveLightRecords=[];
+const festiveCableMaterial=new THREE.MeshStandardMaterial({color:0x173c2d,roughness:.82,metalness:.08});
+const festiveBulbColours=villageBulbColours.map(c=>new THREE.Color(c));
+// Small Filipino-colour pennants are reused along house eaves. The village
+// light strings use larger, readable hanging Christmas banners instead.
+const bannerFlagShape=new THREE.Shape();bannerFlagShape.moveTo(-.27,0);bannerFlagShape.lineTo(.27,0);bannerFlagShape.lineTo(0,-.58);bannerFlagShape.closePath();
+const bannerFlagGeometry=new THREE.ShapeGeometry(bannerFlagShape);
+const bannerFlagMaterials=[0x174b9b,0xc93443,0xffd64a,0xf5f3e9,0x258653].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.82,side:THREE.DoubleSide}));
+const bannerStarGeometry=new THREE.ShapeGeometry(starShape(.105,.047));
+const bannerStarMaterial=new THREE.MeshStandardMaterial({color:0xffdf58,emissive:0x8b5910,emissiveIntensity:.25,roughness:.56,side:THREE.DoubleSide});
+function addInstancedBunting(parent,records,scale=1){
+  if(!records.length)return;
+  const flagBatches=bannerFlagMaterials.map((material,colourIndex)=>{
+    const items=records.filter(record=>record.colourIndex%bannerFlagMaterials.length===colourIndex);
+    if(!items.length)return null;
+    const mesh=new THREE.InstancedMesh(bannerFlagGeometry,material,items.length);mesh.castShadow=false;mesh.receiveShadow=false;mesh.frustumCulled=false;
+    const dummy=new THREE.Object3D();
+    items.forEach((record,index)=>{
+      dummy.position.copy(record.position);dummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),record.normal);
+      const itemScale=(record.scale??1)*scale;dummy.scale.set(itemScale,itemScale,itemScale);dummy.updateMatrix();mesh.setMatrixAt(index,dummy.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate=true;parent.add(mesh);return mesh;
+  });
+  const starMesh=new THREE.InstancedMesh(bannerStarGeometry,bannerStarMaterial,records.length);starMesh.castShadow=false;starMesh.receiveShadow=false;starMesh.frustumCulled=false;
+  const flagDummy=new THREE.Object3D(),starDummy=new THREE.Object3D(),combined=new THREE.Matrix4();
+  records.forEach((record,index)=>{
+    flagDummy.position.copy(record.position);flagDummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),record.normal);
+    const itemScale=(record.scale??1)*scale;flagDummy.scale.set(itemScale,itemScale,itemScale);flagDummy.updateMatrix();
+    starDummy.position.set(0,-.155,.018);starDummy.quaternion.identity();starDummy.scale.setScalar(itemScale*.82);starDummy.updateMatrix();
+    combined.multiplyMatrices(flagDummy.matrix,starDummy.matrix);starMesh.setMatrixAt(index,combined);
+  });
+  starMesh.instanceMatrix.needsUpdate=true;parent.add(starMesh);
+}
+const villageBox=(parent,w,h,d,mat,x,y,z,cast=true)=>{
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  mesh.position.set(x,y,z);mesh.castShadow=cast;mesh.receiveShadow=true;parent.add(mesh);return mesh;
+};
+function addHouseBunting(parent,points,count,phase){
+  const curve=new THREE.CatmullRomCurve3(points);
+  for(let i=1;i<count;i++){
+    const point=curve.getPointAt(i/count),colourIndex=(i+phase)%bannerFlagMaterials.length;
+    const flag=new THREE.Mesh(bannerFlagGeometry,bannerFlagMaterials[colourIndex]);
+    flag.position.set(point.x,point.y-.055,point.z+.045);flag.scale.setScalar(.72);flag.castShadow=false;flag.receiveShadow=false;parent.add(flag);
+    const sun=new THREE.Mesh(bannerStarGeometry,bannerStarMaterial);sun.position.set(point.x,point.y-.165,point.z+.063);sun.scale.setScalar(.56);sun.castShadow=false;sun.receiveShadow=false;parent.add(sun);
+  }
+}
+function villageWindow(parent,x,y,z,w,h,woodMat,glassMat){
+  villageBox(parent,w+.16,h+.16,.09,woodMat,x,y,z);
+  villageBox(parent,w,h,.045,glassMat,x,y,z+.055,false);
+  const muntin=new THREE.MeshPhongMaterial({color:0x795537,shininess:45});
+  villageBox(parent,.055,h,.035,muntin,x,y,z+.085);
+  villageBox(parent,w,.055,.035,muntin,x,y,z+.085);
+  // Small side shutters make the facade read as a crafted Filipino town house.
+  for(const side of [-1,1]){
+    const shutter=villageBox(parent,.13,h+.12,.07,woodMat,x+side*(w/2+.115),y,z+.015);
+    shutter.rotation.y=side*.08;
+  }
+}
+function makeVillageHouse(index,x,z,scale,heading=0){
+  const palette=villagePalettes[index%villagePalettes.length],g=new THREE.Group();
+  const wallMat=new THREE.MeshPhongMaterial({color:palette.wall,shininess:24});
+  const upperMat=new THREE.MeshPhongMaterial({color:palette.upper,shininess:28});
+  const roofMat=new THREE.MeshPhongMaterial({color:palette.roof,shininess:54});
+  const roofTileMat=new THREE.MeshPhongMaterial({color:new THREE.Color(palette.roof).multiplyScalar(1.22),shininess:62});
+  const woodMat=new THREE.MeshPhongMaterial({color:palette.wood,shininess:48});
+  const trimMat=new THREE.MeshPhongMaterial({color:palette.trim,shininess:55});
+  const accentMat=new THREE.MeshPhongMaterial({color:palette.accent,shininess:55});
+  const glassMat=new THREE.MeshStandardMaterial({color:0xffd66d,emissive:0xffa51f,emissiveIntensity:1.25,roughness:.28});
+  const warmMat=new THREE.MeshStandardMaterial({color:0xfff0b1,emissive:0xffc34a,emissiveIntensity:1.8,roughness:.22});
+  const width=3.75,depth=2.65,front=depth/2+.055;
+  const raised=index%4===1,twoStorey=index%4===0||index%4===3;
+  let bottomY=raised?.92:0,bodyTop,roofY;
+
+  // Main walls and, on selected houses, a smaller upper storey.
+  if(twoStorey){
+    villageBox(g,width,1.75,depth,wallMat,0,.90,0);
+    villageBox(g,width-.34,1.38,depth-.20,upperMat,0,2.46,-.015);
+    bodyTop=3.15;
+  }else{
+    const bodyHeight=raised?1.72:2.48,bodyCentre=raised?1.78:1.24;
+    villageBox(g,width,bodyHeight,depth,wallMat,0,bodyCentre,0);
+    bodyTop=bodyCentre+bodyHeight/2;
+  }
+
+  // Stilt posts and a front veranda on the raised bahay-kubo-inspired home.
+  if(raised){
+    for(const px of [-1.55,1.55])for(const pz of [-.98,.98])
+      villageBox(g,.17,1.04,.17,woodMat,px,.48,pz);
+    villageBox(g,4.05,.14,1.02,woodMat,0,.98,1.52);
+    for(const px of [-1.72,1.72])villageBox(g,.13,1.25,.13,woodMat,px,1.62,1.82);
+    villageBox(g,4.18,.12,.18,trimMat,0,2.24,1.88);
+  }
+
+  // Stone-like plinth, front steps and a welcoming timber door.
+  const plinthMat=new THREE.MeshPhongMaterial({color:0x77716a,shininess:18});
+  if(!raised)villageBox(g,width+.12,.18,depth+.12,plinthMat,0,.09,0);
+  const doorY=raised?1.78:(twoStorey?.88:1.02);
+  villageBox(g,.88,1.55,.13,woodMat,0,doorY,front+.075);
+  villageBox(g,.64,1.30,.035,trimMat,0,doorY,front+.16);
+  for(const yy of [-.32,.02,.34])villageBox(g,.54,.045,.025,woodMat,0,doorY+yy,front+.19);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(.055,10,8),new THREE.MeshPhongMaterial({color:0xd7ae4b,metalness:.72,shininess:95}));
+  knob.position.set(.25,doorY,front+.23);g.add(knob);
+  if(!raised){
+    villageBox(g,1.45,.14,.70,trimMat,0,.12,front+.42);
+    villageBox(g,1.20,.13,.43,plinthMat,0,.055,front+.67);
+  }else{
+    // Four broad treads climb from the snowy ground (+Z) up to the veranda.
+    // The highest tread sits nearest the house; the lowest sits furthest out.
+    const stairMat=new THREE.MeshPhongMaterial({color:0x8b8985,shininess:22});
+    const stairEdgeMat=new THREE.MeshPhongMaterial({color:0x5d5955,shininess:18});
+    const stairTreads=[
+      {z:3.02,y:.15},
+      {z:2.74,y:.37},
+      {z:2.46,y:.59},
+      {z:2.18,y:.81}
+    ];
+    stairTreads.forEach((step,i)=>{
+      const tread=villageBox(g,1.18,.24,.36,stairMat,0,step.y,step.z);
+      tread.castShadow=true;tread.receiveShadow=true;
+      const nosing=villageBox(g,1.20,.045,.055,stairEdgeMat,0,step.y+.105,step.z+.145,false);
+    });
+    // Low side stringers follow the stair slope and visually tie the treads together.
+    for(const side of [-1,1]){
+      const rail=new THREE.Mesh(new THREE.BoxGeometry(.13,1.02,.14),woodMat);
+      rail.position.set(side*.68,.52,2.62);
+      rail.rotation.x=-.66;
+      rail.castShadow=true;g.add(rail);
+      const post=villageBox(g,.13,.48,.13,woodMat,side*.68,.35,3.02);
+      post.castShadow=true;
+    }
+  }
+
+  // Front windows on the lower level and (where present) upper level.
+  const lowerWindowY=raised?1.92:(twoStorey?.99:1.32);
+  for(const wx of [-1.18,1.18])villageWindow(g,wx,lowerWindowY,front+.04,.62,.72,woodMat,glassMat);
+  if(twoStorey){
+    for(const wx of [-1.08,1.08])villageWindow(g,wx,2.55,front+.02,.62,.66,woodMat,warmMat);
+    villageBox(g,3.58,.12,.30,woodMat,0,2.05,front+.16);
+    for(const px of [-1.55,-.78,0,.78,1.55])villageBox(g,.07,.48,.07,trimMat,px,1.82,front+.28);
+  }
+
+  // Gable and pitched roof with visible tile courses, matching the train's chunky geometry.
+  roofY=bodyTop+.60;
+  const gableShape=new THREE.Shape();gableShape.moveTo(-2.05,0);gableShape.lineTo(2.05,0);gableShape.lineTo(0,1.12);gableShape.closePath();
+  const gable=new THREE.Mesh(new THREE.ExtrudeGeometry(gableShape,{depth:.12,bevelEnabled:false}),upperMat);
+  gable.position.set(0,bodyTop-.08,front-.10);gable.castShadow=true;gable.receiveShadow=true;g.add(gable);
+
+  // Solid, capped roof core: closes the underside and end faces so the roof
+  // reads as a complete tiled roof rather than two separated hollow panels.
+  const roofCoreShape=new THREE.Shape();
+  roofCoreShape.moveTo(-1.55,-.52);
+  roofCoreShape.lineTo(0,.52);
+  roofCoreShape.lineTo(1.55,-.52);
+  roofCoreShape.closePath();
+  const roofCore=new THREE.Mesh(
+    new THREE.ExtrudeGeometry(roofCoreShape,{depth:4.48,bevelEnabled:false,steps:1}),
+    roofMat
+  );
+  roofCore.rotation.y=Math.PI/2;
+  roofCore.position.set(-2.24,roofY,0);
+  roofCore.castShadow=true;roofCore.receiveShadow=true;g.add(roofCore);
+
+  for(const side of [-1,1]){
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(4.35,.16,1.92),roofMat);
+    panel.rotation.x=side*.56;panel.position.set(0,roofY,side*.74);panel.castShadow=true;panel.receiveShadow=true;g.add(panel);
+    for(let row=0;row<3;row++){
+      const zCourse=side*(.30+row*.43),yCourse=roofY-Math.abs(zCourse)*.63+.105;
+      const course=new THREE.Mesh(new THREE.BoxGeometry(4.40,.035,.045),roofTileMat);
+      course.position.set(0,yCourse,zCourse);course.rotation.x=side*.56;g.add(course);
+    }
+  }
+  villageBox(g,4.48,.16,.16,trimMat,0,bodyTop+.08,0);
+  villageBox(g,4.50,.14,.12,woodMat,0,bodyTop-.02,front+.08);
+
+  // Chimney, small canopy details and timber corner boards.
+  if(index%2===0){
+    villageBox(g,.42,.92,.42,trimMat,-1.22,roofY+.52,-.42);
+    villageBox(g,.54,.13,.52,woodMat,-1.22,roofY+1.02,-.42);
+  }
+  for(const sx of [-1,1]){
+    villageBox(g,.10,bodyTop-.18,.12,trimMat,sx*1.80,bodyTop/2,front+.04);
+  }
+
+  // Christmas garland and warm multicolour bulbs across the eaves.
+  const garlandPoints=[];
+  for(let i=0;i<=16;i++){
+    const u=i/16,x=-1.96+u*3.92,y=bodyTop+.04-.26*Math.sin(Math.PI*u);
+    garlandPoints.push(new THREE.Vector3(x,y,front+.18));
+  }
+  const garlandCurve=new THREE.CatmullRomCurve3(garlandPoints);
+  const garland=new THREE.Mesh(new THREE.TubeGeometry(garlandCurve,38,.028,5,false),new THREE.MeshPhongMaterial({color:0x174d31,shininess:30}));g.add(garland);
+  for(let i=0;i<9;i++){
+    const u=i/8,point=garlandCurve.getPoint(u),colour=villageBulbColours[(i+index)%villageBulbColours.length];
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.075,9,8),new THREE.MeshStandardMaterial({color:colour,emissive:colour,emissiveIntensity:1.65,roughness:.25}));
+    bulb.position.copy(point);g.add(bulb);
+  }
+
+  // Additional festive strings follow the front roof eave and the ridge.
+  // Their bulb meshes are instanced globally after all houses are positioned.
+  const localFestiveBulbs=[];
+  function addHouseLightString(points,count,colourOffset){
+    const curve=new THREE.CatmullRomCurve3(points);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(curve,Math.max(24,count*3),.024,5,false),festiveCableMaterial));
+    for(let i=0;i<count;i++){
+      const point=curve.getPointAt(i/(count-1));
+      localFestiveBulbs.push({point,colourIndex:(i+index+colourOffset)%festiveBulbColours.length});
+    }
+  }
+  addHouseLightString([
+    new THREE.Vector3(-2.06,roofY-.48,1.56),
+    new THREE.Vector3(0,roofY-.67,1.66),
+    new THREE.Vector3(2.06,roofY-.48,1.56)
+  ],13,1);
+  addHouseBunting(g,[
+    new THREE.Vector3(-2.06,roofY-.48,1.56),
+    new THREE.Vector3(0,roofY-.67,1.66),
+    new THREE.Vector3(2.06,roofY-.48,1.56)
+  ],9,index);
+  addHouseLightString([
+    new THREE.Vector3(-1.98,roofY+.48,0),
+    new THREE.Vector3(0,roofY+.58,-.015),
+    new THREE.Vector3(1.98,roofY+.48,0)
+  ],11,3);
+
+  // A bright parol over the entrance is the main Filipino Christmas signature.
+  const parolColour=palette.accent;
+  const parolMat=new THREE.MeshStandardMaterial({color:parolColour,emissive:parolColour,emissiveIntensity:1.75,metalness:.12,roughness:.3});
+  const parol=new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(.43,.19),{depth:.09,bevelEnabled:true,bevelSize:.025,bevelThickness:.025}),parolMat);
+  parol.position.set(0,bodyTop-.42,front+.23);g.add(parol);
+  const tailMat=new THREE.MeshStandardMaterial({color:0xffd447,emissive:0xffa51e,emissiveIntensity:.7});
+  for(let i=-1;i<=1;i++){
+    const tail=new THREE.Mesh(new THREE.BoxGeometry(.055,.48,.035),tailMat);
+    tail.position.set(i*.18,bodyTop-.92,front+.24);tail.rotation.z=i*.12;g.add(tail);
+  }
+
+  // A small wreath adds another recognisable Christmas detail without cluttering the facade.
+  const wreath=new THREE.Mesh(new THREE.TorusGeometry(.22,.065,8,18),new THREE.MeshPhongMaterial({color:0x17643c,shininess:38}));
+  wreath.position.set(.25,doorY+.34,front+.25);g.add(wreath);
+  const wreathBerryMat=new THREE.MeshStandardMaterial({color:0xd52a3c,emissive:0x5b0810,emissiveIntensity:.5});
+  for(let i=0;i<3;i++){
+    const berry=new THREE.Mesh(new THREE.SphereGeometry(.055,8,7),wreathBerryMat);
+    const a=i*2.1;berry.position.set(.25+Math.cos(a)*.22,doorY+.34+Math.sin(a)*.22,front+.31);g.add(berry);
+  }
+
+  g.position.set(x,0,z);
+  // Each house faces generally towards the centre of the diorama, with a small
+  // independent heading variation and the requested 1.5x–2.5x scale range.
+  g.rotation.y=heading+(Math.random()*2-1)*.18;
+  const villageScale=scale*(1.5+Math.random());
+  g.scale.setScalar(villageScale);
+  g.updateMatrixWorld(true);
+  for(const item of localFestiveBulbs){
+    festiveLightRecords.push({position:item.point.clone().applyMatrix4(g.matrixWorld),colour:festiveBulbColours[item.colourIndex]});
+  }
+  if(index%2===0){
+    const smokePos=new THREE.Vector3(-1.22,roofY+1.14,-.42).multiplyScalar(villageScale);
+    smokePos.applyAxisAngle(new THREE.Vector3(0,1,0),g.rotation.y).add(g.position);
+    villageSmokeSources.push(smokePos);
+  }
+  villageGroup.add(g);return g;
+}
+
+// Spread a larger village around the full perimeter, 15–25 m farther from the
+// centre than the original row. Keep the southern lake frontage unobstructed.
+const villageCount=20,villageRadiusMin=49,villageRadiusMax=56;
+let villageIndex=0;
+for(let i=0;i<villageCount;i++){
+  const angle=(i/villageCount)*Math.PI*2+(Math.random()-.5)*.075;
+  const radius=villageRadiusMin+Math.random()*(villageRadiusMax-villageRadiusMin);
+  const x=Math.cos(angle)*radius,z=Math.sin(angle)*radius;
+  // Leave an open south-facing corridor for the frozen lake and its shoreline.
+  if(Math.abs(x)<31 && z>17)continue;
+  const inwardHeading=Math.atan2(-x,-z);
+  const sizeVariation=.94+Math.random()*.12;
+  makeVillageHouse(villageIndex++,x,z,sizeVariation,inwardHeading);
+}
+// Group distant houses into four independently culled horizon sectors. Their
+// static geometry is then merged by material across each sector, reducing the
+// village from hundreds of small draws to a few dozen.
+const villageHouses=villageGroup.children.slice();
+const villageSectors=Array.from({length:4},()=>{const sector=new THREE.Group();villageGroup.add(sector);return sector;});
+for(const house of villageHouses){
+  const angle=(Math.atan2(house.position.z,house.position.x)+Math.PI*2)%(Math.PI*2);
+  villageSectors[Math.floor(angle/(Math.PI/2))%4].add(house);
+}
+const villageBatchedMeshes=batchStaticChildren(villageGroup);registerSceneryLod(villageGroup);
+
+// Large irregular frozen lake on the southern (+Z) side of the snowy land.
+// Build the outline from random perimeter samples, then take their convex hull
+// so the shoreline remains organic but never caves inward.
+function convexHull2D(points){
+  const pts=points.slice().sort((a,b)=>a.x-b.x||a.y-b.y);
+  const cross=(o,a,b)=>(a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);
+  const lower=[];
+  for(const q of pts){while(lower.length>=2&&cross(lower[lower.length-2],lower[lower.length-1],q)<=0)lower.pop();lower.push(q)}
+  const upper=[];
+  for(let i=pts.length-1;i>=0;i--){const q=pts[i];while(upper.length>=2&&cross(upper[upper.length-2],upper[upper.length-1],q)<=0)upper.pop();upper.push(q)}
+  lower.pop();upper.pop();return lower.concat(upper);
+}
+const lakePoints=[];
+for(let i=0;i<34;i++){
+  const angle=(i/34)*Math.PI*2+(Math.random()-.5)*.10;
+  const radial=.84+Math.random()*.28;
+  lakePoints.push({x:Math.cos(angle)*22.5*radial,y:Math.sin(angle)*15.5*radial});
+}
+const lakeHull=convexHull2D(lakePoints);
+function lakeShapeFromHull(scale){
+  const shape=new THREE.Shape();
+  lakeHull.forEach((p,i)=>{const x=p.x*scale,y=-p.y*scale;i?shape.lineTo(x,y):shape.moveTo(x,y)});
+  shape.closePath();return shape;
+}
+const frozenLake=new THREE.Group();frozenLake.position.set(0,.055,39);scene.add(frozenLake);
+const snowBank=new THREE.Mesh(new THREE.ShapeGeometry(lakeShapeFromHull(1.10),2),new THREE.MeshPhongMaterial({color:0xeaf8ff,shininess:38}));
+snowBank.rotation.x=-Math.PI/2;snowBank.position.y=-.018;snowBank.receiveShadow=true;frozenLake.add(snowBank);
+const lakeRim=new THREE.Mesh(new THREE.ShapeGeometry(lakeShapeFromHull(1.035),2),new THREE.MeshPhongMaterial({color:0x4f9fbf,shininess:105, specular:0xc8f4ff}));
+lakeRim.rotation.x=-Math.PI/2;lakeRim.position.y=.004;frozenLake.add(lakeRim);
+const lakeSurface=new THREE.Mesh(new THREE.ShapeGeometry(lakeShapeFromHull(.985),2),new THREE.MeshPhongMaterial({color:0x91d9ed,shininess:125,specular:0xe5fbff}));
+lakeSurface.rotation.x=-Math.PI/2;lakeSurface.position.y=.012;lakeSurface.receiveShadow=true;frozenLake.add(lakeSurface);
+// Pale, angular ice sheets and hairline cracks add depth without obscuring the ice.
+const iceSheenMat=new THREE.MeshBasicMaterial({color:0xe1fbff,transparent:true,opacity:.22,depthWrite:false,side:THREE.DoubleSide});
+for(let i=0;i<7;i++){
+  const x=-13+Math.random()*26,z=-9+Math.random()*18,w=2.4+Math.random()*5.2,h=.35+Math.random()*.8;
+  const shard=new THREE.Mesh(new THREE.PlaneGeometry(w,h),iceSheenMat);shard.rotation.x=-Math.PI/2;shard.rotation.y=(Math.random()-.5)*.75;shard.position.set(x,.028,z);frozenLake.add(shard);
+}
+const crackMat=new THREE.LineBasicMaterial({color:0xd8f8ff,transparent:true,opacity:.58});
+for(let i=0;i<9;i++){
+  const x=-14+Math.random()*28,z=-10+Math.random()*20;
+  const points=[new THREE.Vector3(x,.035,z),new THREE.Vector3(x+(Math.random()-.5)*2,.035,z+1.1+Math.random()*1.6),new THREE.Vector3(x+(Math.random()-.5)*4,.035,z+2.0+Math.random()*2.2)];
+  frozenLake.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points),crackMat));
+}
+
+// Multicolour festoon lights trace the outside of the frozen shoreline.
+// Small stakes support the cable; bulbs are batched into shared instanced meshes.
+const lakeLightPoints=[];
+for(const point of lakeHull){
+  const outward=1.145;
+  lakeLightPoints.push(new THREE.Vector3(point.x*outward,.78,39-point.y*outward));
+}
+const lakeLightCurve=new THREE.CatmullRomCurve3(lakeLightPoints,true,'catmullrom',.12);
+const lakeLightCable=new THREE.Mesh(new THREE.TubeGeometry(lakeLightCurve,260,.026,5,true),festiveCableMaterial);
+lakeLightCable.frustumCulled=false;scene.add(lakeLightCable);
+for(let i=0;i<84;i++){
+  const u=i/84,position=lakeLightCurve.getPointAt(u);
+  position.y+=.045*Math.sin(u*Math.PI*2*12);
+  festiveLightRecords.push({position,colour:festiveBulbColours[(i*3+1)%festiveBulbColours.length]});
+}
+const lakeStakeGeometry=new THREE.CylinderGeometry(.035,.052,.72,6);
+const lakeStakeMaterial=new THREE.MeshStandardMaterial({color:0x284333,roughness:.85});
+const lakeStakeCount=20,lakeStakes=new THREE.InstancedMesh(lakeStakeGeometry,lakeStakeMaterial,lakeStakeCount),lakeStakeDummy=new THREE.Object3D();
+for(let i=0;i<lakeStakeCount;i++){
+  const point=lakeLightCurve.getPointAt(i/lakeStakeCount);
+  lakeStakeDummy.position.set(point.x,.36,point.z);lakeStakeDummy.rotation.set(0,0,0);lakeStakeDummy.updateMatrix();lakeStakes.setMatrixAt(i,lakeStakeDummy.matrix);
+}
+lakeStakes.instanceMatrix.needsUpdate=true;scene.add(lakeStakes);
+
+// A ring of low-poly firs, festival stalls and lantern posts gives the outer
+// landscape a lived-in village-park feel while leaving the train and lake clear.
+const ambientScenery=new THREE.Group();scene.add(ambientScenery);
+const sceneryTreePositions=[],sceneryObstacleZones=[],ambientLanterns=[],ambientBulbs=[];
+const forestTrunkMat=new THREE.MeshStandardMaterial({color:0x65432d,roughness:.92});
+const forestGreens=[0x0b5e38,0x0d7040,0x126f43,0x0b8249].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.96,flatShading:true}));
+const forestSnowMat=new THREE.MeshStandardMaterial({color:0xddebef,roughness:.94,flatShading:true});
+function makePerimeterFir(x,z,height,rotation){
+  const g=new THREE.Group(),base=height/5.2;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.14*base,.22*base,.92*base,7),forestTrunkMat);trunk.position.y=.46*base;trunk.castShadow=true;g.add(trunk);
+  for(let tier=0;tier<4;tier++){
+    const y=(.95+tier*.92)*base,r=(1.08-tier*.19)*base,h=(2.25-tier*.22)*base;
+    const crown=new THREE.Mesh(new THREE.ConeGeometry(r,h,7,2),forestGreens[((tier+Math.round(x+z))%forestGreens.length+forestGreens.length)%forestGreens.length]);
+    crown.position.set((Math.random()-.5)*.10*base,y, (Math.random()-.5)*.10*base);crown.rotation.y=rotation+tier*.31;crown.castShadow=true;crown.receiveShadow=true;g.add(crown);
+    for(let b=0;b<4;b++){
+      const a=b*Math.PI/2+tier*.48+rotation,branch=new THREE.Mesh(new THREE.ConeGeometry(.23*base,.95*base,6),forestGreens[(tier+b+1)%forestGreens.length]);
+      branch.position.set(Math.sin(a)*r*.56,y-.23*base,Math.cos(a)*r*.56);branch.rotation.z=Math.sin(a)*.72;branch.rotation.x=Math.cos(a)*.72;branch.castShadow=true;g.add(branch);
+    }
+    if(tier<3){
+      const cap=new THREE.Mesh(new THREE.ConeGeometry(r*.72,h*.34,7,1),forestSnowMat);
+      cap.position.set(crown.position.x,y+h*.34, crown.position.z);cap.rotation.y=crown.rotation.y;g.add(cap);
+    }
+  }
+  // Small snow-covered rocks and shrubs around the trunk break up the base.
+  for(let i=0;i<3;i++){
+    const shrub=new THREE.Mesh(new THREE.DodecahedronGeometry(.30*base,0),forestGreens[(i+2)%forestGreens.length]);
+    const a=i*2.1;shrub.position.set(Math.cos(a)*.62*base,.23*base,Math.sin(a)*.62*base);shrub.scale.set(1.15,.7,.9);shrub.castShadow=true;g.add(shrub);
+  }
+  g.position.set(x,0,z);g.rotation.y=rotation;ambientScenery.add(g);
+  sceneryTreePositions.push({x,z,radius:1.65*base});sceneryObstacleZones.push({x,z,r:1.9*base});return g;
+}
+for(let i=0,placed=0;i<46&&placed<17;i++){
+  const angle=(i/46)*Math.PI*2+(Math.random()-.5)*.16,radius=35+Math.random()*10;
+  const x=Math.cos(angle)*radius,z=Math.sin(angle)*radius;
+  // Keep the southern centre open for the lake and its approaches.
+  if(z>18&&Math.abs(x)<29)continue;
+  if(Math.hypot(x,z)<28)continue;
+  makePerimeterFir(x,z,4.0+Math.random()*3.3,Math.random()*Math.PI*2);placed++;
+}
+
+// Four small market kiosks suggest a festive town square without obscuring the houses.
+const stallWoodMat=new THREE.MeshStandardMaterial({color:0x68452f,roughness:.8});
+const stallTrimMat=new THREE.MeshStandardMaterial({color:0x252d36,metalness:.28,roughness:.62});
+const stallGoodsMats=[0xd94b4b,0xe2b64f,0x2b9c79,0x4b79b9].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.52}));
+function addChristmasStall(x,z,heading,index){
+  const g=new THREE.Group(),roofColours=[0xb62c3c,0xf0ce66,0x217e68,0xf1e7d3];
+  const counter=new THREE.Mesh(new THREE.BoxGeometry(2.65,.78,.82),stallWoodMat);counter.position.y=.66;counter.castShadow=true;g.add(counter);
+  const top=new THREE.Mesh(new THREE.BoxGeometry(2.9,.12,1.02),stallTrimMat);top.position.y=1.08;g.add(top);
+  for(const sx of [-1,1])for(const sz of [-1,1]){
+    const post=new THREE.Mesh(new THREE.BoxGeometry(.10,2.05,.10),stallWoodMat);post.position.set(sx*1.25,1.12,sz*.42);post.castShadow=true;g.add(post);
+  }
+  const canopy=new THREE.Group();canopy.position.y=2.18;g.add(canopy);
+  for(let stripe=0;stripe<7;stripe++){
+    const panel=new THREE.Mesh(new THREE.BoxGeometry(.43,.12,1.35),new THREE.MeshStandardMaterial({color:roofColours[(stripe+index)%roofColours.length],roughness:.75}));
+    panel.position.set(-1.29+stripe*.43,0,0);panel.castShadow=true;canopy.add(panel);
+    const valance=new THREE.Mesh(new THREE.BoxGeometry(.43,.28,.08),new THREE.MeshStandardMaterial({color:roofColours[(stripe+index)%roofColours.length],roughness:.75}));valance.position.set(-1.29+stripe*.43,-.17,.68);canopy.add(valance);
+  }
+  for(let item=0;item<5;item++){
+    const treat=new THREE.Mesh(item%2?new THREE.SphereGeometry(.16,9,8):new THREE.BoxGeometry(.28,.25,.25),stallGoodsMats[(item+index)%stallGoodsMats.length]);
+    treat.position.set(-.88+item*.43,1.24,.02);treat.castShadow=true;g.add(treat);
+  }
+  const garlandPts=[];for(let i=0;i<=12;i++){const u=i/12;garlandPts.push(new THREE.Vector3(-1.25+u*2.5,1.9+.13*Math.sin(u*Math.PI),.49));}
+  const garland=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(garlandPts),30,.025,5,false),new THREE.MeshStandardMaterial({color:0x145b37,roughness:.9}));g.add(garland);
+  for(let i=0;i<7;i++){
+    const colour=[0xff4d6d,0xffd44d,0x45c8ef,0x5be08b][(i+index)%4],mat=new THREE.MeshStandardMaterial({color:colour,emissive:colour,emissiveIntensity:1.4,roughness:.24});
+    const bulb=new THREE.Mesh(new THREE.SphereGeometry(.075,9,8),mat);bulb.position.copy(garlandPts[Math.round(i/6*12)]);g.add(bulb);ambientBulbs.push({mesh:bulb,phase:i*.8+index});
+  }
+  const lantern=new THREE.Mesh(new THREE.BoxGeometry(.28,.34,.28),new THREE.MeshStandardMaterial({color:0xffd36a,emissive:0xffa92e,emissiveIntensity:2.1,roughness:.3}));lantern.position.set(1.02,1.73,.48);g.add(lantern);
+  // Lantern housing stays emissive; avoid one dynamic PointLight per stall.
+  g.position.set(x,0,z);g.rotation.y=heading;ambientScenery.add(g);sceneryObstacleZones.push({x,z,r:2.7});return g;
+}
+addChristmasStall(-32,-21,.36,0);addChristmasStall(32,-23,-.42,1);addChristmasStall(-39,9,.9,2);addChristmasStall(39,10,-.85,3);
+
+// Traditional lantern posts provide warm pools of light along the snowy paths.
+function addPathLantern(x,z,heading,index){
+  const g=new THREE.Group(),pole=new THREE.Mesh(new THREE.CylinderGeometry(.075,.11,2.65,8),stallWoodMat);pole.position.y=1.32;pole.castShadow=true;g.add(pole);
+  const arm=new THREE.Mesh(new THREE.BoxGeometry(.62,.075,.075),stallTrimMat);arm.position.set(.24,2.55,0);g.add(arm);
+  const housing=new THREE.Mesh(new THREE.BoxGeometry(.42,.48,.42),new THREE.MeshStandardMaterial({color:0x24313a,metalness:.5,roughness:.4}));housing.position.set(.53,2.29,0);g.add(housing);
+  const glass=new THREE.Mesh(new THREE.BoxGeometry(.29,.32,.29),new THREE.MeshStandardMaterial({color:0xffd98a,emissive:0xffb84d,emissiveIntensity:2.2,transparent:true,opacity:.95,roughness:.2}));glass.position.copy(housing.position);g.add(glass);
+  const cap=new THREE.Mesh(new THREE.ConeGeometry(.34,.24,4),stallTrimMat);cap.position.set(.53,2.65,0);cap.rotation.y=Math.PI/4;g.add(cap);
+  // The warm glass is emissive; decorative path lamps do not need dynamic lights.
+  g.position.set(x,0,z);g.rotation.y=heading;ambientScenery.add(g);
+}
+const villageLightAnchors=[[-25,-27],[25,-27],[-43,-7],[43,-7],[-34,24],[34,24]];
+villageLightAnchors.forEach((p,i)=>addPathLantern(p[0],p[1],i%2?.25:-.25,i+4));
+// Overhead festoon strands link the village path lanterns. Short mast extensions
+// lift the attachment points above the stall roofs; each span sags gently.
+const villageLightAnchorOrder=villageLightAnchors.slice().sort((a,b)=>Math.atan2(a[1],a[0])-Math.atan2(b[1],b[0]));
+const villageFestoonGroup=new THREE.Group();scene.add(villageFestoonGroup);
+const festoonMastGeometry=new THREE.CylinderGeometry(.032,.045,1.05,6);
+const festoonMastMaterial=new THREE.MeshStandardMaterial({color:0x59432f,roughness:.86});
+const festoonMasts=new THREE.InstancedMesh(festoonMastGeometry,festoonMastMaterial,villageLightAnchorOrder.length);
+const festoonMastDummy=new THREE.Object3D();
+for(let i=0;i<villageLightAnchorOrder.length;i++){
+  const [x,z]=villageLightAnchorOrder[i];
+  festoonMastDummy.position.set(x,3.28,z);festoonMastDummy.updateMatrix();festoonMasts.setMatrixAt(i,festoonMastDummy.matrix);
+}
+festoonMasts.instanceMatrix.needsUpdate=true;villageFestoonGroup.add(festoonMasts);
+for(let i=0;i<villageLightAnchorOrder.length;i++){
+  const a=villageLightAnchorOrder[i],b=villageLightAnchorOrder[(i+1)%villageLightAnchorOrder.length];
+  const start=new THREE.Vector3(a[0],3.82,a[1]),end=new THREE.Vector3(b[0],3.82,b[1]);
+  const middle=start.clone().lerp(end,.5);middle.y=3.02;
+  const curve=new THREE.CatmullRomCurve3([start,middle,end]);
+  villageFestoonGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,48,.025,5,false),festiveCableMaterial));
+  const count=Math.max(10,Math.ceil(curve.getLength()/1.35));
+  for(let j=0;j<=count;j++){
+    const position=curve.getPointAt(j/count);
+    festiveLightRecords.push({position,colour:festiveBulbColours[(j+i*2)%festiveBulbColours.length]});
+  }
+}
+// Broad cloth banners hang visibly beneath the overhead Christmas-light cables.
+// Their canvas artwork alternates Filipino festive colours and greetings; each
+// span gets one large banner so the decorations read as village-wide streamers.
+const villageBannerShape=new THREE.Shape();
+villageBannerShape.moveTo(-2.75,0);villageBannerShape.lineTo(2.75,0);villageBannerShape.lineTo(2.75,-1.14);villageBannerShape.quadraticCurveTo(0,-1.52,-2.75,-1.14);villageBannerShape.closePath();
+const villageBannerGeometry=new THREE.ShapeGeometry(villageBannerShape,24);
+const villageBannerRimPoints=villageBannerShape.getPoints(48).map(point=>new THREE.Vector3(point.x,point.y,.035));
+const villageBannerRimGeometry=new THREE.BufferGeometry().setFromPoints(villageBannerRimPoints);
+const villageBannerRimMaterial=new THREE.LineBasicMaterial({color:0xffdf83,toneMapped:false});
+const villageBannerGoldMaterial=new THREE.MeshBasicMaterial({color:0xffdf83,toneMapped:false,side:THREE.DoubleSide});
+const villageBannerStarGeometry=new THREE.ShapeGeometry(starShape(.17,.075));
+function makeVillageBannerTexture(index){
+  const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=340;
+  const ctx=canvas.getContext('2d');
+  const palettes=[['#a32442','#ffd978','#fff4d8'],['#174b89','#f7d56b','#fff6df'],['#176247','#f5d36c','#fff5df']];
+  const [background,gold,lettering]=palettes[index%palettes.length];
+  ctx.fillStyle=background;ctx.fillRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle=gold;ctx.fillRect(0,0,canvas.width,13);ctx.fillRect(0,canvas.height-13,canvas.width,13);
+  ctx.strokeStyle=gold;ctx.lineWidth=7;ctx.strokeRect(20,20,1160,300);
+  ctx.strokeStyle='rgba(255,245,220,.55)';ctx.lineWidth=2;ctx.strokeRect(34,34,1132,272);
+  const drawStar=(x,y,r,colour)=>{ctx.save();ctx.translate(x,y);ctx.fillStyle=colour;ctx.beginPath();for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r:r*.43;const px=Math.cos(a)*rr,py=Math.sin(a)*rr;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();ctx.restore();};
+  drawStar(92,170,38,gold);drawStar(1108,170,38,gold);
+  ctx.fillStyle=lettering;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.font='bold 78px Georgia, serif';ctx.shadowColor='rgba(0,0,0,.35)';ctx.shadowBlur=5;
+  ctx.fillText(index%2===0?'MALIGAYANG PASKO':'PASKONG PINOY',600,174);
+  ctx.shadowBlur=0;
+  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=renderer.capabilities.getMaxAnisotropy();return texture;
+}
+function addVillageHangingBanner(curve,index){
+  const point=curve.getPointAt(.5),banner=new THREE.Group();
+  banner.position.set(point.x,point.y-.22,point.z);
+  // Face the banner toward the village centre, while double-sided materials
+  // keep it visible from the outside of the decorated village as well.
+  const inward=new THREE.Vector3(-point.x,0,-point.z).normalize();
+  banner.quaternion.setFromUnitVectors(new THREE.Vector3(0,0,1),inward);
+  const texture=makeVillageBannerTexture(index);
+  const panel=new THREE.Mesh(villageBannerGeometry,new THREE.MeshBasicMaterial({map:texture,side:THREE.DoubleSide,toneMapped:false}));
+  panel.position.z=.012;panel.castShadow=false;panel.receiveShadow=false;banner.add(panel);
+  const rim=new THREE.LineLoop(villageBannerRimGeometry,villageBannerRimMaterial);rim.castShadow=false;banner.add(rim);
+  // A slim gold crossbar and two short hanging cords make the suspension clear.
+  const rod=new THREE.Mesh(new THREE.CylinderGeometry(.035,.035,5.72,8),villageBannerGoldMaterial);rod.rotation.z=Math.PI/2;rod.position.set(0,.015,.045);banner.add(rod);
+  const cordMaterial=new THREE.MeshBasicMaterial({color:0xe8c77a,toneMapped:false});
+  for(const side of [-1,1]){
+    const cord=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.26,6),cordMaterial);
+    cord.position.set(side*2.48,.15,.03);banner.add(cord);
+    const star=new THREE.Mesh(villageBannerStarGeometry,villageBannerGoldMaterial);star.position.set(side*2.13,-.58,.055);banner.add(star);
+  }
+  banner.traverse(object=>{if(object.isMesh){object.castShadow=false;object.receiveShadow=false;}});
+  villageFestoonGroup.add(banner);
+}
+// Restore the original triangular pennants along the overhead village strings,
+// keeping them away from the Christmas tree. They sit to either side of each
+// broad greeting banner so both styles remain clearly visible.
+const festoonBuntingRecords=[];
+for(let i=0;i<villageLightAnchorOrder.length;i++){
+  const a=villageLightAnchorOrder[i],b=villageLightAnchorOrder[(i+1)%villageLightAnchorOrder.length];
+  const start=new THREE.Vector3(a[0],3.82,a[1]),end=new THREE.Vector3(b[0],3.82,b[1]);
+  const middle=start.clone().lerp(end,.5);middle.y=3.02;
+  const curve=new THREE.CatmullRomCurve3([start,middle,end]);
+  addVillageHangingBanner(curve,i);
+  const inward=new THREE.Vector3(-middle.x,0,-middle.z).normalize();
+  // Pack more small triangular pennants along both sides of each broad
+  // greeting banner, while leaving a clear gap around the central cloth panel.
+  [.09,.18,.27,.36,.64,.73,.82,.91].forEach((u,index)=>{
+    const point=curve.getPointAt(u);
+    festoonBuntingRecords.push({
+      position:point.clone().add(new THREE.Vector3(0,-.045,0)),
+      normal:inward,
+      colourIndex:(i*3+index)%bannerFlagMaterials.length,
+      scale:1.08
+    });
+  });
+}
+addInstancedBunting(villageFestoonGroup,festoonBuntingRecords,.95);
+
+// One bright instanced mesh plus a translucent halo pass serves every added
+// house, lake and village bulb, keeping hundreds of decorations to two draws.
+const festiveBulbGeometry=new THREE.SphereGeometry(.085,8,7);
+const festiveBulbMaterial=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+const festiveGlowGeometry=new THREE.SphereGeometry(.19,7,6);
+const festiveGlowMaterial=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false});
+const festiveBulbBatch=new THREE.InstancedMesh(festiveBulbGeometry,festiveBulbMaterial,festiveLightRecords.length);
+const festiveGlowBatch=new THREE.InstancedMesh(festiveGlowGeometry,festiveGlowMaterial,festiveLightRecords.length);
+festiveBulbBatch.frustumCulled=false;festiveGlowBatch.frustumCulled=false;
+const festiveLightDummy=new THREE.Object3D();
+for(let i=0;i<festiveLightRecords.length;i++){
+  const record=festiveLightRecords[i];
+  festiveLightDummy.position.copy(record.position);festiveLightDummy.scale.setScalar(1);festiveLightDummy.rotation.set(0,0,0);festiveLightDummy.updateMatrix();
+  festiveBulbBatch.setMatrixAt(i,festiveLightDummy.matrix);festiveBulbBatch.setColorAt(i,record.colour);
+  festiveLightDummy.scale.setScalar(1.55);festiveLightDummy.updateMatrix();festiveGlowBatch.setMatrixAt(i,festiveLightDummy.matrix);festiveGlowBatch.setColorAt(i,record.colour);
+}
+festiveBulbBatch.instanceMatrix.needsUpdate=true;festiveBulbBatch.instanceColor.needsUpdate=true;
+festiveGlowBatch.instanceMatrix.needsUpdate=true;festiveGlowBatch.instanceColor.needsUpdate=true;
+scene.add(festiveGlowBatch,festiveBulbBatch);
+// A smooth red -> gold -> green -> blue colour wave travels over the lake,
+// house and village festoon lights. Bulb transforms remain static; only the
+// instanced colour buffers are refreshed at a modest 12 Hz.
+const festiveWavePalette=[new THREE.Color(0xff334f),new THREE.Color(0xffd54a),new THREE.Color(0x50e08a),new THREE.Color(0x48bfff)];
+const festiveWaveColour=new THREE.Color(),festiveGlowWaveColour=new THREE.Color();
+festiveLightRecords.forEach(record=>{const p=record.position;record.wavePhase=((p.x*.037+p.z*.053)%1+1)%1;});
+let festiveWaveStep=-1,ambientWaveStep=-1;
+// Batch static fir/stall/lantern geometry, leaving flickering bulbs and actual
+// PointLights as independent objects so their animation continues to work.
+const ambientAnimatedMeshes=new Set(ambientBulbs.map(item=>item.mesh));
+const ambientItems=ambientScenery.children.slice();
+const ambientSectors=Array.from({length:4},()=>{const sector=new THREE.Group();ambientScenery.add(sector);return sector;});
+for(const item of ambientItems){
+  const angle=(Math.atan2(item.position.z,item.position.x)+Math.PI*2)%(Math.PI*2);
+  ambientSectors[Math.floor(angle/(Math.PI/2))%4].add(item);
+}
+const ambientBatchedMeshes=batchStaticChildren(ambientScenery,ambientAnimatedMeshes);registerSceneryLod(ambientScenery);
+
+// More visible chimney plumes for the distant village. A larger reusable
+// InstancedMesh pool creates overlapping, rising puffs instead of isolated dots.
+// Fog is disabled on the smoke itself so the far-horizon houses still show it.
+const villagePuffGeometry=new THREE.SphereGeometry(.24,9,7);
+const villagePuffMaterial=new THREE.MeshBasicMaterial({color:0xeaf3f7,transparent:true,opacity:.34,depthWrite:false,fog:false,toneMapped:false});
+const VILLAGE_PUFF_CAPACITY=128,villagePuffBatch=new THREE.InstancedMesh(villagePuffGeometry,villagePuffMaterial,VILLAGE_PUFF_CAPACITY);
+villagePuffBatch.frustumCulled=false;scene.add(villagePuffBatch);
+const villagePuffs=Array.from({length:VILLAGE_PUFF_CAPACITY},()=>({active:false,visibleInBatch:false,age:0,life:5.2,drift:0,driftZ:0,scale:.72,x:0,y:0,z:0,phase:0}));
+const villagePuffDummy=new THREE.Object3D();
+for(let i=0;i<VILLAGE_PUFF_CAPACITY;i++){villagePuffDummy.position.set(0,-1000,0);villagePuffDummy.scale.setScalar(.0001);villagePuffDummy.updateMatrix();villagePuffBatch.setMatrixAt(i,villagePuffDummy.matrix)}
+villagePuffBatch.instanceMatrix.needsUpdate=true;
+const villageSmokeEmitters=villageSmokeSources.map((position,i)=>({position,timer:.12+i*.11}));
+function spawnVillagePuff(emitter,initialAge=0){
+  let puff=villagePuffs.find(item=>!item.active);
+  if(!puff)puff=villagePuffs.reduce((old,item)=>item.age/item.life>old.age/old.life?item:old,villagePuffs[0]);
+  puff.active=true;puff.life=4.8+Math.random()*1.5;puff.age=Math.min(initialAge,puff.life*.45);
+  puff.drift=(Math.random()-.5)*.20;puff.driftZ=(Math.random()-.5)*.16;puff.scale=.72+Math.random()*.34;puff.phase=Math.random()*Math.PI*2;
+  puff.x=emitter.position.x+(Math.random()-.5)*.20;puff.y=emitter.position.y+puff.age*.42;puff.z=emitter.position.z+(Math.random()-.5)*.20;
+}
+// Start with a small staggered plume at every chimney so smoke is visible
+// immediately, rather than waiting for the first emission interval.
+villageSmokeEmitters.forEach(emitter=>{spawnVillagePuff(emitter,.35);spawnVillagePuff(emitter,1.05);spawnVillagePuff(emitter,1.75)});
+
+
+const facts=[
+'The Philippine Christmas season often begins in September, during the “ber” months.',
+'A parol is a star-shaped Filipino lantern symbolising hope and the Star of Bethlehem.',
+'Simbang Gabi is a devotional series of nine Masses leading up to Christmas Day.',
+'Noche Buena is the family feast traditionally shared on Christmas Eve.',
+'San Fernando, Pampanga is famous for its Giant Lantern Festival.',
+'Bibingka is a rice cake traditionally cooked in clay pots lined with banana leaves.',
+'Puto bumbong is purple sticky rice steamed in bamboo tubes and served with coconut.',
+'Carolling groups often visit homes and sing Filipino and international Christmas songs.',
+'Many Filipino families display a belen, a Nativity scene, during the Christmas season.',
+'Christmas Day is commonly spent visiting relatives and sharing food with extended family.',
+'Monito Monita is a Filipino gift-exchange tradition similar to Secret Santa.',
+'Hamón and queso de bola are familiar centrepieces of many Noche Buena tables.',
+'Star lanterns range from simple bamboo-and-paper designs to elaborate electric displays.',
+'Children traditionally greet elders with mano po, a gesture of respect, during family gatherings.',
+'Aginaldo can refer to Christmas gifts or money given to children by relatives and godparents.',
+'Holiday celebrations blend local Filipino customs with Spanish, American and regional influences.',
+'Church plazas and town centres are often decorated with lights, parols and Nativity displays.',
+'Family reunions are a major part of Christmas for Filipinos living at home and overseas.',
+'Christmas music can be heard in malls, homes and public spaces throughout the long festive season.',
+'The Giant Lantern Festival features enormous illuminated parols made by competing communities.',
+'In the Philippines, the word Pasko is commonly used for Christmas.',
+'Simbang Gabi traditionally takes place over nine days before Christmas.',
+'Parols are often displayed in windows, streets, schools and town plazas.',
+'Pancit, lumpia and roast meats may appear alongside sweet Christmas dishes at family gatherings.',
+'Belen displays depict the Nativity and are a familiar Christmas decoration in many Filipino homes.',
+'Christmas celebrations in the Philippines can continue into the New Year and the Feast of the Three Kings.',
+'Families and communities sometimes organise carolling to raise funds for neighbours and local causes.',
+'In some areas, parol-making is a community craft that uses bamboo frames and coloured materials.',
+'Queso de bola is a round Edam-style cheese often served during Noche Buena.',
+'The Giant Lantern Festival is associated with San Fernando, the capital of Pampanga.'
+];const clickable=[],labels=[],tree=new THREE.Group(),treeOccluders=[];scene.add(tree);const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.65,.85,3,18),new THREE.MeshPhongMaterial({color:0x75401f}));trunk.position.y=1.5;tree.add(trunk);treeOccluders.push(trunk);// The original tiered cones remain as a dark inner core, but are reduced so
+// individually varied boughs shape the visible silhouette.
+[[3.35,4,3.7,0x075d34],[2.70,4,5.7,0x086b3c],[1.95,4,7.6,0x0b7945]].forEach(a=>{
+  const m=new THREE.Mesh(new THREE.ConeGeometry(a[0],a[1],32),new THREE.MeshStandardMaterial({color:a[3],roughness:.96}));
+  m.position.y=a[2];m.castShadow=true;m.receiveShadow=true;tree.add(m);treeOccluders.push(m);
+});
+// Instanced branch arms and foliage clusters create a layered evergreen shape
+// with uneven tips, overlapping branch pads and occasional snow on upper edges.
+const boughGeo=new THREE.CylinderGeometry(.022,.19,1,7,1,false);
+const boughMat=new THREE.MeshStandardMaterial({color:0x0a6238,roughness:.94});
+const boughs=new THREE.InstancedMesh(boughGeo,boughMat,72);boughs.castShadow=false;boughs.receiveShadow=true;
+const leafClusterGeo=new THREE.IcosahedronGeometry(.48,0);
+const leafClusterMat=new THREE.MeshStandardMaterial({color:0x087b43,roughness:.96,flatShading:true});
+const leafClusters=new THREE.InstancedMesh(leafClusterGeo,leafClusterMat,216);leafClusters.castShadow=false;leafClusters.receiveShadow=true;
+const snowClusterGeo=new THREE.IcosahedronGeometry(.25,0);
+const snowClusterMat=new THREE.MeshStandardMaterial({color:0xe5f4f5,roughness:.88,flatShading:true});
+const snowClusters=new THREE.InstancedMesh(snowClusterGeo,snowClusterMat,90);snowClusters.castShadow=false;snowClusters.receiveShadow=true;
+const foliageDummy=new THREE.Object3D(),foliageGreen=[0x075b34,0x08713d,0x0b8247,0x0d6d3e,0x12804a].map(c=>new THREE.Color(c));
+let boughIndex=0,leafIndex=0,snowIndex=0;
+for(let tier=0;tier<7;tier++){
+  const y=2.75+tier*.99,outerRadius=Math.max(.95,(10.05-y)*.49),count=tier%2?10:9;
+  for(let j=0;j<count;j++){
+    const angle=(j/count)*Math.PI*2+tier*.29+(Math.random()-.5)*.12;
+    const radial=outerRadius*(.91+Math.random()*.16);
+    const start=new THREE.Vector3(Math.sin(angle)*.22,y+.11,Math.cos(angle)*.22);
+    const end=new THREE.Vector3(Math.sin(angle)*radial,y-.40-Math.random()*.22,Math.cos(angle)*radial);
+    const direction=end.clone().sub(start),length=direction.length();
+    foliageDummy.position.copy(start).add(end).multiplyScalar(.5);
+    foliageDummy.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),direction.normalize());
+    foliageDummy.scale.set(1,length,1);foliageDummy.updateMatrix();boughs.setMatrixAt(boughIndex,foliageDummy.matrix);
+    boughs.setColorAt(boughIndex,foliageGreen[(tier+j)%foliageGreen.length]);boughIndex++;
+    for(let k=0;k<3;k++){
+      const f=.56+k*.19+(Math.random()-.5)*.07;
+      const centre=start.clone().lerp(end,f);
+      const sideOffset=(k===1?-.16:k===2?.16:0);
+      centre.x+=Math.cos(angle)*sideOffset;centre.z-=Math.sin(angle)*sideOffset;
+      foliageDummy.position.copy(centre);foliageDummy.rotation.set((Math.random()-.5)*.28,angle+(Math.random()-.5)*.24,(Math.random()-.5)*.26);
+      foliageDummy.scale.set(.92+Math.random()*.42,.48+Math.random()*.20,.70+Math.random()*.34);foliageDummy.updateMatrix();leafClusters.setMatrixAt(leafIndex,foliageDummy.matrix);
+      leafClusters.setColorAt(leafIndex,foliageGreen[(tier+j+k)%foliageGreen.length]);leafIndex++;
+      if(k===1&&tier>0&&Math.random()>.23&&snowIndex<snowClusters.count){
+        foliageDummy.position.copy(centre);foliageDummy.position.y+=.19;foliageDummy.rotation.set(0,angle,0);foliageDummy.scale.set(.66,.16,.48);foliageDummy.updateMatrix();snowClusters.setMatrixAt(snowIndex++,foliageDummy.matrix);
+      }
+    }
+  }
+}
+boughs.count=boughIndex;leafClusters.count=leafIndex;snowClusters.count=snowIndex;
+boughs.instanceMatrix.needsUpdate=true;leafClusters.instanceMatrix.needsUpdate=true;snowClusters.instanceMatrix.needsUpdate=true;
+if(boughs.instanceColor)boughs.instanceColor.needsUpdate=true;if(leafClusters.instanceColor)leafClusters.instanceColor.needsUpdate=true;
+tree.add(boughs,leafClusters,snowClusters);treeOccluders.push(boughs,leafClusters,snowClusters);
+let popupStack=40;
+function focusPopup(card){if(!card)return;popupStack=Math.min(2147483000,popupStack+1);card.style.zIndex=String(popupStack);}
+function addPopupCloseButton(card,accessibleLabel,onClose){
+  card.addEventListener('pointerdown',()=>focusPopup(card));
+  const close=document.createElement('button');close.type='button';close.className='popup-close';close.setAttribute('aria-label',accessibleLabel);close.title=accessibleLabel;close.textContent='×';
+  close.addEventListener('pointerdown',event=>{event.stopPropagation();focusPopup(card);});
+  close.addEventListener('click',event=>{event.preventDefault();event.stopPropagation();onClose();});
+  const header=card.querySelector('.popup-header');(header||card).appendChild(close);return close;
+}
+function createFactCard(ball,text,i){
+  const card=document.createElement('div');card.className='fact-card';
+  const header=document.createElement('div');header.className='popup-header';
+  const heading=document.createElement('strong');heading.textContent='Philippines Christmas fact';header.appendChild(heading);
+  const factText=document.createElement('span');factText.textContent=text;card.append(header,factText);
+  addPopupCloseButton(card,'Close Christmas fact',()=>{ball.userData.open=false;card.style.display='none';if(ball.userData.toggleRing)ball.userData.toggleRing.visible=false;ball.scale.setScalar(1);});
+  document.getElementById('factLayer').appendChild(card);ball.userData.card=card;ball.userData.open=false;labels.push({ball,card});
+}
+const ornaments=[],ornamentPositions=[];for(let i=0;i<52;i++){
+ let pos=null;for(let attempt=0;attempt<260;attempt++){const y=2.9+Math.random()*6.4,r=Math.max(.7,(10.6-y)*.53),ang=Math.random()*Math.PI*2,candidate=new THREE.Vector3(Math.sin(ang)*r,y,Math.cos(ang)*r);if(ornamentPositions.every(p=>p.distanceTo(candidate)>.70)){pos=candidate;break}}
+ if(!pos){const y=3+(i%12)*.53,r=Math.max(.8,(10.5-y)*.5),ang=i*2.399963;pos=new THREE.Vector3(Math.sin(ang)*r,y,Math.cos(ang)*r)}ornamentPositions.push(pos.clone());
+ const hue=(i/52+(Math.random()-.5)*.035+1)%1,colour=new THREE.Color().setHSL(hue,Math.random()>.35?.88:.72,.52),mat=new THREE.MeshStandardMaterial({color:colour,emissive:colour.clone().multiplyScalar(.34),emissiveIntensity:1.15,metalness:.42,roughness:.22}),o=new THREE.Mesh(new THREE.SphereGeometry(.31,20,16),mat);o.position.copy(pos);o.scale.setScalar(.84+Math.random()*.28);o.userData.fact=facts[i%facts.length];tree.add(o);
+ const capMat=new THREE.MeshStandardMaterial({color:0xc9a34d,metalness:.82,roughness:.24});const cap=new THREE.Mesh(new THREE.CylinderGeometry(.075,.095,.075,10),capMat);cap.position.y=.285;o.add(cap);const loop=new THREE.Mesh(new THREE.TorusGeometry(.052,.012,6,12),capMat);loop.rotation.x=Math.PI/2;loop.position.y=.34;o.add(loop);
+ const toggleRing=new THREE.Mesh(new THREE.TorusGeometry(.44,.055,10,28),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,depthTest:false}));toggleRing.visible=false;o.add(toggleRing);o.userData.toggleRing=toggleRing;ornaments.push(o);clickable.push(o);createFactCard(o,o.userData.fact,i)}
+// Deep-green insulated light cable with dense multicolour bulbs and soft local glows.
+const cableMat=new THREE.MeshStandardMaterial({color:0x123b2b,roughness:.62,metalness:.08});const cablePts=[];for(let i=0;i<190;i++){const y=3+i*.0365,r=Math.max(.58,(10.7-y)*.465),a=i*.31;cablePts.push(new THREE.Vector3(Math.sin(a)*r,y,Math.cos(a)*r))}const cable=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(cablePts),520,.038,8,false),cableMat);tree.add(cable);
+// The 95 individual tree-bulb meshes are one coloured InstancedMesh. Their
+// twinkle is animated by updating instance transforms instead of 95 draw calls.
+const treeBulbGeometry=new THREE.SphereGeometry(.105,10,8);
+// Supply a white per-vertex colour attribute so the instanced per-bulb colours
+// multiply against white instead of an unbound/missing vertex-colour attribute.
+// MeshBasic keeps the tiny bulbs vivid in the night scene, and toneMapped=false
+// prevents the renderer's tone mapping from washing their saturated colours out.
+const treeBulbWhiteVertexColours=new Float32Array(treeBulbGeometry.attributes.position.count*3);
+treeBulbWhiteVertexColours.fill(1);
+treeBulbGeometry.setAttribute('color',new THREE.BufferAttribute(treeBulbWhiteVertexColours,3));
+const treeBulbMaterial=new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true,toneMapped:false});
+const treeBulbMesh=new THREE.InstancedMesh(treeBulbGeometry,treeBulbMaterial,Math.ceil(cablePts.length/2));
+treeBulbMesh.castShadow=false;treeBulbMesh.receiveShadow=false;tree.add(treeBulbMesh);
+const bulbs=[],treeBulbDummy=new THREE.Object3D();
+for(let i=0;i<cablePts.length;i+=2){
+  const bulbColour=new THREE.Color().setHSL((i%42)/42,1,.66),index=bulbs.length;
+  bulbs.push({position:cablePts[i].clone(),phase:index*.55,colour:bulbColour.clone()});
+  treeBulbDummy.position.copy(cablePts[i]);treeBulbDummy.scale.setScalar(1);treeBulbDummy.updateMatrix();
+  treeBulbMesh.setMatrixAt(index,treeBulbDummy.matrix);treeBulbMesh.setColorAt(index,bulbColour);
+  // Emissive instanced bulbs replace expensive per-bulb PointLights.
+}
+treeBulbMesh.count=bulbs.length;treeBulbMesh.instanceMatrix.needsUpdate=true;if(treeBulbMesh.instanceColor)treeBulbMesh.instanceColor.needsUpdate=true;
+// A fine gold garland follows a neighbouring spiral, giving the foliage another festive layer.
+const goldGarlandPts=[];for(let i=0;i<190;i++){const y=3+i*.0365,r=Math.max(.62,(10.7-y)*.465)+.075,a=i*.31+.20;goldGarlandPts.push(new THREE.Vector3(Math.sin(a)*r,y,Math.cos(a)*r))}
+const goldGarland=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(goldGarlandPts),480,.023,6,false),new THREE.MeshStandardMaterial({color:0xc79b36,metalness:.72,roughness:.3}));tree.add(goldGarland);
+// Small illuminated parols echo the Filipino lanterns used throughout the village.
+const miniParolGeo=new THREE.ExtrudeGeometry(starShape(.36,.15),{depth:.055,bevelEnabled:true,bevelSize:.018,bevelThickness:.018});
+const miniParolColours=[0xff476c,0xffd447,0x39c9ef,0x64dc8a,0xff9b45];
+[4.05,5.35,6.55,7.65,8.65].forEach((y,i)=>{const angle=i*2.31+.4,r=Math.max(.8,(10.5-y)*.46),parol=new THREE.Group();const colour=miniParolColours[i%miniParolColours.length];const star=new THREE.Mesh(miniParolGeo,new THREE.MeshStandardMaterial({color:colour,emissive:colour,emissiveIntensity:1.1,metalness:.18,roughness:.3}));parol.add(star);parol.position.set(Math.sin(angle)*r,y,Math.cos(angle)*r);parol.rotation.y=angle;parol.scale.setScalar(.72+((i*7)%4)*.10);tree.add(parol);for(let tail=0;tail<3;tail++){const tassel=new THREE.Mesh(new THREE.BoxGeometry(.022,.30,.022),new THREE.MeshBasicMaterial({color:tail===1?0xffdf58:colour}));tassel.position.set((tail-1)*.12,-.43,.02);parol.add(tassel)}});
+// The Filipino parol lanterns remain on the tree; the flag bunting is kept
+// off the tree and used only on the village light strings and house eaves.
+const topper=new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(),{depth:.15,bevelEnabled:true,bevelSize:.05,bevelThickness:.05}),new THREE.MeshStandardMaterial({color:0xffe23b,emissive:0xff9d00,emissiveIntensity:2.3,metalness:.25,roughness:.22}));topper.position.y=10.45;tree.add(topper);
+  // Random interactive presents, while preserving the original scene unchanged.
+  const presentsGroup=new THREE.Group();scene.add(presentsGroup);const presentObjects=[];const presentFacts=[
+    'Christmas is celebrated on 25 December in many countries.',
+    'Decorated evergreen trees became a widespread Christmas tradition in the nineteenth century.',
+    'Gift giving at Christmas is associated with generosity and the gifts of the Magi.',
+    'Christmas stockings are traditionally filled with small gifts and treats.',
+    'Carolling brings groups together to sing seasonal songs.',
+    'Wreaths commonly symbolise continuity and the cycle of the seasons.',
+    'Festive lights developed from the tradition of placing candles on Christmas trees.',
+    'Boxing Day is observed on 26 December in the United Kingdom and several Commonwealth countries.',
+    'The word Advent comes from a Latin word meaning arrival or coming.',
+    'The four weeks before Christmas are known as Advent in many Christian traditions.',
+    'The poinsettia is also called the Christmas star because of its bright red bracts.',
+    'The song Silent Night was first performed in Austria in 1818.',
+    'Mistletoe is associated with a traditional Christmas custom of sharing a kiss beneath it.',
+    'The name Noel comes from an old French word associated with the Christmas season.',
+    'The custom of decorating Christmas trees spread from German-speaking parts of Europe.',
+    'A traditional gingerbread house is decorated with icing and sweets.',
+    'The twelve days of Christmas traditionally run from Christmas Day to the eve of Epiphany.',
+    'In the Philippines, Noche Buena is the festive meal shared on Christmas Eve.',
+    'Bibingka is often enjoyed during the Christmas season, especially after Simbang Gabi.',
+    'A parol is a Filipino star lantern inspired by the Star of Bethlehem.',
+    'Queso de bola and hamón are popular foods on many Filipino Noche Buena tables.',
+    'The Philippine Christmas season is famous for its long celebrations and early decorations.',
+    'The Feast of the Epiphany is also known as Three Kings’ Day.',
+    'Many people use evergreen branches at Christmas because they stay green through winter.'
+];
+  function disposePresent(o){o.traverse(n=>{n.geometry?.dispose();if(Array.isArray(n.material))n.material.forEach(m=>m.dispose());else n.material?.dispose()})}
+  function makePresent(x,z,inside,factIndex){
+    const g=new THREE.Group(),size=.42+Math.random()*.38;
+    const giftMat=new THREE.MeshPhongMaterial({color:new THREE.Color().setHSL(Math.random(),.78,.5),shininess:65});
+    const ribbonMat=new THREE.MeshPhongMaterial({color:Math.random()>.5?0xffd43b:0xffffff,shininess:100});
+    // Box base and crossed ribbons.
+    const base=new THREE.Mesh(new THREE.BoxGeometry(size,size*.62,size),giftMat);base.position.y=size*.31;base.castShadow=false;base.receiveShadow=false;g.add(base);
+    const ribbonA=new THREE.Mesh(new THREE.BoxGeometry(size*1.03,size*.64,.075),ribbonMat);ribbonA.position.y=size*.32;g.add(ribbonA);
+    const ribbonB=new THREE.Mesh(new THREE.BoxGeometry(.075,size*.64,size*1.03),ribbonMat);ribbonB.position.y=size*.32;g.add(ribbonB);
+    // Lid is hinged along its rear edge so it visibly swings open.
+    const lidPivot=new THREE.Group();lidPivot.position.set(0,size*.62,-size*.5);g.add(lidPivot);
+    const lid=new THREE.Mesh(new THREE.BoxGeometry(size*1.06,size*.14,size*1.06),giftMat.clone());lid.position.set(0,size*.07,size*.5);lid.castShadow=false;lid.receiveShadow=false;lidPivot.add(lid);
+    const lidRibbon=new THREE.Mesh(new THREE.BoxGeometry(size*.14,size*.012,size*1.04),ribbonMat);lidRibbon.position.set(0,size*.145,size*.5);lidPivot.add(lidRibbon);
+    const lidCross=new THREE.Mesh(new THREE.BoxGeometry(size*1.04,size*.012,size*.14),ribbonMat);lidCross.position.set(0,size*.145,size*.5);lidPivot.add(lidCross);
+    const bowA=new THREE.Mesh(new THREE.TorusGeometry(size*.13,.028,8,18),ribbonMat);bowA.rotation.x=Math.PI/2;bowA.position.set(-size*.12,size*.17,size*.5);lidPivot.add(bowA);
+    const bowB=bowA.clone();bowB.position.x=size*.12;lidPivot.add(bowB);
+    // Hidden white star and soft glow are revealed as the lid opens.
+    const glowMat=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:3.2,roughness:.2});
+    const reveal=new THREE.Mesh(new THREE.OctahedronGeometry(size*.22,1),glowMat);reveal.position.set(0,size*.82,0);reveal.visible=false;g.add(reveal);
+    const halo=new THREE.Mesh(new THREE.SphereGeometry(size*.31,16,12),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));halo.position.copy(reveal.position);halo.visible=false;g.add(halo);
+    // Emissive reveal mesh and translucent halo provide the white glow without
+    // creating one additional dynamic PointLight per present.
+    const card=document.createElement('div');card.className='present-fact';
+    const header=document.createElement('div');header.className='popup-header';
+    const heading=document.createElement('strong');heading.textContent='Christmas fun fact!';header.appendChild(heading);
+    const factText=document.createElement('span');factText.textContent=presentFacts[factIndex%presentFacts.length];
+    card.append(header,factText);addPopupCloseButton(card,'Close Christmas fun fact',()=>{g.userData.open=false;setPresentJingleState(g,false);card.style.display='none';});document.getElementById('factLayer').appendChild(card);
+    g.position.set(x,.12,z);
+    // Combine the two crossed ribbons into one body mesh, and the lid's ribbon
+    // and bow details into one child mesh. Keep lid, reveal and halo independent.
+    mergeStaticMeshesIntoRoot(g,new Set([lidPivot,reveal,halo]));
+    mergeStaticMeshesIntoRoot(lidPivot,new Set([lid]));
+    // A fine gold outline marks every active gift as an interactive present.
+    // It is part of the pooled gift root, so it follows each gift on regeneration.
+    const openOutline=new THREE.LineSegments(
+      new THREE.EdgesGeometry(new THREE.BoxGeometry(size*1.16,size*.88,size*1.16)),
+      new THREE.LineBasicMaterial({color:0xffe9a3,transparent:true,opacity:.96,toneMapped:false,depthTest:true})
+    );
+    openOutline.position.y=size*.38;openOutline.renderOrder=3;g.add(openOutline);
+    g.userData.present=true;g.userData.active=true;g.userData.open=false;g.userData.openProgress=0;g.userData.baseY=.12;g.userData.region=inside?'inside':'outside';
+    g.userData.lidPivot=lidPivot;g.userData.reveal=reveal;g.userData.halo=halo;g.userData.openOutline=openOutline;g.userData.card=card;g.userData.fact=factText.textContent;
+    presentsGroup.add(g);presentObjects.push(g);clickable.push(g);
+  }
+  // Candidate offsets are generated once. Regeneration only rotates through this
+  // pool and tests them against the current shared railway spatial hash.
+  const presentInnerCandidates=Array.from({length:256},()=>{const a=Math.random()*Math.PI*2,r=2.2+Math.random()*4.1;return {x:Math.cos(a)*r,z:Math.sin(a)*r};});
+  const presentOuterCandidates=Array.from({length:256},()=>{const a=Math.random()*Math.PI*2,r=13.0+Math.random()*7.0;return {x:Math.cos(a)*r,z:Math.sin(a)*r};});
+  function generatePresents(){
+    // Regeneration closes all gifts and stops the shared jingle loop.
+    stopAllPresentTambourines();
+    // Allocate the complete gift pool during initial scene setup. Regeneration
+    // thereafter only toggles visibility and transforms; it never constructs
+    // new gift meshes, materials, lights or DOM cards.
+    while(presentObjects.length<32){
+      const index=presentObjects.length;makePresent(0,0,true,index);
+      presentObjects[presentObjects.length-1].visible=false;presentObjects[presentObjects.length-1].position.y=-1000;
+    }
+    // Return pooled presents to the hidden state without detaching/re-attaching
+    // Object3D hierarchies on every route change.
+    presentObjects.forEach(p=>{
+      const u=p.userData;u.active=false;u.open=false;u.openProgress=0;u.card.style.display='none';p.visible=false;p.position.y=-1000;
+      u.lidPivot.rotation.set(0,0,0);u.reveal.visible=false;u.halo.visible=false;
+      p.rotation.set(0,0,0);p.scale.setScalar(1);
+    });
+
+    const count=17+Math.floor(Math.random()*16),insideTarget=Math.ceil(count/2),outsideTarget=count-insideTarget;
+    const rotation=Math.random()*Math.PI*2,cs=Math.cos(rotation),sn=Math.sin(rotation);
+    const placed=[],chosen=[];
+    // There are at most 32 gifts, so a compact linear test against accepted gifts
+    // is cheaper than allocating and maintaining another spatial map.
+    function clearCandidate(x,z){
+      if(routeClearanceSqAt(x,z,PRESENT_TRACK_CLEARANCE_SQ)<PRESENT_TRACK_CLEARANCE_SQ)return false;
+      for(let i=0;i<placed.length;i++){
+        const q=placed[i],dx=x-q.x,dz=z-q.z;
+        if(dx*dx+dz*dz<PRESENT_GIFT_CLEARANCE_SQ)return false;
+      }
+      return true;
+    }
+    function takeCandidates(pool,target,isInside){
+      let accepted=0;
+      const offset=Math.floor(Math.random()*pool.length);
+      for(let n=0;n<pool.length&&accepted<target;n++){
+        const q=pool[(offset+n)%pool.length];
+        const x=routeCentre.x+q.x*cs-q.z*sn,z=routeCentre.z+q.x*sn+q.z*cs;
+        if(clearCandidate(x,z)){const item={x,z,inside:isInside};placed.push(item);chosen.push(item);accepted++;}
+      }
+    }
+    takeCandidates(presentInnerCandidates,insideTarget,true);
+    takeCandidates(presentOuterCandidates,outsideTarget,false);
+
+    // If an unusually tight route rejects the precomputed pool, use a small,
+    // strictly bounded fallback search rather than retrying 90 times per gift.
+    for(let attempt=0;chosen.length<count&&attempt<96;attempt++){
+      const inside=chosen.length<insideTarget,a=Math.random()*Math.PI*2;
+      const r=inside?2.2+Math.random()*4.1:13.0+Math.random()*7.0;
+      const x=routeCentre.x+Math.cos(a)*r,z=routeCentre.z+Math.sin(a)*r;
+      if(clearCandidate(x,z)){const item={x,z,inside};placed.push(item);chosen.push(item);}
+    }
+
+    for(let i=0;i<chosen.length;i++){
+      const item=chosen[i],inside=item.inside;
+      let present=presentObjects[i];
+      if(!present){makePresent(item.x,item.z,inside,i);present=presentObjects[presentObjects.length-1];}
+      else{
+        const u=present.userData;u.active=true;u.region=inside?'inside':'outside';u.fact=presentFacts[i%presentFacts.length];
+        if(present.userData.card.children[1])present.userData.card.children[1].textContent=u.fact;
+        present.position.set(item.x,.12,item.z);u.baseY=.12;u.open=false;u.openProgress=0;
+        u.lidPivot.rotation.set(0,0,0);u.reveal.visible=false;u.halo.visible=false;
+        present.rotation.set(0,0,0);present.scale.setScalar(1);present.visible=true;u.card.style.display='none';u.card.style.zIndex='9';
+      }
+      present.userData.active=true;present.visible=true;
+    }
+  }
+  // Present generation is deferred until the initial route exists.
+// Decorated snowman with a striped scarf, twig arms, expressive face and hat details.
+const snowman=new THREE.Group();snowman.position.set(7.2,1.15,1);scene.add(snowman);
+const snowMat=new THREE.MeshStandardMaterial({color:0xf6fbff,roughness:.78,metalness:.02});
+[[1.25,0],[.9,1.65],[.63,2.85]].forEach((v,i)=>{const geo=new THREE.SphereGeometry(v[0],32,24);const s=new THREE.Mesh(geo,snowMat);s.position.y=v[1];s.castShadow=true;s.receiveShadow=true;snowman.add(s)});
+const coalMat=new THREE.MeshStandardMaterial({color:0x171b20,roughness:.48});
+const hatMat=new THREE.MeshStandardMaterial({color:0x17202b,roughness:.42,metalness:.08});
+const hat=new THREE.Mesh(new THREE.CylinderGeometry(.52,.63,.85,28),hatMat);hat.position.y=3.65;hat.castShadow=true;snowman.add(hat);
+const brim=new THREE.Mesh(new THREE.CylinderGeometry(.83,.83,.09,32),hatMat);brim.position.y=3.28;brim.castShadow=true;snowman.add(brim);
+// Red hat band and small gold buckle make the top hat read more clearly at a distance.
+const hatBand=new THREE.Mesh(new THREE.CylinderGeometry(.535,.595,.16,28),new THREE.MeshStandardMaterial({color:0xb41f35,roughness:.48}));hatBand.position.y=3.43;snowman.add(hatBand);
+const buckle=new THREE.Mesh(new THREE.BoxGeometry(.19,.12,.035),new THREE.MeshStandardMaterial({color:0xe7bd55,metalness:.72,roughness:.25}));buckle.position.set(0,3.44,.59);snowman.add(buckle);
+// A thick festive scarf wraps the neck; the front tail hangs over the middle snowball.
+const scarfMat=new THREE.MeshStandardMaterial({color:0xb51f3a,roughness:.62});
+const scarfRing=new THREE.Mesh(new THREE.TorusGeometry(.59,.13,10,40),scarfMat);scarfRing.rotation.x=Math.PI/2;scarfRing.position.y=2.39;scarfRing.castShadow=true;snowman.add(scarfRing);
+const scarfTail=new THREE.Mesh(new THREE.BoxGeometry(.28,.72,.13),scarfMat);scarfTail.position.set(.22,1.99,.73);scarfTail.rotation.z=-.12;scarfTail.castShadow=true;snowman.add(scarfTail);
+const scarfStripeMat=new THREE.MeshStandardMaterial({color:0xf2d16a,metalness:.12,roughness:.55});
+for(let i=0;i<3;i++){const stripe=new THREE.Mesh(new THREE.BoxGeometry(.285,.045,.14),scarfStripeMat);stripe.position.set(.22,2.23-i*.20,.735);snowman.add(stripe)}
+// Eyes, carrot nose, coal smile and soft rosy cheeks.
+[-.18,.18].forEach(x=>{const eye=new THREE.Mesh(new THREE.SphereGeometry(.072,14,12),coalMat);eye.position.set(x,2.99,.585);eye.castShadow=true;snowman.add(eye)});
+const nose=new THREE.Mesh(new THREE.ConeGeometry(.105,.58,16),new THREE.MeshStandardMaterial({color:0xf27b27,roughness:.5}));nose.rotation.x=Math.PI/2;nose.position.set(0,2.81,.84);nose.castShadow=true;snowman.add(nose);
+const smilePts=[new THREE.Vector3(-.23,2.67,.555),new THREE.Vector3(-.13,2.61,.584),new THREE.Vector3(0,2.59,.595),new THREE.Vector3(.13,2.61,.584),new THREE.Vector3(.23,2.67,.555)];
+const smile=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(smilePts),24,.022,6,false),coalMat);snowman.add(smile);
+const cheekMat=new THREE.MeshStandardMaterial({color:0xe99c9c,roughness:.8,transparent:true,opacity:.55});[-1,1].forEach(side=>{const cheek=new THREE.Mesh(new THREE.SphereGeometry(.09,12,10),cheekMat);cheek.position.set(side*.36,2.72,.50);cheek.scale.set(1,.62,.34);snowman.add(cheek)});
+// Three coal buttons follow the curved surface of the middle snowball.
+for(let i=0;i<3;i++){const y=1.94-i*.36,dy=y-1.65,z=Math.sqrt(Math.max(.1,.9*.9-dy*dy))+.015;const button=new THREE.Mesh(new THREE.SphereGeometry(.085,14,12),coalMat);button.position.set(0,y,z);button.castShadow=true;snowman.add(button)}
+// Twig arms are built from tapered segments, with a small fork on each hand.
+const twigMat=new THREE.MeshStandardMaterial({color:0x65432d,roughness:.85});
+function addSnowTwig(a,b,r=.075){const av=new THREE.Vector3(...a),bv=new THREE.Vector3(...b),d=bv.clone().sub(av),mesh=new THREE.Mesh(new THREE.CylinderGeometry(r*.72,r,d.length(),8),twigMat);mesh.position.copy(av).add(bv).multiplyScalar(.5);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());mesh.castShadow=true;snowman.add(mesh);return mesh}
+for(const side of [-1,1]){
+ const shoulder=[side*.70,2.06,.02],hand=[side*1.43,2.52,.02],fork=[side*1.72,2.80,.02];
+ addSnowTwig(shoulder,hand,.082);addSnowTwig(hand,fork,.055);addSnowTwig([side*1.43,2.52,.02],[side*1.68,2.49,.02],.048);
+}
+// A couple of tiny snow highlights give the body a softly frosted finish.
+const frostMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.25,metalness:.04,emissive:0x334455,emissiveIntensity:.08});
+for(let i=0;i<14;i++){const y=.25+(i*37%100)/100*3.0,angle=i*2.399963,r=y<1.1?1.25:y<2.4?.9:.63,z=Math.sqrt(Math.max(.05,r*r-Math.pow(y-(y<1.1?0:y<2.4?1.65:2.85),2)));const fleck=new THREE.Mesh(new THREE.SphereGeometry(.025+(i%3)*.008,8,6),frostMat);fleck.position.set(Math.sin(angle)*z,y,Math.cos(angle)*z);snowman.add(fleck)}
+snowman.userData.snowman=true;clickable.push(snowman);
+// Offset figure-eight railway wrapping around both the tree and snowman.
+// The two lobes are centred near x=-2.4 and x=7.2, keeping the crossover clear of the tree trunk.
+const trackGroup=new THREE.Group();scene.add(trackGroup);
+const routeCentre=new THREE.Vector3(2.4,.15,0),routePoints=[];
+let routeCurve,routeLength;
+// Stronger variation in radius and angular spacing creates noticeably different closed routes.
+function generateRoute(){
+ routePoints.length=0;
+ const routeNodes=10+Math.floor(Math.random()*9),angles=[];
+ for(let i=0;i<routeNodes;i++)angles.push(i/routeNodes*Math.PI*2+(Math.random()-.5)*.24);
+ angles.sort((a,b)=>a-b);
+ for(let i=0;i<routeNodes;i++){
+   const a=angles[i],wave=1+Math.sin(a*(2+Math.floor(Math.random()*4))+Math.random()*6.28)*.16;
+   const rx=(10.8+Math.random()*4.4)*wave,rz=(7.7+Math.random()*4.0)*(2-wave*.72);
+   routePoints.push(new THREE.Vector3(routeCentre.x+Math.cos(a)*rx,.15,routeCentre.z+Math.sin(a)*rz));
+ }
+ routeCurve=new THREE.CatmullRomCurve3(routePoints,true,'centripetal',.5);
+ routeLength=routeCurve.getLength();
+}
+generateRoute();
+const pathPoint=u=>routeCurve.getPointAt(((u%(Math.PI*2))+Math.PI*2)%(Math.PI*2)/(Math.PI*2));
+
+// One reusable railway spatial hash serves present placement and pedestrian
+// navigation. A 6 m cell size makes a 3x3 neighbourhood sufficient for the
+// largest (6 m) pedestrian clearance radius.
+const ROUTE_GRID_CELL_SIZE=6;
+const ROUTE_GRID_NEIGHBOURS=1;
+const PRESENT_TRACK_CLEARANCE=2.15;
+const PRESENT_TRACK_CLEARANCE_SQ=PRESENT_TRACK_CLEARANCE*PRESENT_TRACK_CLEARANCE;
+const PRESENT_GIFT_CLEARANCE=1.25;
+const PRESENT_GIFT_CLEARANCE_SQ=PRESENT_GIFT_CLEARANCE*PRESENT_GIFT_CLEARANCE;
+const WALKER_TRACK_CLEARANCE=6.0;
+const routeSafetySamples=[],routeSafetyGrid=new Map();
+const routeGridKey=(cx,cz)=>(cx+2048)*4096+(cz+2048);
+function rebuildRouteSafetySamples(){
+  routeSafetySamples.length=0;routeSafetyGrid.clear();
+  const sampleCount=300;
+  for(let i=0;i<sampleCount;i++){
+    const p=pathPoint(i/sampleCount*Math.PI*2),sample={x:p.x,z:p.z};
+    routeSafetySamples.push(sample);
+    const cx=Math.floor(sample.x/ROUTE_GRID_CELL_SIZE),cz=Math.floor(sample.z/ROUTE_GRID_CELL_SIZE),key=routeGridKey(cx,cz);
+    let bucket=routeSafetyGrid.get(key);if(!bucket){bucket=[];routeSafetyGrid.set(key,bucket);}bucket.push(sample);
+  }
+}
+function routeClearanceSqAt(x,z,maxDistanceSq){
+  const cx=Math.floor(x/ROUTE_GRID_CELL_SIZE),cz=Math.floor(z/ROUTE_GRID_CELL_SIZE);
+  let nearest=maxDistanceSq;
+  for(let ox=-ROUTE_GRID_NEIGHBOURS;ox<=ROUTE_GRID_NEIGHBOURS;ox++){
+    for(let oz=-ROUTE_GRID_NEIGHBOURS;oz<=ROUTE_GRID_NEIGHBOURS;oz++){
+      const bucket=routeSafetyGrid.get(routeGridKey(cx+ox,cz+oz));if(!bucket)continue;
+      for(let i=0;i<bucket.length;i++){
+        const q=bucket[i],dx=x-q.x,dz=z-q.z,d=dx*dx+dz*dz;
+        if(d<nearest)nearest=d;
+      }
+    }
+  }
+  return nearest;
+}
+function routeClearanceAt(x,z,maxDistance=WALKER_TRACK_CLEARANCE){return Math.sqrt(routeClearanceSqAt(x,z,maxDistance*maxDistance));}
+rebuildRouteSafetySamples();
+const railMat=new THREE.MeshStandardMaterial({color:0x353a40,metalness:.82,roughness:.27});
+const sleeperMat=new THREE.MeshStandardMaterial({color:0x70401f,roughness:.9});
+// Reuse one sleeper geometry and draw all sleepers in a single InstancedMesh.
+const sleeperGeometry=new THREE.BoxGeometry(1.72,.10,.22);
+const trackTempObject=new THREE.Object3D();
+function tangentAt(u){const q=(((u%(Math.PI*2))+Math.PI*2)%(Math.PI*2))/(Math.PI*2);return routeCurve.getTangentAt(q).normalize()}
+function clearTrackGeometry(){
+  for(let i=trackGroup.children.length-1;i>=0;i--){
+    const child=trackGroup.children[i];trackGroup.remove(child);
+    // Rail tubes are route-specific; the shared sleeper geometry and materials remain cached.
+    if(child.userData.routeGeometry&&child.geometry)child.geometry.dispose();
+  }
+}
+function buildTrack(){
+  clearTrackGeometry();
+  // Calculate both rail offsets in one pass instead of sampling the route twice.
+  const leftPoints=[],rightPoints=[],railSamples=144;
+  for(let i=0;i<=railSamples;i++){
+    const u=i/railSamples*Math.PI*2,p=pathPoint(u),tan=tangentAt(u);
+    const nx=-tan.z, nz=tan.x, inv=1/Math.max(1e-6,Math.hypot(nx,nz));
+    leftPoints.push(new THREE.Vector3(p.x+nx*inv*.55,p.y,p.z+nz*inv*.55));
+    rightPoints.push(new THREE.Vector3(p.x-nx*inv*.55,p.y,p.z-nz*inv*.55));
+  }
+  const railCurveA=new THREE.CatmullRomCurve3(leftPoints,true),railCurveB=new THREE.CatmullRomCurve3(rightPoints,true);
+  [railCurveA,railCurveB].forEach(curve=>{
+    const rail=new THREE.Mesh(new THREE.TubeGeometry(curve,192,.08,5,true),railMat);
+    rail.userData.routeGeometry=true;rail.castShadow=true;rail.receiveShadow=true;trackGroup.add(rail);
+  });
+  // One instanced draw call replaces hundreds of individual sleeper meshes.
+  const sleeperCount=Math.max(72,Math.ceil(routeLength/.62));
+  const sleepers=new THREE.InstancedMesh(sleeperGeometry,sleeperMat,sleeperCount);
+  sleepers.castShadow=true;sleepers.receiveShadow=true;
+  for(let i=0;i<sleeperCount;i++){
+    const u=i/sleeperCount*Math.PI*2,p=pathPoint(u),tan=tangentAt(u);
+    trackTempObject.position.copy(p);trackTempObject.position.y=.045;
+    trackTempObject.rotation.set(0,Math.atan2(tan.x,tan.z),0);
+    trackTempObject.scale.set(1,1,1);trackTempObject.updateMatrix();
+    sleepers.setMatrixAt(i,trackTempObject.matrix);
+  }
+  sleepers.instanceMatrix.needsUpdate=true;trackGroup.add(sleepers);
+}
+buildTrack();generatePresents();
+
+// Small Noche Buena displays add recognisable Filipino Christmas treats around
+// the tree without blocking the railway or the randomly placed interactive gifts.
+function makeNocheBuenaDisplay(type,x,z,rotation){
+  const group=new THREE.Group(),wood=new THREE.MeshStandardMaterial({color:0x795034,roughness:.88}),trim=new THREE.MeshStandardMaterial({color:0xe3bd65,metalness:.28,roughness:.5});
+  const cloth=new THREE.MeshStandardMaterial({color:type===0?0x176443:type===1?0x8b263b:0x254a80,roughness:.84});
+  const dark=new THREE.MeshStandardMaterial({color:0x3c2924,roughness:.86}),leafMat=new THREE.MeshStandardMaterial({color:0x347b43,roughness:.9});
+  const table=new THREE.Mesh(new THREE.BoxGeometry(1.45,.13,.88),wood);table.position.y=.78;table.castShadow=true;table.receiveShadow=true;group.add(table);
+  for(const sx of [-.59,.59])for(const sz of [-.31,.31]){const leg=new THREE.Mesh(new THREE.BoxGeometry(.10,.76,.10),wood);leg.position.set(sx,.38,sz);leg.castShadow=true;group.add(leg);}
+  const frontCloth=new THREE.Mesh(new THREE.BoxGeometry(1.38,.29,.055),cloth);frontCloth.position.set(0,.59,.445);group.add(frontCloth);
+  const goldStripe=new THREE.Mesh(new THREE.BoxGeometry(1.38,.035,.065),trim);goldStripe.position.set(0,.47,.448);group.add(goldStripe);
+  const signBoard=new THREE.Mesh(new THREE.BoxGeometry(1.12,.31,.07),wood);signBoard.position.set(0,1.22,-.05);group.add(signBoard);
+  const sign=new THREE.Mesh(new THREE.PlaneGeometry(1.02,.22),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture((()=>{const c=document.createElement('canvas');c.width=512;c.height=128;const q=c.getContext('2d');q.fillStyle='#81283a';q.fillRect(0,0,512,128);q.strokeStyle='#f3d36c';q.lineWidth=9;q.strokeRect(8,8,496,112);q.fillStyle='#ffe6a1';q.font='bold 48px Georgia';q.textAlign='center';q.textBaseline='middle';q.fillText(type===0?'BIBINGKA':type===1?'PUTO BUMBONG':'QUESO DE BOLA',256,66);return c;})()),toneMapped:false}));
+  sign.position.set(0,1.22,-.009);group.add(sign);
+  const leafGeo=new THREE.SphereGeometry(1,14,10);
+  function leaf(px,pz,scale=1){const mesh=new THREE.Mesh(leafGeo,leafMat);mesh.position.set(px,.91,pz);mesh.scale.set(.42*scale,.025,.25*scale);group.add(mesh);}
+  leaf(-.28,-.10);leaf(.28,-.10);
+  if(type===0){
+    const cakeMat=new THREE.MeshStandardMaterial({color:0xe6bf78,roughness:.92}),toastMat=new THREE.MeshStandardMaterial({color:0x8f512e,roughness:.96});
+    for(let i=0;i<6;i++){const px=(i%3-1)*.25,pz=(Math.floor(i/3)-.5)*.28,cake=new THREE.Mesh(new THREE.CylinderGeometry(.115,.13,.085,12),cakeMat);cake.position.set(px,1.00,pz-.08);group.add(cake);for(let k=0;k<3;k++){const spot=new THREE.Mesh(new THREE.SphereGeometry(.023,7,6),toastMat);spot.scale.set(1,.35,1);spot.position.set(px+(k-1)*.047,1.047,pz-.08);group.add(spot);}}
+  }else if(type===1){
+    const purpleMat=new THREE.MeshStandardMaterial({color:0x74438d,roughness:.88}),coconutMat=new THREE.MeshStandardMaterial({color:0xf5e8cf,roughness:.95});
+    for(let i=0;i<4;i++){const roll=new THREE.Mesh(new THREE.CylinderGeometry(.095,.095,.52,10),purpleMat);roll.rotation.z=Math.PI/2;roll.position.set(-.28+i*.18,1.02,-.08);group.add(roll);}
+    for(let i=0;i<14;i++){const bit=new THREE.Mesh(new THREE.SphereGeometry(.025,6,5),coconutMat);bit.position.set(-.36+(i%7)*.11,1.10,-.19+Math.floor(i/7)*.20);group.add(bit);}
+  }else{
+    const cheeseMat=new THREE.MeshStandardMaterial({color:0xb93135,roughness:.7}),hamMat=new THREE.MeshStandardMaterial({color:0xa9573b,roughness:.78});
+    const cheese=new THREE.Mesh(new THREE.SphereGeometry(.245,18,14),cheeseMat);cheese.scale.set(1,.92,1);cheese.position.set(-.26,1.17,-.08);group.add(cheese);
+    const cheeseStar=new THREE.Mesh(bannerStarGeometry,trim);cheeseStar.position.set(-.26,1.17,.157);cheeseStar.scale.setScalar(.48);group.add(cheeseStar);
+    const ham=new THREE.Mesh(new THREE.SphereGeometry(.28,16,12),hamMat);ham.scale.set(1.28,.70,.88);ham.position.set(.32,1.12,-.08);group.add(ham);
+  }
+  group.position.set(x,0,z);group.rotation.y=rotation;mergeStaticMeshesIntoRoot(group);scene.add(group);return group;
+}
+const nocheBuenaDisplaySpots=[],nocheBuenaDisplays=[];
+function generateNocheBuenaDisplays(){
+  nocheBuenaDisplaySpots.length=0;
+  const candidates=[];
+  for(const radius of [6.7,7.35,8.0,8.65,9.3,9.95])for(let i=0;i<48;i++){
+    const angle=i/48*Math.PI*2,x=Math.cos(angle)*radius,z=Math.sin(angle)*radius;
+    // Keep the displays clear of the railway, the tree footprint and the snowman.
+    if(x*x+z*z<6.2*6.2)continue;
+    if(routeClearanceSqAt(x,z,2.7*2.7)<2.7*2.7)continue;
+    const snowDx=x-snowman.position.x,snowDz=z-snowman.position.z;
+    if(snowDx*snowDx+snowDz*snowDz<3.7*3.7)continue;
+    if(presentObjects.some(p=>p.userData.active&&((p.position.x-x)**2+(p.position.z-z)**2)<2.1*2.1))continue;
+    if(candidates.some(p=>(p.x-x)**2+(p.z-z)**2<3.35*3.35))continue;
+    candidates.push({x,z,angle});
+  }
+  candidates.sort((a,b)=>a.angle-b.angle);
+  const chosen=[];
+  for(let i=0;i<candidates.length&&chosen.length<3;i++){
+    const c=candidates[i];if(chosen.every(p=>(p.x-c.x)**2+(p.z-c.z)**2>=3.35*3.35))chosen.push(c);
+  }
+  chosen.forEach((p,i)=>{
+    nocheBuenaDisplaySpots.push({x:p.x,z:p.z});
+    let display=nocheBuenaDisplays[i];
+    if(!display){display=makeNocheBuenaDisplay(i,p.x,p.z,Math.atan2(-p.x,-p.z));nocheBuenaDisplays[i]=display;}
+    else{display.position.set(p.x,0,p.z);display.rotation.y=Math.atan2(-p.x,-p.z);display.visible=true;}
+  });
+  for(let i=chosen.length;i<nocheBuenaDisplays.length;i++)nocheBuenaDisplays[i].visible=false;
+}
+generateNocheBuenaDisplays();
+
+// Regenerating Filipino Christmas decorations around the tree. These are placed
+// on the snowy ground, outside the tree footprint and clear of the current track,
+// the snowman, existing Noche Buena displays and interactive presents.
+const treeFestivalDecorations=new THREE.Group();scene.add(treeFestivalDecorations);
+const TREE_DECOR_PAROL_MAX=8,TREE_DECOR_GIFT_MAX=6,TREE_DECOR_BASKET_MAX=5;
+const treeDecorPoleGeometry=new THREE.CylinderGeometry(.045,.072,1.22,8);
+const treeDecorPoleMaterial=new THREE.MeshStandardMaterial({color:0x795334,roughness:.9});
+const treeDecorStarMaterial=new THREE.MeshStandardMaterial({color:0xffffff,emissive:0xffffff,emissiveIntensity:.75,metalness:.16,roughness:.34});
+const treeDecorTailMaterial=new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false});
+const treeDecorParolPoles=new THREE.InstancedMesh(treeDecorPoleGeometry,treeDecorPoleMaterial,TREE_DECOR_PAROL_MAX);
+const treeDecorParolStars=new THREE.InstancedMesh(miniParolGeo,treeDecorStarMaterial,TREE_DECOR_PAROL_MAX);
+const treeDecorParolTails=new THREE.InstancedMesh(new THREE.BoxGeometry(.025,.30,.025),treeDecorTailMaterial,TREE_DECOR_PAROL_MAX*3);
+const treeDecorGiftBodies=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.58,metalness:.05}),TREE_DECOR_GIFT_MAX*2);
+const treeDecorGiftRibbonX=new THREE.InstancedMesh(new THREE.BoxGeometry(.12,1,.12),new THREE.MeshStandardMaterial({color:0xffd75a,emissive:0x6b3b08,emissiveIntensity:.22,metalness:.42,roughness:.4}),TREE_DECOR_GIFT_MAX*2);
+const treeDecorGiftRibbonZ=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,.12),new THREE.MeshStandardMaterial({color:0xffd75a,emissive:0x6b3b08,emissiveIntensity:.22,metalness:.42,roughness:.4}),TREE_DECOR_GIFT_MAX*2);
+const treeDecorGiftBows=new THREE.InstancedMesh(new THREE.TorusGeometry(.105,.026,6,12),new THREE.MeshStandardMaterial({color:0xffe7a2,metalness:.48,roughness:.32}),TREE_DECOR_GIFT_MAX*2);
+const treeDecorBasketBodies=new THREE.InstancedMesh(new THREE.CylinderGeometry(.34,.25,.38,10),new THREE.MeshStandardMaterial({color:0x986536,roughness:.96}),TREE_DECOR_BASKET_MAX);
+const treeDecorBasketRims=new THREE.InstancedMesh(new THREE.TorusGeometry(.30,.035,7,14),new THREE.MeshStandardMaterial({color:0xe0b967,metalness:.12,roughness:.74}),TREE_DECOR_BASKET_MAX);
+const treeDecorBasketFruit=new THREE.InstancedMesh(new THREE.SphereGeometry(.14,10,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:.72}),TREE_DECOR_BASKET_MAX*5);
+const treeDecorBatches=[treeDecorParolPoles,treeDecorParolStars,treeDecorParolTails,treeDecorGiftBodies,treeDecorGiftRibbonX,treeDecorGiftRibbonZ,treeDecorGiftBows,treeDecorBasketBodies,treeDecorBasketRims,treeDecorBasketFruit];
+treeDecorBatches.forEach(batch=>{batch.castShadow=false;batch.receiveShadow=false;batch.frustumCulled=false;treeFestivalDecorations.add(batch);});
+const treeDecorDummy=new THREE.Object3D();
+const treeDecorGiftColours=[0xb82e42,0x1e6091,0x27764e,0x754a9b,0xd17b27,0xb94c78,0x246e75];
+const treeDecorFruitColours=[0xc83238,0xf0c33f,0x36834d,0xe28b36,0x9d3b63];
+function setTreeDecorInstance(batch,index,x,y,z,rotation,sx,sy,sz,colour){
+  treeDecorDummy.position.set(x,y,z);treeDecorDummy.rotation.set(0,rotation,0);treeDecorDummy.scale.set(sx,sy,sz);treeDecorDummy.updateMatrix();
+  batch.setMatrixAt(index,treeDecorDummy.matrix);if(colour!==undefined)batch.setColorAt(index,new THREE.Color(colour));
+}
+function treeDecorationSpotIsClear(x,z,accepted){
+  const fromTreeSq=x*x+z*z;
+  // Leave a wide open ring around the evergreen and keep the props near its base.
+  if(fromTreeSq<4.85*4.85||fromTreeSq>12.9*12.9)return false;
+  const trackClearance=3.15,trackClearanceSq=trackClearance*trackClearance;
+  if(routeClearanceSqAt(x,z,trackClearanceSq)<trackClearanceSq)return false;
+  const snowDx=x-snowman.position.x,snowDz=z-snowman.position.z;
+  if(snowDx*snowDx+snowDz*snowDz<3.35*3.35)return false;
+  for(const display of nocheBuenaDisplaySpots){const dx=x-display.x,dz=z-display.z;if(dx*dx+dz*dz<2.55*2.55)return false;}
+  for(const present of presentObjects){if(!present.userData.active)continue;const dx=x-present.position.x,dz=z-present.position.z;if(dx*dx+dz*dz<1.85*1.85)return false;}
+  for(const point of accepted){const dx=x-point.x,dz=z-point.z;if(dx*dx+dz*dz<2.45*2.45)return false;}
+  return true;
+}
+function generateTreeFestivalDecorations(){
+  const placements=[];
+  // Random candidates are bounded; the shared railway spatial hash rejects any
+  // point too close to the newly generated route before an instance is accepted.
+  for(let attempt=0;attempt<1500&&placements.length<TREE_DECOR_PAROL_MAX+TREE_DECOR_GIFT_MAX+TREE_DECOR_BASKET_MAX;attempt++){
+    const angle=Math.random()*Math.PI*2,r=5.0+Math.random()*7.7,x=Math.cos(angle)*r,z=Math.sin(angle)*r;
+    if(!treeDecorationSpotIsClear(x,z,placements))continue;
+    placements.push({x,z,angle:Math.random()*Math.PI*2,type:placements.length%3});
+  }
+  let parolCount=0,giftCount=0,basketCount=0;
+  for(const item of placements){
+    const {x,z,angle}=item;
+    if(item.type===0&&parolCount<TREE_DECOR_PAROL_MAX){
+      const i=parolCount++,colour=miniParolColours[(i+Math.floor(Math.random()*miniParolColours.length))%miniParolColours.length];
+      setTreeDecorInstance(treeDecorParolPoles,i,x,.61,z,angle,1,1,1);
+      setTreeDecorInstance(treeDecorParolStars,i,x,1.37,z,angle,.94,.94,.94,colour);
+      for(let tail=0;tail<3;tail++){
+        const localX=(tail-1)*.12,offsetX=Math.cos(angle)*localX,offsetZ=-Math.sin(angle)*localX;
+        setTreeDecorInstance(treeDecorParolTails,i*3+tail,x+offsetX,1.08,z+offsetZ,angle,1,1,1,tail===1?0xffdf58:colour);
+      }
+    }else if(item.type===1&&giftCount<TREE_DECOR_GIFT_MAX){
+      const bundle=giftCount++,base=bundle*2;
+      const sizes=[.58,.39];
+      for(let box=0;box<2;box++){
+        const size=sizes[box],offset=(box===0?-.20:.25),boxX=x+Math.cos(angle)*offset,boxZ=z-Math.sin(angle)*offset;
+        const colour=treeDecorGiftColours[(bundle*2+box+Math.floor(Math.random()*treeDecorGiftColours.length))%treeDecorGiftColours.length];
+        setTreeDecorInstance(treeDecorGiftBodies,base+box,boxX,size*.31,boxZ,angle,size,size*.62,size,colour);
+        setTreeDecorInstance(treeDecorGiftRibbonX,base+box,boxX,size*.31,boxZ,angle,.12,size*.66,size*1.035);
+        setTreeDecorInstance(treeDecorGiftRibbonZ,base+box,boxX,size*.31,boxZ,angle,size*1.035,size*.66,.12);
+        treeDecorDummy.position.set(boxX,size*.64,boxZ);treeDecorDummy.rotation.set(Math.PI/2,0,angle);treeDecorDummy.scale.setScalar(size/.58);treeDecorDummy.updateMatrix();treeDecorGiftBows.setMatrixAt(base+box,treeDecorDummy.matrix);
+      }
+    }else if(item.type===2&&basketCount<TREE_DECOR_BASKET_MAX){
+      const basket=basketCount++;
+      setTreeDecorInstance(treeDecorBasketBodies,basket,x,.20,z,angle,1,1,1);
+      treeDecorDummy.position.set(x,.405,z);treeDecorDummy.rotation.set(Math.PI/2,0,angle);treeDecorDummy.scale.setScalar(1);treeDecorDummy.updateMatrix();treeDecorBasketRims.setMatrixAt(basket,treeDecorDummy.matrix);
+      for(let fruit=0;fruit<5;fruit++){
+        const fruitAngle=fruit/5*Math.PI*2+basket*.37,fx=x+Math.cos(fruitAngle)*.17,fz=z+Math.sin(fruitAngle)*.17;
+        const fy=.43+(fruit%2)*.09,scale=.82+(fruit%3)*.13;
+        setTreeDecorInstance(treeDecorBasketFruit,basket*5+fruit,fx,fy,fz,fruitAngle,.14*scale,.14*scale,.14*scale,treeDecorFruitColours[(fruit+basket)%treeDecorFruitColours.length]);
+      }
+    }
+  }
+  treeDecorParolPoles.count=parolCount;treeDecorParolStars.count=parolCount;treeDecorParolTails.count=parolCount*3;
+  treeDecorGiftBodies.count=giftCount*2;treeDecorGiftRibbonX.count=giftCount*2;treeDecorGiftRibbonZ.count=giftCount*2;treeDecorGiftBows.count=giftCount*2;
+  treeDecorBasketBodies.count=basketCount;treeDecorBasketRims.count=basketCount;treeDecorBasketFruit.count=basketCount*5;
+  treeDecorBatches.forEach(batch=>{batch.instanceMatrix.needsUpdate=true;if(batch.instanceColor)batch.instanceColor.needsUpdate=true;});
+}
+generateTreeFestivalDecorations();
+
+// Low-poly winter visitors: skaters follow randomized waypoints on the frozen lake,
+// while walkers use the snowy paths outside the railway perimeter.
+const skatingVisitors=[],villageWalkers=[];
+const iceWorldPolygon=lakeHull.map(p=>({x:p.x,z:39+p.y}));
+function pointInPolygonXZ(x,z,poly){
+  let inside=false;
+  for(let i=0,j=poly.length-1;i<poly.length;j=i++){
+    const a=poly[i],b=poly[j];
+    const crosses=((a.z>z)!=(b.z>z))&&(x<(b.x-a.x)*(z-a.z)/(b.z-a.z+1e-9)+a.x);
+    if(crosses)inside=!inside;
+  }
+  return inside;
+}
+function distanceToPolygonEdgeXZ(x,z,poly){
+  let best=Infinity;
+  for(let i=0;i<poly.length;i++){
+    const a=poly[i],b=poly[(i+1)%poly.length],dx=b.x-a.x,dz=b.z-a.z;
+    const t=THREE.MathUtils.clamp(((x-a.x)*dx+(z-a.z)*dz)/(dx*dx+dz*dz+1e-9),0,1);
+    const px=a.x+t*dx,pz=a.z+t*dz;
+    best=Math.min(best,Math.hypot(x-px,z-pz));
+  }
+  return best;
+}
+function isSafeSkatePoint(x,z,edgeMargin=1.8){
+  return pointInPolygonXZ(x,z,iceWorldPolygon)&&distanceToPolygonEdgeXZ(x,z,iceWorldPolygon)>edgeMargin;
+}
+const lakeWaypointCache=[];
+for(let i=0,attempts=0;i<160&&attempts<900;attempts++){
+  const x=(Math.random()-.5)*42,z=39+(Math.random()-.5)*28;
+  if(isSafeSkatePoint(x,z,2.25)){lakeWaypointCache.push({x,z});i++;}
+}
+function randomLakeWaypoint(){
+  // Cached destinations are already safely inset from the ice boundary.
+  const p=lakeWaypointCache[Math.floor(Math.random()*lakeWaypointCache.length)];
+  return p?new THREE.Vector3(p.x,.075,p.z):new THREE.Vector3(0,.075,39);
+}
+const crowdShared={
+  skin:new THREE.MeshPhongMaterial({color:0xe5b58f,shininess:18}),
+  dark:new THREE.MeshPhongMaterial({color:0x202631,shininess:24}),
+  wool:new THREE.MeshPhongMaterial({color:0xf1e9d8,shininess:20}),
+  blade:new THREE.MeshPhongMaterial({color:0xb8d5df,metalness:.65,shininess:90})
+};
+function crowdBox(parent,w,h,d,material,x,y,z){
+  const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);
+  mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
+}
+function makeWinterPerson(coatColour,scarfColour,skater=false){
+  const root=new THREE.Group();
+  // The complete character is parented to a pivot at chest height. Banking this
+  // pivot tilts the head, torso, arms, legs, boots, blades and poles together.
+  const rig=new THREE.Group();rig.position.y=.88;root.add(rig);
+  const character=new THREE.Group();character.position.y=-.88;rig.add(character);
+  const coatMat=new THREE.MeshPhongMaterial({color:coatColour,shininess:34});
+  const scarfMat=new THREE.MeshPhongMaterial({color:scarfColour,shininess:38});
+  const trouserMat=new THREE.MeshPhongMaterial({color:0x26384b,shininess:24});
+  const bootMat=new THREE.MeshPhongMaterial({color:0x171d27,shininess:55});
+  const body=new THREE.Group();character.add(body);
+  crowdBox(body,.43,.62,.28,coatMat,0,1.00,0);
+  crowdBox(body,.47,.10,.31,scarfMat,0,1.29,.015);
+  crowdBox(body,.12,.27,.055,scarfMat,.13,1.12,.17).rotation.z=-.12;
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.205,12,10),crowdShared.skin);head.position.set(0,1.48,.015);head.castShadow=false;body.add(head);
+  const hat=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),scarfMat);hat.scale.y=.55;hat.position.set(0,1.66,.005);hat.castShadow=false;body.add(hat);
+  const pom=new THREE.Mesh(new THREE.SphereGeometry(.07,8,7),crowdShared.wool);pom.position.set(0,1.79,.005);body.add(pom);
+  const arms=[];
+  for(const side of [-1,1]){
+    const arm=new THREE.Group();arm.position.set(side*.27,1.19,0);body.add(arm);
+    const sleeve=crowdBox(arm,.14,.48,.15,coatMat,0,-.22,0);sleeve.rotation.z=side*.15;
+    const mitten=new THREE.Mesh(new THREE.SphereGeometry(.09,8,7),scarfMat);mitten.position.set(0,-.48,.025);arm.add(mitten);
+    if(skater){
+      // Keep the hands steady in front of the body; poles are separate vertical
+      // props below, rather than being children of an animated arm.
+      arm.rotation.x=-.55;
+      arm.rotation.z=side*.06;
+    }
+    arms.push(arm);
+  }
+  const poles=[];
+  if(skater){
+    const poleMat=new THREE.MeshPhongMaterial({color:0x28343d,metalness:.48,shininess:82});
+    const gripMat=new THREE.MeshPhongMaterial({color:scarfColour,shininess:52});
+    for(let index=0;index<2;index++){
+      // Each pole is attached at the corresponding mitten in ARM-LOCAL space.
+      // The horizontal T-grip meets the hand at a right angle to the long shaft.
+      const pole=new THREE.Group();pole.position.set(0,-.465,.045);arms[index].add(pole);
+      const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.019,.027,.78,9),poleMat);
+      shaft.position.y=-.39;shaft.castShadow=false;pole.add(shaft);
+      const grip=new THREE.Mesh(new THREE.CylinderGeometry(.032,.032,.17,9),gripMat);
+      grip.rotation.z=Math.PI/2;grip.position.set(0,.015,0);grip.castShadow=false;pole.add(grip);
+      const collar=new THREE.Mesh(new THREE.TorusGeometry(.031,.009,6,12),gripMat);
+      collar.position.y=-.075;pole.add(collar);
+      const basket=new THREE.Mesh(new THREE.TorusGeometry(.065,.011,6,14),poleMat);
+      basket.rotation.x=Math.PI/2;basket.position.y=-.64;pole.add(basket);
+      const ferrule=new THREE.Mesh(new THREE.ConeGeometry(.023,.12,8),poleMat);
+      ferrule.rotation.x=Math.PI;ferrule.position.y=-.78;pole.add(ferrule);
+      poles.push(pole);
+    }
+  }
+  const legs=[];
+  for(const side of [-1,1]){
+    const leg=new THREE.Group();leg.position.set(side*.12,.58,0);character.add(leg);
+    crowdBox(leg,.145,.42,.16,trouserMat,0,-.21,0);
+    if(skater){
+      // Reinforced boot with a long polished blade, two mounting brackets,
+      // and small upturned toe/heel guards so the skates read clearly at scene scale.
+      crowdBox(leg,.19,.13,.31,bootMat,0,-.45,.055);
+      crowdBox(leg,.067,.042,.46,crowdShared.blade,0,-.535,.055);
+      for(const z of [-.12,.16])crowdBox(leg,.07,.065,.055,crowdShared.blade,0,-.50,z);
+      crowdBox(leg,.055,.06,.055,crowdShared.blade,0,-.49,.285);
+      crowdBox(leg,.055,.045,.05,crowdShared.blade,0,-.49,-.175);
+    }else{
+      crowdBox(leg,.20,.14,.29,bootMat,0,-.45,.045);
+      crowdBox(leg,.21,.055,.30,crowdShared.dark,0,-.535,.045);
+    }
+    legs.push(leg);
+  }
+  // Batch static geometry within each character. Animated arms/legs remain as
+  // pivot groups; a skater's legs are static and can be merged with the body.
+  if(skater){
+    poles.forEach(pole=>mergeStaticMeshesIntoRoot(pole));
+    arms.forEach((arm,index)=>mergeStaticMeshesIntoRoot(arm,new Set([poles[index]])));
+    // Keep the body group as the torso sway/banking pivot; merge its static
+    // torso/head details together while leaving the arms as animated children.
+    mergeStaticMeshesIntoRoot(body,new Set(arms));
+    // Skating legs stay locked in their glide stance, so consolidate each leg.
+    legs.forEach(leg=>mergeStaticMeshesIntoRoot(leg));
+  }else{
+    arms.forEach(arm=>mergeStaticMeshesIntoRoot(arm));
+    legs.forEach(leg=>mergeStaticMeshesIntoRoot(leg));
+    mergeStaticMeshesIntoRoot(body,new Set(arms));
+  }
+  root.userData={body,arms,legs,poles,rig,character,phase:Math.random()*Math.PI*2,skater};
+  return root;
+}
+function safeWalkerPoint(x,z){
+  // Walkers stay well beyond the central display and outside a generous rail
+  // safety corridor. The entire path is checked, not just its destination.
+  const radius=Math.hypot(x-routeCentre.x,z-routeCentre.z);
+  if(radius<24||radius>47)return false;
+  if(routeClearanceAt(x,z)<WALKER_TRACK_CLEARANCE)return false;
+  if(pointInPolygonXZ(x,z,iceWorldPolygon)||distanceToPolygonEdgeXZ(x,z,iceWorldPolygon)<2.2)return false;
+  for(const obstacle of sceneryObstacleZones)if(Math.hypot(x-obstacle.x,z-obstacle.z)<obstacle.r)return false;
+  return true;
+}
+const walkerWaypointCache=[];
+function rebuildWalkerWaypointCache(){
+  walkerWaypointCache.length=0;
+  // Validate a compact annular set once per route, then walkers can select
+  // destinations without repeatedly testing the lake polygon and scenery zones.
+  const radii=[25.5,29.5,33.5,37.5,41.5,45.5],samplesPerRing=48;
+  for(const r of radii)for(let i=0;i<samplesPerRing;i++){
+    const a=(i/samplesPerRing)*Math.PI*2+(r*.013);
+    const x=routeCentre.x+Math.cos(a)*r,z=routeCentre.z+Math.sin(a)*r;
+    if(safeWalkerPoint(x,z))walkerWaypointCache.push({x,z});
+  }
+}
+function randomWalkerWaypoint(origin){
+  const baseAngle=origin?Math.atan2(origin.z-routeCentre.z,origin.x-routeCentre.x):Math.random()*Math.PI*2;
+  const cacheCount=walkerWaypointCache.length;
+  if(!cacheCount)return null;
+  const offset=Math.floor(Math.random()*cacheCount);
+  // Prefer destinations ahead around the outer perimeter, without validating
+  // hundreds of fresh random points on each path attempt.
+  for(let n=0;n<Math.min(24,cacheCount);n++){
+    const q=walkerWaypointCache[(offset+n)%cacheCount];
+    const dx=q.x-(origin?.x??routeCentre.x),dz=q.z-(origin?.z??routeCentre.z);
+    if(origin&&dx*dx+dz*dz<36)continue;
+    const angle=Math.atan2(q.z-routeCentre.z,q.x-routeCentre.x);
+    const delta=Math.atan2(Math.sin(angle-baseAngle),Math.cos(angle-baseAngle));
+    if(origin&&Math.abs(delta)>Math.PI*.48)continue;
+    return new THREE.Vector3(q.x,0,q.z);
+  }
+  // Deterministic fallback through the cached, already validated points.
+  for(let n=0;n<cacheCount;n++){
+    const q=walkerWaypointCache[(offset+n)%cacheCount];
+    const dx=q.x-(origin?.x??routeCentre.x),dz=q.z-(origin?.z??routeCentre.z);
+    if(!origin||dx*dx+dz*dz>=36)return new THREE.Vector3(q.x,0,q.z);
+  }
+  return null;
+}
+function assignWalkerPath(person){
+  const start=new THREE.Vector3(person.position.x,0,person.position.z);
+  for(let attempt=0;attempt<14;attempt++){
+    const end=randomWalkerWaypoint(start);if(!end)break;
+    const curve=new THREE.LineCurve3(start.clone(),end.clone());let safe=true;
+    // Ten evenly spaced checks are ample with a 6 m route exclusion corridor.
+    for(let j=1;j<=10;j++){
+      const q=curve.getPoint(j/10);
+      if(!safeWalkerPoint(q.x,q.z)){safe=false;break;}
+    }
+    if(safe){const u=person.userData;u.walkCurve=curve;u.walkLength=Math.max(.001,curve.getLength());u.walkProgress=0;u.target=end;return true;}
+  }
+  return false;
+}
+rebuildWalkerWaypointCache();
+function assignSkatePath(person,incomingTangent=null){
+  const u=person.userData,start=new THREE.Vector3(person.position.x,.075,person.position.z);
+  let forward=incomingTangent?incomingTangent.clone():new THREE.Vector3(Math.sin(person.rotation.y),0,Math.cos(person.rotation.y));
+  forward.y=0;
+  if(forward.lengthSq()<1e-8)forward.set(0,0,1);
+  forward.normalize();
+  for(let attempt=0;attempt<48;attempt++){
+    const end=randomLakeWaypoint(),dx=end.x-start.x,dz=end.z-start.z,chord=Math.hypot(dx,dz);
+    if(chord<2.0)continue;
+    // Preserve the requested -30 to +30 degree route variation. A cubic curve
+    // starts tangent to the skater's incoming direction, so waypoint changes
+    // remain position- and heading-continuous rather than snapping.
+    const bendDegrees=(Math.random()*60)-30,bendRadians=bendDegrees*Math.PI/180;
+    const chordDir=new THREE.Vector3(dx/chord,0,dz/chord);
+    const c=Math.cos(bendRadians),sn=Math.sin(bendRadians);
+    const exitDir=new THREE.Vector3(chordDir.x*c+chordDir.z*sn,0,-chordDir.x*sn+chordDir.z*c).normalize();
+    const handle=THREE.MathUtils.clamp(chord*.34,1.1,5.5);
+    const c1=start.clone().addScaledVector(forward,handle);
+    const c2=end.clone().addScaledVector(exitDir,-handle);
+    const curve=new THREE.CubicBezierCurve3(start.clone(),c1,c2,end.clone());
+    // The lake boundary is convex. If the Bezier's four control points lie
+    // inside the inset safe polygon, the complete curve lies inside it too.
+    const safe=isSafeSkatePoint(start.x,start.z,2.0)&&
+      isSafeSkatePoint(c1.x,c1.z,2.0)&&
+      isSafeSkatePoint(c2.x,c2.z,2.0)&&
+      isSafeSkatePoint(end.x,end.z,2.0);
+    if(safe){
+      u.skateCurve=curve;u.skateLength=Math.max(.001,curve.getLength());u.skateProgress=0;
+      u.turnAngle=bendDegrees;u.target=end;u.edgePause=0;return true;
+    }
+  }
+  // A straight, tangent-continuous cubic fallback remains entirely inside the
+  // convex lake because both endpoints and its control points are inward.
+  const end=randomLakeWaypoint(),chord=end.clone().sub(start),len=Math.max(2,chord.length());
+  const handle=Math.min(len*.28,3.5);
+  const c1=start.clone().addScaledVector(forward,handle);
+  const endDir=chord.clone().normalize();
+  const c2=end.clone().addScaledVector(endDir,-handle);
+  const curve=new THREE.CubicBezierCurve3(start.clone(),c1,c2,end.clone());
+  // Both endpoints came from the inset convex lake region. A straight segment
+  // between them is therefore safe and is a cheap guaranteed fallback.
+  const safe=isSafeSkatePoint(start.x,start.z,2.0)&&isSafeSkatePoint(end.x,end.z,2.0)&&
+    isSafeSkatePoint(c1.x,c1.z,2.0)&&isSafeSkatePoint(c2.x,c2.z,2.0);
+  u.skateCurve=safe?curve:new THREE.LineCurve3(start.clone(),end.clone());
+  u.skateLength=Math.max(.001,u.skateCurve.getLength());u.skateProgress=0;u.turnAngle=0;u.target=end;u.edgePause=0;return true;
+}
+const coatColours=[0x9b2938,0x205d86,0x39714b,0x8056a0,0xc17a2e,0x31515c,0xb84b67,0x526d9b];
+const scarfColours=[0xffd447,0xf1f3f6,0x55c8db,0xd84a4a,0x7bda91,0xff9b48];
+for(let i=0;i<7;i++){
+  const person=makeWinterPerson(coatColours[i%coatColours.length],scarfColours[(i*3)%scarfColours.length],true);
+  const start=randomLakeWaypoint();person.position.copy(start);person.rotation.y=Math.random()*Math.PI*2;scene.add(person);
+  // Each skater has an individual glide speed and a repeating pole-drive cycle.
+  // The first phase plants the poles ahead and sweeps the handles backwards;
+  // the glide phase holds them trailing behind before a short recovery.
+  person.userData.targetSpeed=3.8+Math.random()*1.35;
+  person.userData.currentSpeed=1.8+Math.random()*.35;
+  person.userData.pushDuration=.68+Math.random()*.20;
+  person.userData.glideDuration=1.05+Math.random()*.45;
+  person.userData.recoverDuration=.38+Math.random()*.16;
+  person.userData.strokeTime=Math.random()*(person.userData.pushDuration+person.userData.glideDuration+person.userData.recoverDuration);
+  person.userData.edgePause=0;
+  assignSkatePath(person);skatingVisitors.push(person);
+}
+for(let i=0;i<13;i++){
+  const person=makeWinterPerson(coatColours[(i+2)%coatColours.length],scarfColours[(i+1)%scarfColours.length],false);
+  // Village walkers cast into the scene's low-resolution shadow map; they do not
+  // receive shadows themselves, keeping their moving silhouettes inexpensive.
+  person.traverse(object=>{if(object.isMesh){object.castShadow=true;object.receiveShadow=false;}});
+  const start=randomWalkerWaypoint();
+  if(start)person.position.copy(start);else person.position.set(routeCentre.x-34,0,routeCentre.z-30);
+  person.rotation.y=Math.random()*Math.PI*2;scene.add(person);
+  person.userData.state=Math.random()<.38?'idle':'moving';
+  person.userData.speed=.72+Math.random()*.58;
+  person.userData.stateTimer=person.userData.state==='idle'?1.2+Math.random()*4:0;
+  if(person.userData.state==='moving'&&!assignWalkerPath(person)){person.userData.state='idle';person.userData.stateTimer=1.4;}
+  villageWalkers.push(person);
+}
+function refreshWalkerWaypoints(startIndex=0,endIndex=villageWalkers.length){
+  // Invalidate old paths immediately but defer path searches to each walker's
+  // normal idle/update cycle. This makes route regeneration itself inexpensive.
+  for(let index=startIndex;index<Math.min(endIndex,villageWalkers.length);index++){
+    const person=villageWalkers[index],u=person.userData;
+    u.walkCurve=null;u.walkLength=0;u.walkProgress=0;
+    if(!safeWalkerPoint(person.position.x,person.position.z)){
+      const replacement=randomWalkerWaypoint();
+      if(replacement)person.position.copy(replacement);
+      else{u.state='idle';u.stateTimer=2.0;continue;}
+    }
+    u.state='idle';u.stateTimer=.15+Math.random()*.55;
+  }
+}
+
+function updateWinterVisitors(dt,t){
+  skatingVisitors.forEach(person=>{
+    const u=person.userData;
+    const pushDuration=u.pushDuration,glideDuration=u.glideDuration,recoverDuration=u.recoverDuration;
+    const cycleDuration=pushDuration+glideDuration+recoverDuration;
+    u.strokeTime=(u.strokeTime+dt)%cycleDuration;
+
+    // During the power stroke the tips plant ahead and the handles sweep back.
+    // In the glide phase the whole pole assembly moves behind the skater: the
+    // pointed tips trail behind the hips while the grips remain nearer the body.
+    let poleLean=-.86,armSwing=-.62,pushAmount=0;
+    if(u.strokeTime<pushDuration){
+      const phase=THREE.MathUtils.clamp(u.strokeTime/pushDuration,0,1);
+      const smooth=phase*phase*(3-2*phase);
+      // Negative pitch plants the tips ahead; positive pitch sweeps them behind.
+      poleLean=THREE.MathUtils.lerp(-.86,.88,smooth);
+      armSwing=THREE.MathUtils.lerp(-.62,.36,smooth);
+      pushAmount=smooth;
+      u.currentSpeed=Math.min(u.targetSpeed,u.currentSpeed+3.15*dt);
+    }else if(u.strokeTime<pushDuration+glideDuration){
+      poleLean=.88;armSwing=.36;pushAmount=1;
+      u.currentSpeed+=(u.targetSpeed-u.currentSpeed)*Math.min(1,dt*1.65);
+    }else{
+      const phase=(u.strokeTime-pushDuration-glideDuration)/recoverDuration;
+      const smooth=phase*phase*(3-2*phase);
+      poleLean=THREE.MathUtils.lerp(.88,-.86,smooth);
+      armSwing=THREE.MathUtils.lerp(.36,-.62,smooth);
+      u.currentSpeed=Math.max(u.targetSpeed*.84,u.currentSpeed-.10*dt);
+    }
+    u.arms[0].rotation.set(armSwing,0,-.06);
+    u.arms[1].rotation.set(armSwing,0,.06);
+    // Since each pole follows its arm from the wrist, subtract the arm pitch
+    // to maintain the intended pole angle relative to the skater's body. This
+    // makes the baskets and tips swing rearwards as the hands drive backwards.
+    u.poles.forEach((pole,index)=>{
+      pole.rotation.x=poleLean-armSwing;
+      pole.rotation.y=0;
+      pole.rotation.z=(index===0?-.025:.025);
+    });
+
+    if(u.edgePause>0){
+      u.edgePause-=dt;
+      u.currentSpeed=Math.max(0,u.currentSpeed-dt*3.0);
+      // Ease the full skater back upright during a shoreline stop.
+      u.rig.position.x=THREE.MathUtils.damp(u.rig.position.x,0,5,dt);
+      u.rig.rotation.x=THREE.MathUtils.damp(u.rig.rotation.x,0,5,dt);
+      u.rig.rotation.z=THREE.MathUtils.damp(u.rig.rotation.z,0,5,dt);
+      if(u.edgePause<=0){
+        u.targetSpeed=3.8+Math.random()*1.35;
+        assignSkatePath(person);
+      }
+    }else if(!u.skateCurve){
+      assignSkatePath(person);
+    }else{
+      u.skateProgress=Math.min(1,u.skateProgress+(u.currentSpeed*dt/u.skateLength));
+      const next=u.skateCurve.getPointAt(u.skateProgress);
+      // The complete Bezier was validated in the inset convex lake region when
+      // assigned, so no repeated polygon-edge scan is needed during each frame.
+      {
+        person.position.x=next.x;person.position.z=next.z;
+        const tangent=u.skateCurve.getTangentAt(u.skateProgress).normalize();
+        const tangentIn=u.skateCurve.getTangentAt(Math.max(0,u.skateProgress-.045)).normalize();
+        const tangentOut=u.skateCurve.getTangentAt(Math.min(1,u.skateProgress+.045)).normalize();
+        const yawIn=Math.atan2(tangentIn.x,tangentIn.z);
+        const yawOut=Math.atan2(tangentOut.x,tangentOut.z);
+        const targetYaw=Math.atan2(tangent.x,tangent.z);
+        const yawError=Math.atan2(Math.sin(targetYaw-person.rotation.y),Math.cos(targetYaw-person.rotation.y));
+        person.rotation.y+=yawError*(1-Math.exp(-dt*11));
+        const turnDelta=Math.atan2(Math.sin(yawOut-yawIn),Math.cos(yawOut-yawIn));
+        // Bank and lean the complete rig around its chest-height pivot, so the
+        // head, coat, legs, boots, skate blades, arms and poles all tilt together.
+        const bank=THREE.MathUtils.clamp(-turnDelta*5.2,-.42,.42);
+        const forwardLean=.075+pushAmount*.075;
+        // Subtle weight transfer across the skates through each stroke: shift
+        // the centre of mass a few centimetres and add a very small matching roll.
+        const strokePhase=(u.strokeTime/cycleDuration)*Math.PI*2;
+        const weightShift=Math.sin(strokePhase)*.032+(pushAmount-.5)*.012;
+        const weightRoll=Math.sin(strokePhase+Math.PI*.35)*.022;
+        u.rig.position.x=THREE.MathUtils.damp(u.rig.position.x,weightShift,5.5,dt);
+        u.rig.rotation.x=THREE.MathUtils.damp(u.rig.rotation.x,forwardLean,8,dt);
+        u.rig.rotation.z=THREE.MathUtils.damp(u.rig.rotation.z,bank+weightRoll,8,dt);
+
+        if(u.skateProgress>=1){
+          // Carry the exact outgoing tangent into the next cubic path. Its first
+          // derivative therefore matches the previous curve and removes the
+          // visible hitch at waypoint changes.
+          const outgoing=u.skateCurve.getTangentAt(1).normalize();
+          const endpoint=u.skateCurve.getPointAt(1);
+          person.position.x=endpoint.x;person.position.z=endpoint.z;
+          if(!assignSkatePath(person,outgoing)){
+            u.skateCurve=null;u.edgePause=.22;
+          }
+        }
+      }
+    }
+    // A static skating stance: there is deliberately no walking leg cycle.
+    u.legs[0].rotation.set(0,0,0);u.legs[1].rotation.set(0,0,0);
+    if(u.edgePause>0){
+      u.rig.position.x=THREE.MathUtils.damp(u.rig.position.x,0,5,dt);
+      u.rig.rotation.x=THREE.MathUtils.damp(u.rig.rotation.x,0,5,dt);
+      u.rig.rotation.z=THREE.MathUtils.damp(u.rig.rotation.z,0,5,dt);
+    }
+  });
+  villageWalkers.forEach(person=>{
+    const u=person.userData;u.phase+=dt*2.2;
+    if(u.state==='idle'){
+      u.stateTimer-=dt;u.body.rotation.z=Math.sin(t*1.8+u.phase)*.018;
+      u.legs[0].rotation.x*=.85;u.legs[1].rotation.x*=.85;
+      u.arms[0].rotation.x*=.85;u.arms[1].rotation.x*=.85;
+      if(u.stateTimer<=0){
+        u.speed=.72+Math.random()*.58;
+        if(assignWalkerPath(person))u.state='moving';
+        else u.stateTimer=1.0+Math.random()*1.5;
+      }
+    }else{
+      u.walkProgress=Math.min(1,u.walkProgress+(u.speed*dt/u.walkLength));
+      const next=u.walkCurve.getPointAt(u.walkProgress);
+      // assignWalkerPath validates the full line at several evenly spaced
+      // points. Rechecking every obstacle for every frame was redundant.
+      {
+        person.position.x=next.x;person.position.z=next.z;
+        const ahead=u.walkCurve.getPointAt(Math.min(1,u.walkProgress+.015));
+        person.rotation.y=Math.atan2(ahead.x-next.x,ahead.z-next.z);
+        const stride=Math.sin(t*8+u.phase);
+        u.legs[0].rotation.x=stride*.24;u.legs[1].rotation.x=-stride*.24;
+        u.arms[0].rotation.x=-stride*.16;u.arms[1].rotation.x=stride*.16;
+        u.body.rotation.z=Math.sin(t*8+u.phase)*.02;
+        if(u.walkProgress>=1){u.state='idle';u.stateTimer=1.4+Math.random()*4.2;u.walkCurve=null;}
+      }
+    }
+  });
+}
+
+// Articulated train. Engine and each carriage independently sample the same track curve.
+const trainUnits=[];
+function trainBox(w,h,d,c){return new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshPhongMaterial({color:c}))}
+// Shared dark metal material used by the locomotive chimney and fittings.
+const black=new THREE.MeshPhongMaterial({color:0x12131a,shininess:78});
+function makeWheel(parent,x,z){
+ const wheelGroup=new THREE.Group();wheelGroup.position.set(x,.24,z);parent.add(wheelGroup);
+ // Geometry is pre-rotated so the axle is local Z; spinning is therefore around local Z, not Y.
+ const tyreGeo=new THREE.CylinderGeometry(.31,.31,.15,24);tyreGeo.rotateX(Math.PI/2);
+ const tyre=new THREE.Mesh(tyreGeo,new THREE.MeshPhongMaterial({color:0x101217,shininess:85}));tyre.castShadow=true;tyre.receiveShadow=true;wheelGroup.add(tyre);
+ const insetMat=new THREE.MeshPhongMaterial({color:0xc9a227,metalness:.7,shininess:100});
+ for(const faceZ of [-.082,.082]){
+   const rim=new THREE.Mesh(new THREE.TorusGeometry(.22,.025,8,24),insetMat);rim.position.z=faceZ;rim.castShadow=true;wheelGroup.add(rim);
+   const hub=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,.025,12),insetMat);hub.geometry.rotateX(Math.PI/2);hub.position.z=faceZ;hub.castShadow=true;wheelGroup.add(hub);
+   for(let s=0;s<6;s++){const spoke=new THREE.Mesh(new THREE.BoxGeometry(.035,.20,.018),insetMat);spoke.position.z=faceZ;spoke.rotation.z=s*Math.PI/3;spoke.castShadow=true;wheelGroup.add(spoke)}
+ }
+ return wheelGroup;
+}
+function addWheelWellBlocks(unit,length=2.05,colour=0x202326){
+ // Squared-off side infill panels sit between the underframe and wheel tops,
+ // visually closing the open wheel wells without hiding the lower wheels.
+ const wellMat=new THREE.MeshPhongMaterial({color:colour,shininess:48});
+ for(const side of [-1,1]){
+   const block=new THREE.Mesh(new THREE.BoxGeometry(length,.36,.18),wellMat);
+   block.position.set(0,.60,side*.60);
+   block.castShadow=true;block.receiveShadow=true;unit.add(block);
+   const lip=new THREE.Mesh(new THREE.BoxGeometry(length+.04,.035,.195),new THREE.MeshPhongMaterial({color:0x111519,metalness:.35,shininess:70}));
+   lip.position.set(0,.785,side*.60);lip.castShadow=true;unit.add(lip);
+ }
+}
+function addUnderbodyCubes(unit){
+ // Box-shaped undercarriage blocks fill the open space beneath each carriage,
+ // sitting between the paired wheels so the rims and spokes remain visible.
+ const blockMat=new THREE.MeshPhongMaterial({color:0x24282b,shininess:42});
+ const edgeMat=new THREE.MeshPhongMaterial({color:0x111518,metalness:.35,shininess:68});
+ const spine=new THREE.Mesh(new THREE.BoxGeometry(1.55,.28,.62),blockMat);
+ spine.position.set(0,.38,0);spine.castShadow=true;spine.receiveShadow=true;unit.add(spine);
+ for(const x of [-.62,.62]){
+   const axleBlock=new THREE.Mesh(new THREE.BoxGeometry(.48,.38,.86),blockMat);
+   axleBlock.position.set(x,.39,0);axleBlock.castShadow=true;axleBlock.receiveShadow=true;unit.add(axleBlock);
+   const cap=new THREE.Mesh(new THREE.BoxGeometry(.50,.045,.88),edgeMat);
+   cap.position.set(x,.602,0);cap.castShadow=true;unit.add(cap);
+ }
+}
+function addRunningGear(unit){
+ const wheels=[];[-.62,.62].forEach(x=>[-.58,.58].forEach(z=>wheels.push(makeWheel(unit,x,z))));
+ const rodMat=new THREE.MeshPhongMaterial({color:0xc9a227,metalness:.7,shininess:100}),rods=[];
+ for(const side of [-1,1]){
+   const rod=new THREE.Mesh(new THREE.BoxGeometry(1.44,.09,.07),rodMat);rod.position.set(0,.23,side*.67);rod.castShadow=true;rod.receiveShadow=true;unit.add(rod);
+   const pinA=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.09,14),rodMat);pinA.geometry.rotateX(Math.PI/2);pinA.position.set(-.62,.23,side*.69);pinA.castShadow=true;unit.add(pinA);
+   const pinB=pinA.clone();pinB.position.x=.62;pinB.castShadow=true;unit.add(pinB);rods.push({rod,pinA,pinB,side});
+ }
+ unit.userData.wheels=wheels;unit.userData.rods=rods;unit.userData.wheelAngle=0;return wheels;
+}
+function makePitchedRoof(length,width,color){
+ const g=new THREE.Group(),mat=new THREE.MeshPhongMaterial({color,side:THREE.DoubleSide,shininess:65});
+ // Two thin roof panels leave the underside hollow and form a triangular pitched profile.
+ for(const side of [-1,1]){const panel=new THREE.Mesh(new THREE.BoxGeometry(length,.075,width*.62),mat);panel.rotation.x=side*.57;panel.position.set(0,.22,side*width*.24);g.add(panel)}
+ return g;
+}
+function makeEngine(){
+ const g=new THREE.Group();
+ const frame=trainBox(2.65,.24,1.18,0x15191c);frame.position.y=.55;g.add(frame);
+ const boiler=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,1.75,28),new THREE.MeshPhongMaterial({color:0x245943,shininess:70}));boiler.rotation.z=Math.PI/2;boiler.position.set(.42,1.18,0);g.add(boiler);
+ const smokebox=new THREE.Mesh(new THREE.CylinderGeometry(.51,.51,.38,28),new THREE.MeshPhongMaterial({color:0x15191c}));smokebox.rotation.z=Math.PI/2;smokebox.position.set(1.48,1.18,0);g.add(smokebox);
+ const roofBaseY=1.58,cabBottomY=.55,cabHeight=roofBaseY-cabBottomY,cab=trainBox(.92,cabHeight,1.08,0x2d684f);cab.position.set(-.83,cabBottomY+cabHeight/2,0);g.add(cab);const gableShape=new THREE.Shape();gableShape.moveTo(-.54,0);gableShape.lineTo(.54,0);gableShape.lineTo(0,.37);gableShape.closePath();const gable=new THREE.Mesh(new THREE.ExtrudeGeometry(gableShape,{depth:.88,bevelEnabled:false}),new THREE.MeshPhongMaterial({color:0x2d684f}));gable.rotation.y=Math.PI/2;gable.position.set(-1.27,roofBaseY,0);g.add(gable);const cabRoof=makePitchedRoof(1.18,1.34,0xb51f2b);cabRoof.position.set(-.83,roofBaseY,0);g.add(cabRoof);
+  // Small cab windows and brass trim give the locomotive a more finished silhouette.
+  const cabWindowMat=new THREE.MeshStandardMaterial({color:0x9ed7ef,emissive:0x286078,emissiveIntensity:.65,metalness:.15,roughness:.24,side:THREE.DoubleSide}),trimMat=new THREE.MeshPhongMaterial({color:0xd0a33b,metalness:.78,shininess:110});
+  for(const side of [-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(.38,.42),cabWindowMat);w.position.set(-.83,1.14,side*.546);w.rotation.y=side<0?Math.PI:0;g.add(w);for(const x of [-1,1]){const post=new THREE.Mesh(new THREE.BoxGeometry(.035,.49,.035),trimMat);post.position.set(-.83+x*.22,1.14,side*.56);g.add(post)}for(const y of [-1,1]){const rail=new THREE.Mesh(new THREE.BoxGeometry(.46,.035,.035),trimMat);rail.position.set(-.83,1.14+y*.245,side*.56);g.add(rail)}}
+  // Boiler bands, a smokebox door rim, handrails and running boards add restrained mechanical detail.
+  for(const x of [-.28,.18,.64,1.02]){const band=new THREE.Mesh(new THREE.TorusGeometry(.49,.022,8,28),trimMat);band.rotation.y=Math.PI/2;band.position.set(x,1.18,0);g.add(band)}
+  const smokeboxDoor=new THREE.Mesh(new THREE.CircleGeometry(.34,28),new THREE.MeshPhongMaterial({color:0x303438,metalness:.65,shininess:100}));smokeboxDoor.rotation.y=Math.PI/2;smokeboxDoor.position.set(1.676,1.18,0);g.add(smokeboxDoor);const doorRim=new THREE.Mesh(new THREE.TorusGeometry(.36,.025,8,28),trimMat);doorRim.rotation.y=Math.PI/2;doorRim.position.set(1.69,1.18,0);g.add(doorRim);const doorBoss=new THREE.Mesh(new THREE.CylinderGeometry(.075,.075,.07,14),trimMat);doorBoss.rotation.z=Math.PI/2;doorBoss.position.set(1.72,1.18,0);g.add(doorBoss);
+  for(const side of [-1,1]){const railCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.34,1.49,side*.46),new THREE.Vector3(.15,1.54,side*.49),new THREE.Vector3(.72,1.53,side*.49),new THREE.Vector3(1.13,1.45,side*.43)]);const handrail=new THREE.Mesh(new THREE.TubeGeometry(railCurve,28,.022,8,false),trimMat);g.add(handrail);const board=trainBox(1.8,.075,.34,0x202326);board.position.set(.02,.69,side*.68);g.add(board);const stepEdge=trainBox(1.82,.035,.035,0xc69a32);stepEdge.position.set(.02,.65,side*.84);g.add(stepEdge)}
+  const bufferBeam=trainBox(.18,.22,1.38,0x9f1e2c);bufferBeam.position.set(1.56,.57,0);g.add(bufferBeam);
+ const chimneyBase=new THREE.Mesh(new THREE.CylinderGeometry(.24,.29,.16,18),black);chimneyBase.position.set(.9,1.72,0);g.add(chimneyBase);
+ const chimney=new THREE.Mesh(new THREE.CylinderGeometry(.15,.22,.72,18),black);chimney.position.set(.9,2.1,0);g.add(chimney);
+ const chimneyLip=new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,.13,18),black);chimneyLip.position.set(.9,2.48,0);g.add(chimneyLip);
+ const plow=new THREE.Group(),grillMat=new THREE.MeshPhongMaterial({color:0x080a0c,metalness:.62,shininess:82});
+  // Slim, black box-section cowcatcher. In the front view its cross-members
+  // form a steep crowned profile: the left half rises toward the centre and
+  // the right half falls away from it, like the two slopes of a tilted hill.
+  const rearX=-.08,noseX=1.12,rearHalf=.72,noseHalf=.14;
+  const rearTopBase=.12,rearBottomBase=-.30,noseBase=-.36;
+  const rearTopRise=.42,rearBottomRise=.30,noseRise=.22;
+  const hill=(f,base,rise)=>base+rise*(1-Math.abs(f));
+  const rearTopPoint=f=>new THREE.Vector3(rearX,hill(f,rearTopBase,rearTopRise),f*rearHalf);
+  const rearBottomPoint=f=>new THREE.Vector3(rearX,hill(f,rearBottomBase,rearBottomRise),f*(rearHalf*.88));
+  const nosePoint=f=>new THREE.Vector3(noseX,hill(f,noseBase,noseRise),f*noseHalf);
+  function addPlowBar(a,b,thickness=.035){
+    const d=b.clone().sub(a);
+    const bar=new THREE.Mesh(new THREE.BoxGeometry(thickness,d.length(),thickness),grillMat);
+    bar.position.copy(a).add(b).multiplyScalar(.5);
+    bar.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.clone().normalize());
+    bar.castShadow=true;bar.receiveShadow=true;plow.add(bar);return bar;
+  }
+  function addProfileRail(pointAt,thickness=.042,segments=16){
+    for(let i=0;i<segments;i++)addPlowBar(pointAt(-1+2*i/segments),pointAt(-1+2*(i+1)/segments),thickness);
+  }
+  // Raised, peaked rear frame, lower front nose and the matching cross-braces.
+  addProfileRail(rearTopPoint,.046);
+  addProfileRail(rearBottomPoint,.042);
+  addProfileRail(nosePoint,.040,10);
+  for(const side of [-1,1]){
+    const f=side;
+    addPlowBar(rearTopPoint(f),nosePoint(f),.044);
+    addPlowBar(rearBottomPoint(f),nosePoint(f),.038);
+    addPlowBar(rearTopPoint(f),rearBottomPoint(f),.034);
+    // Mounting stays tie the elevated rear frame back to the locomotive.
+    addPlowBar(new THREE.Vector3(-.28,.34,side*.55),rearTopPoint(side*.82),.038);
+  }
+  // Slats spread outward from the narrow forward nose. Both halves are
+  // mirrored, so their steep angles lean in opposite directions toward the
+  // raised centre ridge when seen head-on.
+  for(let i=-12;i<=12;i++){
+    const f=i/12;
+    addPlowBar(nosePoint(f*.94),rearTopPoint(f),.022);
+    // A second, lower line of slats gives the frame depth without round rods.
+    if(i%2===0)addPlowBar(nosePoint(f*.88),rearBottomPoint(f),.020);
+  }
+  // Mid-span braces stop the thin rectangular frame from appearing unsupported.
+  const midF=[];for(let i=0;i<=12;i++)midF.push(-1+2*i/12);
+  for(let i=0;i<midF.length-1;i++){
+    const f0=midF[i],f1=midF[i+1];
+    const a=rearTopPoint(f0).lerp(nosePoint(f0*.94),.52);
+    const b=rearTopPoint(f1).lerp(nosePoint(f1*.94),.52);
+    addPlowBar(a,b,.024);
+  }
+  // Lift the complete pilot slightly clear of the track while keeping its
+  // mounting stays attached to the front buffer beam.
+  plow.position.set(1.82,.42,0);g.add(plow);
+ const headlightMat=new THREE.MeshStandardMaterial({color:0xfff4bd,emissive:0xffd75a,emissiveIntensity:7,metalness:.18,roughness:.18});
+ const lampHousingMat=new THREE.MeshPhongMaterial({color:0x17191c,metalness:.85,shininess:110});
+ for(const side of [-1,1]){
+   const lamp=new THREE.Group();lamp.position.set(1.62,1.13,side*.37);g.add(lamp);
+   const housing=new THREE.Mesh(new THREE.CylinderGeometry(.18,.22,.24,24),lampHousingMat);housing.geometry.rotateZ(Math.PI/2);lamp.add(housing);
+   const lens=new THREE.Mesh(new THREE.CircleGeometry(.155,28),headlightMat);lens.rotation.y=Math.PI/2;lens.position.set(.13,0,0);lamp.add(lens);
+   // The engine front is local +X. The real spotlight and the translucent
+   // volume share the same downward aim so the track is genuinely illuminated.
+   const target=new THREE.Object3D();target.position.set(12.0,-3.5,0);lamp.add(target);
+   const spotOrigin=new THREE.Vector3(.18,0,0),beamDir=target.position.clone().sub(spotOrigin),beamLength=beamDir.length();
+   // A slightly wider cone spreads the real headlight illumination across
+   // more of the track; the translucent visual beam uses the same radius.
+   const beamRadius=1.95,beamAngle=Math.atan2(beamRadius,beamLength);
+   const spot=new THREE.SpotLight(0xffdfaa,145,22,beamAngle,.48,1.35);
+   spot.position.copy(spotOrigin);spot.target=target;spot.castShadow=false;spot.visible=true;lamp.add(spot);
+   const beamMat=new THREE.MeshBasicMaterial({color:0xffdc83,transparent:true,opacity:.068,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide});
+   const beam=new THREE.Mesh(new THREE.ConeGeometry(beamRadius,beamLength,32,1,true),beamMat);
+   beam.position.copy(spotOrigin).addScaledVector(beamDir,.5);beam.quaternion.setFromUnitVectors(new THREE.Vector3(0,-1,0),beamDir.clone().normalize());beam.castShadow=false;beam.receiveShadow=false;beam.userData.noShadow=true;lamp.add(beam);
+ }
+ const smokeOrigin=new THREE.Object3D();smokeOrigin.position.set(.9,2.57,0);g.add(smokeOrigin);g.userData.smokeOrigin=smokeOrigin;addRunningGear(g);addWheelWellBlocks(g,2.15,0x202326);return g;
+}
+function makeCarriage(color){
+ const g=new THREE.Group(),frame=trainBox(2.25,.22,1.18,0x17191c);frame.position.y=.53;g.add(frame);
+ const body=trainBox(2.1,.88,1.08,color);body.position.y=1.02;g.add(body);
+ // Keep the carriage ends clean and squared-off; the old semicircular end caps
+ // created unwanted quarter-circle bulges at each end of the body.
+ const endTrimMat=new THREE.MeshStandardMaterial({color:0x292c30,metalness:.42,roughness:.48});
+ for(const x of [-1,1]){
+   const endBand=new THREE.Mesh(new THREE.BoxGeometry(.035,.70,1.04),endTrimMat);
+   endBand.position.set(x*1.055,1.02,0);g.add(endBand);
+   for(const side of [-1,1]){
+     const corner=new THREE.Mesh(new THREE.BoxGeometry(.045,.76,.045),new THREE.MeshPhongMaterial({color:0xc49a38,metalness:.66,shininess:85}));
+     corner.position.set(x*1.078,1.02,side*.515);g.add(corner);
+   }
+ }
+ const roof=makePitchedRoof(2.34,1.38,0x111215);roof.position.y=1.34;g.add(roof);
+ const windowMat=new THREE.MeshStandardMaterial({color:0xffdd3a,emissive:0xffb300,emissiveIntensity:1.8,roughness:.22});
+ const carriageTrim=new THREE.MeshPhongMaterial({color:0xc49a38,metalness:.72,shininess:100});
+  for(const side of [-1,1]){for(let wi=0;wi<4;wi++){const x=(wi-1.5)*.46,win=new THREE.Mesh(new THREE.PlaneGeometry(.34,.38),windowMat);win.position.set(x,1.08,side*.546);win.rotation.y=side<0?Math.PI:0;g.add(win);for(const dx of [-.19,.19]){const post=new THREE.Mesh(new THREE.BoxGeometry(.025,.44,.025),carriageTrim);post.position.set(x+dx,1.08,side*.56);g.add(post)}}const lowerLine=new THREE.Mesh(new THREE.BoxGeometry(1.95,.045,.035),carriageTrim);lowerLine.position.set(0,.68,side*.56);g.add(lowerLine);const upperLine=new THREE.Mesh(new THREE.BoxGeometry(1.95,.035,.035),carriageTrim);upperLine.position.set(0,1.36,side*.56);g.add(upperLine)}
+ addRunningGear(g);addWheelWellBlocks(g,2.05,0x25282b);addUnderbodyCubes(g);return g;
+}
+function makeCoalTender(){
+ const g=new THREE.Group(),frame=trainBox(2.25,.22,1.18,0x17191c);frame.position.y=.53;g.add(frame);
+ const coalMat=new THREE.MeshPhongMaterial({color:0x202326,shininess:18,flatShading:true});
+ const metalMat=new THREE.MeshPhongMaterial({color:0x343a3d,metalness:.72,shininess:85});
+ const bed=trainBox(2.08,.13,1.05,0x24282a);bed.position.y=.68;g.add(bed);
+ // Low-sided open hopper keeps the uneven coal load visible from above.
+ for(const side of [-1,1]){
+   const wall=trainBox(2.12,.48,.09,0x252a2d);wall.position.set(0,.96,side*.55);g.add(wall);
+   const topRail=new THREE.Mesh(new THREE.BoxGeometry(2.17,.045,.055),metalMat);topRail.position.set(0,1.205,side*.56);g.add(topRail);
+ }
+ for(const end of [-1,1]){
+   const wall=trainBox(.09,.48,1.08,0x252a2d);wall.position.set(end*1.06,.96,0);g.add(wall);
+   const topRail=new THREE.Mesh(new THREE.BoxGeometry(.055,.045,1.12),metalMat);topRail.position.set(end*1.07,1.205,0);g.add(topRail);
+ }
+ // Faceted coal lumps piled irregularly above the hopper rim.
+ for(let i=0;i<18;i++){
+   const lump=new THREE.Mesh(new THREE.DodecahedronGeometry(.22+((i*7)%5)*.018,0),coalMat);
+   const row=Math.floor(i/6),col=i%6;
+   lump.position.set(-.78+col*.30+(row%2)*.09,1.20+((i*13)%7)*.025,-.31+row*.30);
+   lump.rotation.set(i*.71,i*1.17,i*.43);lump.scale.set(.9+((i*3)%4)*.08,.65+((i*5)%5)*.09,.82+((i*2)%3)*.12);lump.castShadow=true;g.add(lump);
+ }
+ // A pair of small side plates give the tender a recognisable railway profile.
+ for(const side of [-1,1]){const plate=new THREE.Mesh(new THREE.BoxGeometry(.62,.25,.025),metalMat);plate.position.set(0,.91,side*.603);g.add(plate);const band=new THREE.Mesh(new THREE.BoxGeometry(1.72,.035,.035),metalMat);band.position.set(0,.70,side*.60);g.add(band)}
+ addRunningGear(g);addWheelWellBlocks(g,2.05,0x25282b);addUnderbodyCubes(g);return g;
+}
+const engine=makeEngine(),coalTender=makeCoalTender(),car1=makeCarriage(0x9b1d32),car2=makeCarriage(0x1558a6);[engine,coalTender,car1,car2].forEach(unit=>unit.traverse(o=>{if(o.isMesh){const noShadow=o.userData.noShadow===true;o.castShadow=!noShadow;o.receiveShadow=!noShadow}}));scene.add(engine,coalTender,car1,car2);trainUnits.push(engine,coalTender,car1,car2);trainUnits.forEach(unit=>unit.userData.isTrainUnit=true);
+// Couplings join the locomotive, coal tender and both passenger carriages.
+const couplers=[];for(let i=0;i<3;i++){const c=new THREE.Mesh(new THREE.CylinderGeometry(.055,.055,1,10),new THREE.MeshPhongMaterial({color:0xc9a227,metalness:.7}));scene.add(c);c.userData.isTrainUnit=true;couplers.push(c)}hornTargets=trainUnits.concat(couplers);
+const smokeMat=new THREE.MeshBasicMaterial({color:0xe3eaf1,transparent:true,opacity:.25,depthWrite:false,fog:true,toneMapped:false});
+// A larger reusable pool of irregular billowing puffs gives the locomotive a
+// continuous plume without allocating meshes or materials while it runs.
+const smokeGeometry=new THREE.SphereGeometry(1,12,10);
+{
+  const a=smokeGeometry.attributes.position;
+  for(let i=0;i<a.count;i++){
+    const x=a.getX(i),y=a.getY(i),z=a.getZ(i);
+    const n=1+0.078*Math.sin(x*8.1+y*5.7)*Math.sin(z*7.3-y*3.9)+0.032*Math.sin(x*15.0+z*11.0);
+    a.setXYZ(i,x*n,y*n,z*n);
+  }
+  a.needsUpdate=true;smokeGeometry.computeVertexNormals();
+}
+const smokePoolSize=72,smokeBatch=new THREE.InstancedMesh(smokeGeometry,smokeMat,smokePoolSize);smokeBatch.frustumCulled=false;scene.add(smokeBatch);
+const smoke=Array.from({length:smokePoolSize},()=>({active:false,visibleInBatch:false,age:0,duration:2.8,x:0,y:0,z:0,vx:0,vy:1,vz:0,scale:.5,phase:0})),smokeDummy=new THREE.Object3D();
+for(let i=0;i<smoke.length;i++){smokeDummy.position.set(0,-1000,0);smokeDummy.scale.setScalar(.0001);smokeDummy.updateMatrix();smokeBatch.setMatrixAt(i,smokeDummy.matrix)}smokeBatch.instanceMatrix.needsUpdate=true;
+let smokeCursor=0;
+function spawnTrainSmoke(position){
+  let puff=null;
+  for(let n=0;n<smoke.length;n++){const candidate=smoke[(smokeCursor+n)%smoke.length];if(!candidate.active){puff=candidate;smokeCursor=(smokeCursor+n+1)%smoke.length;break;}}
+  if(!puff){puff=smoke[smokeCursor];smokeCursor=(smokeCursor+1)%smoke.length;}
+  puff.active=true;puff.age=0;puff.duration=2.6+Math.random()*.65;
+  puff.x=position.x+(Math.random()-.5)*.18;puff.y=position.y+(Math.random()-.5)*.08;puff.z=position.z+(Math.random()-.5)*.18;
+  puff.vx=(Math.random()-.5)*.28;puff.vy=1.12+Math.random()*.55;puff.vz=(Math.random()-.5)*.28;
+  puff.scale=.43+Math.random()*.24;puff.phase=Math.random()*Math.PI*2;
+}
+function setUnitOnTrack(unit,u){const p=pathPoint(u),tan=tangentAt(u);unit.position.set(p.x,.30,p.z);unit.rotation.y=Math.atan2(tan.x,tan.z)-Math.PI/2;unit.userData.wheelAngle-=.16;unit.userData.wheels.forEach(w=>w.rotation.z=unit.userData.wheelAngle);unit.userData.rods.forEach(r=>{const crankX=Math.cos(unit.userData.wheelAngle)*.10,crankY=Math.sin(unit.userData.wheelAngle)*.10;r.rod.position.x=crankX;r.rod.position.y=.23+crankY;r.rod.rotation.z=Math.sin(unit.userData.wheelAngle)*.045;r.pinA.position.set(-.62+crankX,.23+crankY,r.side*.69);r.pinB.position.set(.62+crankX,.23+crankY,r.side*.69)})}
+// Convert desired metre spacing to curve parameter spacing. Adjacent body ends retain about a 0.5 m gap.
+let engineToCarGap,carToCarGap;function updateTrainSpacing(){engineToCarGap=(2.65/2+2.25/2+.5)/routeLength*Math.PI*2;carToCarGap=(2.25/2+2.25/2+.5)/routeLength*Math.PI*2}updateTrainSpacing();
+function connectUnits(c,a,b){const pa=a.position.clone(),pb=b.position.clone(),mid=pa.clone().add(pb).multiplyScalar(.5),d=pb.clone().sub(pa);c.position.set(mid.x,.56,mid.z);c.scale.y=d.length();c.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize())}
+// Snow
+const count=900,sp=new Float32Array(count*3);for(let i=0;i<count;i++){sp[i*3]=(Math.random()-.5)*45;sp[i*3+1]=Math.random()*26;sp[i*3+2]=(Math.random()-.5)*38}const snowGeo=new THREE.BufferGeometry();snowGeo.setAttribute('position',new THREE.BufferAttribute(sp,3));const snow=new THREE.Points(snowGeo,new THREE.PointsMaterial({color:0xffffff,size:.12,transparent:true,opacity:.85}));scene.add(snow);let snowOn=true;const fireworks=[];function burst(){const arr=new Float32Array(150*3),vel=[];for(let i=0;i<150;i++)vel.push(new THREE.Vector3().randomDirection().multiplyScalar(.08+Math.random()*.2));const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(arr,3));const p=new THREE.Points(g,new THREE.PointsMaterial({color:new THREE.Color().setHSL(Math.random(),1,.6),size:.14,transparent:true}));p.position.set((Math.random()-.5)*14,9+Math.random()*5,-2);scene.add(p);fireworks.push({p,vel,life:100})}
+document.getElementById('snowBtn').onclick=()=>snowOn=!snowOn;document.getElementById('fireBtn').onclick=()=>{burst();setTimeout(burst,250);setTimeout(burst,500)};document.getElementById('resetBtn').onclick=()=>{yaw=0;pitch=.02;dist=23;placeCamera()};const routeBtn=document.getElementById('routeBtn');routeBtn.onclick=()=>{
+  if(routeBtn.disabled)return;
+  routeBtn.disabled=true;routeBtn.textContent='Regenerating…';
+  const totalStart=performance.now(),timings={},metrics=document.getElementById('regenMetrics');
+  const stages=[
+    ['Route',generateRoute],
+    ['Train spacing',updateTrainSpacing],
+    ['Railway clearance index',rebuildRouteSafetySamples],
+    ['Track geometry',buildTrack],
+    ['Present placement',generatePresents],
+    ['Noche Buena displays',generateNocheBuenaDisplays],
+    ['Tree decorations',generateTreeFestivalDecorations],
+    ['Safe pedestrian waypoint cache',rebuildWalkerWaypointCache]
+  ];
+  let stageIndex=0,walkerIndex=0;
+  function finish(){
+    timings.total=+(performance.now()-totalStart).toFixed(2);
+    routeBtn.dataset.lastRegenerationMs=Math.round(timings.total);
+    routeBtn.dataset.regenerationTimings=JSON.stringify(timings);
+    routeBtn.title='Last regeneration (ms): '+Object.entries(timings).map(([k,v])=>k+' '+v).join(' · ');
+    console.info('[Christmas scene] Regeneration timings (ms)',timings);
+    const meshCount={meshes:0,instanced:0,points:0};
+    scene.traverse(o=>{if(o.isInstancedMesh)meshCount.instanced++;else if(o.isMesh)meshCount.meshes++;else if(o.isPoints)meshCount.points++});
+    if(metrics)metrics.textContent='Last regenerate: '+timings.total+' ms · presents '+timings['Present placement']+' ms · track '+timings['Track geometry']+' ms · walkers '+(timings['Pedestrian paths']||0)+' ms · render '+lastDrawCalls+' calls / '+lastTriangles+' tris · '+meshCount.meshes+' meshes + '+meshCount.instanced+' instanced · scale '+renderQuality.scale.toFixed(2)+'x';
+    routeBtn.textContent='Regenerate';routeBtn.disabled=false;
+  }
+  function runNextFrame(){
+    requestAnimationFrame(()=>{
+      try{
+        if(stageIndex<stages.length){
+          const [name,fn]=stages[stageIndex++],t0=performance.now();fn();timings[name]=+(performance.now()-t0).toFixed(2);
+        }else if(walkerIndex<villageWalkers.length){
+          const t0=performance.now(),end=Math.min(walkerIndex+3,villageWalkers.length);
+          refreshWalkerWaypoints(walkerIndex,end);walkerIndex=end;
+          timings['Pedestrian paths']=(timings['Pedestrian paths']||0)+(performance.now()-t0);
+        }else{finish();return;}
+      }catch(err){
+        console.error('Scene regeneration failed:',err);
+        routeBtn.title='Regeneration failed: '+(err?.message||String(err));
+        routeBtn.textContent='Regenerate';routeBtn.disabled=false;return;
+      }
+      runNextFrame();
+    });
+  }
+  runNextFrame();
+};const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();renderer.domElement.onclick=e=>{if(moved)return;mouse.set(e.clientX/innerWidth*2-1,-e.clientY/innerHeight*2+1);ray.setFromCamera(mouse,camera);const hits=ray.intersectObjects(scene.children,true);let o=null;for(const hit of hits){let candidate=hit.object;while(candidate.parent&&!candidate.userData.fact&&!candidate.userData.snowman&&!candidate.userData.present)candidate=candidate.parent;const isInteractive=!!(candidate.userData.fact||candidate.userData.snowman||candidate.userData.present);if(isInteractive){o=candidate;break}if(treeOccluders.includes(hit.object))break}if(!o)return;if(o.userData.snowman)snowman.userData.dance=150;else if(o.userData.present){o.userData.open=!o.userData.open;setPresentJingleState(o,o.userData.open);if(o.userData.open)focusPopup(o.userData.card);else o.userData.card.style.display='none'}else if(o.userData.card){o.userData.open=!o.userData.open;o.userData.card.style.display=o.userData.open?'block':'none';if(o.userData.open)focusPopup(o.userData.card);o.userData.toggleRing.visible=o.userData.open;o.scale.setScalar(o.userData.open?1.32:1);o.material.emissiveIntensity=o.userData.open?3.2:1.15}};
+const clock=new THREE.Clock();let lastPuff=0,previousAnimTime=0;const popupWorld=new THREE.Vector3(),popupForward=new THREE.Vector3(),popupToCamera=new THREE.Vector3();
+let sceneryLodTimer=0,popupUpdateTimer=0,ambientFlickerStep=-1,treeFlickerStep=-1,ornamentUpdateStep=-1;const popupProjected=new THREE.Vector3();
+function setCardVisible(card,visible){const value=visible?'block':'none';if(card.style.display!==value)card.style.display=value;}
+function setCardPosition(card,left,top){const l=Math.round(left),t=Math.round(top);if(card._lastLeft!==l){card.style.left=l+'px';card._lastLeft=l;}if(card._lastTop!==t){card.style.top=t+'px';card._lastTop=t;}}function popupIsInFront(world){popupToCamera.copy(world).sub(camera.position);return popupToCamera.dot(popupForward)>.05}function animate(){requestAnimationFrame(animate);const t=clock.getElapsedTime(),dt=Math.min(.05,Math.max(0,t-previousAnimTime));previousAnimTime=t;updateAdaptiveResolution(dt);camera.updateMatrixWorld();updateWinterVisitors(dt,t);camera.getWorldDirection(popupForward);// Refresh the moving walker shadows every frame to avoid the 4-frame shadow stutter.
+renderer.shadowMap.needsUpdate=true;sceneryLodTimer+=dt;if(sceneryLodTimer>.5){sceneryLodTimer=0;updateSceneryLod();}popupUpdateTimer+=dt;const updatePopups=popupUpdateTimer>=1/30;if(updatePopups)popupUpdateTimer=0;
+  auroraGroup.rotation.y=Math.sin(t*.055)*.012;auroraRibbons.forEach((r,i)=>{r.material.uniforms.uTime.value=t;r.material.uniforms.uOpacity.value=r.userData.auroraBaseOpacity*(.94+Math.sin(t*.22+i*1.15)*.06)});
+  const ambientStep=Math.floor(t*8);if(ambientStep!==ambientFlickerStep){ambientFlickerStep=ambientStep;ambientBulbs.forEach(({mesh,phase})=>{mesh.material.emissiveIntensity=1.25+Math.max(0,Math.sin(t*3.8+phase))*.8});}
+  const waveStep=Math.floor(t*12);
+  if(waveStep!==festiveWaveStep){
+    festiveWaveStep=waveStep;
+    for(let i=0;i<festiveLightRecords.length;i++){
+      const phase=((t*.105-festiveLightRecords[i].wavePhase)%1+1)%1*4,index=Math.floor(phase),blend=phase-index,eased=blend*blend*(3-2*blend);
+      festiveWaveColour.copy(festiveWavePalette[index]).lerp(festiveWavePalette[(index+1)%4],eased);
+      festiveBulbBatch.setColorAt(i,festiveWaveColour);festiveGlowWaveColour.copy(festiveWaveColour).multiplyScalar(.58);festiveGlowBatch.setColorAt(i,festiveGlowWaveColour);
+    }
+    if(festiveBulbBatch.instanceColor)festiveBulbBatch.instanceColor.needsUpdate=true;
+    if(festiveGlowBatch.instanceColor)festiveGlowBatch.instanceColor.needsUpdate=true;
+  }
+  // The small stall garlands use separate meshes; include them in the same
+  // travelling colour wave so every visible village string changes together.
+  const ambientColourStep=Math.floor(t*12);
+  if(ambientColourStep!==ambientWaveStep){
+    ambientWaveStep=ambientColourStep;
+    for(let i=0;i<ambientBulbs.length;i++){
+      const item=ambientBulbs[i],phase=((t*.105-item.phase*.11)%1+1)%1*4,index=Math.floor(phase),blend=phase-index,eased=blend*blend*(3-2*blend);
+      festiveWaveColour.copy(festiveWavePalette[index]).lerp(festiveWavePalette[(index+1)%4],eased);
+      item.mesh.material.color.copy(festiveWaveColour);item.mesh.material.emissive.copy(festiveWaveColour);item.mesh.material.emissiveIntensity=1.45;
+    }
+  }
+  villageSmokeEmitters.forEach(emitter=>{emitter.timer-=dt;if(emitter.timer<=0){spawnVillagePuff(emitter);emitter.timer=.34+Math.random()*.18}});
+  villagePuffBatch.instanceMatrix.clearUpdateRanges();let villagePuffDirty=false;
+  for(let i=0;i<villagePuffs.length;i++){
+    const puff=villagePuffs[i];
+    if(puff.active){
+      puff.age+=dt;const progress=puff.age/puff.life;
+      if(progress>=1)puff.active=false;
+      else{
+        puff.y+=dt*(.43+Math.min(.22,puff.age*.035));
+        puff.x+=puff.drift*dt+Math.sin(t*.72+puff.phase)*dt*.035;
+        puff.z+=puff.driftZ*dt+Math.cos(t*.61+puff.phase)*dt*.03;
+      }
+    }
+    if(puff.active){
+      const progress=puff.age/puff.life,fadeIn=THREE.MathUtils.smoothstep(puff.age,0,.22),fadeOut=1-THREE.MathUtils.smoothstep(progress,.70,1);
+      const scale=puff.scale*(.68+puff.age*.22)*Math.max(.015,fadeIn*fadeOut);
+      villagePuffDummy.position.set(puff.x,puff.y,puff.z);villagePuffDummy.scale.set(scale*.98,scale*1.32,scale*.98);villagePuffDummy.rotation.set(puff.phase*.08,puff.phase+progress*.28,-puff.phase*.05);
+      villagePuffDummy.updateMatrix();villagePuffBatch.setMatrixAt(i,villagePuffDummy.matrix);villagePuffBatch.instanceMatrix.addUpdateRange(i*16,16);puff.visibleInBatch=true;villagePuffDirty=true;
+    }else if(puff.visibleInBatch){
+      villagePuffDummy.position.set(0,-1000,0);villagePuffDummy.scale.setScalar(.0001);villagePuffDummy.rotation.set(0,0,0);villagePuffDummy.updateMatrix();villagePuffBatch.setMatrixAt(i,villagePuffDummy.matrix);villagePuffBatch.instanceMatrix.addUpdateRange(i*16,16);puff.visibleInBatch=false;villagePuffDirty=true;
+    }
+  }
+  if(villagePuffDirty)villagePuffBatch.instanceMatrix.needsUpdate=true;
+  tree.rotation.y=Math.sin(t*.12)*.055;
+  const treeStep=Math.floor(t*12);if(treeStep!==treeFlickerStep){treeFlickerStep=treeStep;const colour=new THREE.Color();for(let i=0;i<bulbs.length;i++){const b=bulbs[i],height01=THREE.MathUtils.clamp((b.position.y-3)/7,0,1),wavePhase=((1-height01-t*.54)%1+1)%1,distance=Math.min(wavePhase,1-wavePhase),pulse=.16+1.34*Math.exp(-Math.pow(distance/.052,2));colour.copy(b.colour).multiplyScalar(pulse);treeBulbMesh.setColorAt(i,colour);}if(treeBulbMesh.instanceColor)treeBulbMesh.instanceColor.needsUpdate=true;}
+  const ornamentStep=Math.floor(t*10);if(ornamentStep!==ornamentUpdateStep){ornamentUpdateStep=ornamentStep;ornaments.forEach((o,i)=>{o.material.emissiveIntensity=o.userData.open?2.8+Math.sin(t*6+i)*.45:1+Math.sin(t*4+i)*.55;if(o.userData.toggleRing?.visible)o.userData.toggleRing.material.opacity=.55+Math.sin(t*5+i)*.25;});}
+  ornaments.forEach(o=>{if(o.userData.toggleRing?.visible){const worldQ=new THREE.Quaternion();o.getWorldQuaternion(worldQ);o.userData.toggleRing.quaternion.copy(worldQ.invert().multiply(camera.quaternion));o.userData.toggleRing.rotateZ(dt*1.7);}});
+  if(updatePopups){labels.forEach(({ball,card})=>{if(!ball.userData.open){setCardVisible(card,false);return;}ball.getWorldPosition(popupWorld);if(!popupIsInFront(popupWorld)){setCardVisible(card,false);return;}popupProjected.copy(popupWorld).project(camera);const sx=(popupProjected.x*.5+.5)*innerWidth,sy=(-popupProjected.y*.5+.5)*innerHeight;setCardVisible(card,true);setCardPosition(card,Math.max(8,Math.min(innerWidth-360,sx)),Math.max(90,Math.min(innerHeight-100,sy)));});}
+  scarfTail.rotation.z=-.12+Math.sin(t*2.7)*.055;topper.rotation.y=t*.45;presentObjects.forEach((p,i)=>{const u=p.userData;if(!u.active){if(u.card.style.display!=='none')u.card.style.display='none';return;}
+    const targetOpen=u.open?1:0,needsTransition=Math.abs(targetOpen-u.openProgress)>.002;
+    if(needsTransition){u.openProgress+=(targetOpen-u.openProgress)*.13;const progress=THREE.MathUtils.smoothstep(u.openProgress,0,1);u.lidPivot.rotation.x=-1.9*progress;u.reveal.visible=progress>.12;u.halo.visible=progress>.12;u.reveal.scale.setScalar(.25+progress*.9);u.halo.scale.setScalar(.35+progress*1.25);u.halo.material.opacity=.08+progress*.3;}
+    if(u.open){p.rotation.y+=((.018)-p.rotation.y)*.08;p.position.y=u.baseY+Math.sin(t*3+i)*.035;}else if(Math.abs(p.rotation.y)>.001||Math.abs(p.position.y-u.baseY)>.001){p.rotation.y*=.92;p.position.y+=(u.baseY-p.position.y)*.25;}
+    if(updatePopups&&u.open&&u.openProgress>.35){p.getWorldPosition(popupWorld);popupWorld.y+=.95;if(!popupIsInFront(popupWorld)){setCardVisible(u.card,false);}else{popupProjected.copy(popupWorld).project(camera);const sx=(popupProjected.x*.5+.5)*innerWidth,sy=(-popupProjected.y*.5+.5)*innerHeight;const margin=Math.min(160,innerWidth*.5-8);setCardVisible(u.card,true);setCardPosition(u.card,Math.max(margin,Math.min(innerWidth-margin,sx)),Math.max(80,Math.min(innerHeight-80,sy)));}}
+    else if((!u.open||u.openProgress<=.35)&&u.card.style.display!=='none')u.card.style.display='none';
+  });backgroundParols.forEach((p,i)=>p.rotation.y=Math.sin(t*.35+i)*.18);if(snowOn){snow.visible=true;const a=snow.geometry.attributes.position.array;for(let i=0;i<count;i++){a[i*3+1]-=.04;if(a[i*3+1]<0)a[i*3+1]=26}snow.geometry.attributes.position.needsUpdate=true}else snow.visible=false;if(snowman.userData.dance>0){snowman.rotation.y+=.13;snowman.rotation.z=Math.sin(t*9)*.07;snowman.position.y=1.15+Math.abs(Math.sin(t*9))*.8;snowman.userData.dance--}else{snowman.rotation.y*=.9;snowman.rotation.z*=.88;snowman.position.y+=(1.15-snowman.position.y)*.15}
+// Lemniscate figure-eight train path
+const s=t*.19;setUnitOnTrack(engine,s);setUnitOnTrack(coalTender,s-engineToCarGap);setUnitOnTrack(car1,s-engineToCarGap-carToCarGap);setUnitOnTrack(car2,s-engineToCarGap-carToCarGap*2);connectUnits(couplers[0],engine,coalTender);connectUnits(couplers[1],coalTender,car1);connectUnits(couplers[2],car1,car2);if(t-lastPuff>.075){const wp=new THREE.Vector3();engine.userData.smokeOrigin.getWorldPosition(wp);spawnTrainSmoke(wp);lastPuff=t}
+  smokeBatch.instanceMatrix.clearUpdateRanges();let smokeDirty=false;
+  for(let i=0;i<smoke.length;i++){
+    const q=smoke[i];
+    if(q.active){q.age+=dt;const progress=q.age/q.duration;if(progress>=1)q.active=false;else{q.x+=q.vx*dt+Math.sin(t*1.35+q.phase)*dt*.055;q.y+=q.vy*dt;q.z+=q.vz*dt+Math.cos(t*1.12+q.phase)*dt*.035;q.vx*=1.0-dt*.10;q.vz*=1.0-dt*.10;q.vy*=1.0-dt*.045;}}
+    if(q.active){const progress=q.age/q.duration,fadeIn=THREE.MathUtils.smoothstep(progress,0,.10),fadeOut=1-THREE.MathUtils.smoothstep(progress,.72,1),envelope=Math.max(.015,fadeIn*fadeOut),growth=q.scale*(.88+progress*1.78);smokeDummy.position.set(q.x,q.y,q.z);smokeDummy.scale.set(growth*(.88+progress*.30)*envelope,growth*(1.0+progress*.58)*envelope,growth*(.88+progress*.30)*envelope);smokeDummy.rotation.set(progress*.12,q.phase+progress*.45,-progress*.08);smokeDummy.updateMatrix();smokeBatch.setMatrixAt(i,smokeDummy.matrix);smokeBatch.instanceMatrix.addUpdateRange(i*16,16);q.visibleInBatch=true;smokeDirty=true;}
+    else if(q.visibleInBatch){smokeDummy.position.set(0,-1000,0);smokeDummy.scale.setScalar(.0001);smokeDummy.rotation.set(0,0,0);smokeDummy.updateMatrix();smokeBatch.setMatrixAt(i,smokeDummy.matrix);smokeBatch.instanceMatrix.addUpdateRange(i*16,16);q.visibleInBatch=false;smokeDirty=true;}
+  }
+  if(smokeDirty)smokeBatch.instanceMatrix.needsUpdate=true;fireworks.forEach((f,fi)=>{const a=f.p.geometry.attributes.position.array;f.vel.forEach((v,i)=>{a[i*3]+=v.x;a[i*3+1]+=v.y;a[i*3+2]+=v.z;v.y-=.003});f.p.geometry.attributes.position.needsUpdate=true;f.p.material.opacity=f.life/100;if(--f.life<=0){scene.remove(f.p);fireworks.splice(fi,1)}});renderer.render(scene,camera);lastDrawCalls=renderer.info.render.calls;lastTriangles=renderer.info.render.triangles}status.style.display='none';animate();addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)})}catch(err){console.error(err);status.innerHTML='The scene could not start.<br><small>'+err.message+'</small>'}})();</script></body></html>

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Trees Around the World</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --night: #0c1322;
+    --night-2: #131d33;
+    --line: rgba(246, 241, 231, .12);
+    --ink: #f6f1e7;
+    --ink-soft: #b4bdd0;
+    --gold: #e9bc55;
+    --gold-hi: #f4cf75;
+    --on-gold: #1d1608;
+    --display: "Fraunces", Georgia, serif;
+    --ui: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --ease: cubic-bezier(.16, 1, .3, 1);
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: var(--night); color: var(--ink); font: 500 18px/1.3 var(--ui); overflow: hidden; }
+  ::selection { background: var(--gold); color: var(--on-gold); }
+  body { display: grid; grid-template-rows: 1fr auto; }
+  iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+
+  footer {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(16rem, 1fr) auto auto auto;
+    grid-template-areas: "now picker clock transport";
+    align-items: center;
+    gap: 1.25rem 2rem;
+    padding: 1.1rem 2rem;
+    background: linear-gradient(180deg, var(--night-2), var(--night));
+    border-top: 1px solid var(--line);
+  }
+  #progress {
+    position: absolute; inset: -1px 0 auto 0; height: 4px;
+    background: var(--gold);
+    transform-origin: left; transform: scaleX(0);
+    transition: transform 1s linear, opacity .4s;
+  }
+  footer.paused #progress { opacity: .35; }
+
+  #now { grid-area: now; min-width: 0; }
+  #now h1 {
+    font: 600 2rem/1.1 var(--display); font-variation-settings: "opsz" 72;
+    letter-spacing: -.01em;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  #now p { margin-top: .3rem; color: var(--ink-soft); font-size: 1.05rem; }
+  #now.enter { animation: enter .6s var(--ease); }
+  @keyframes enter { from { opacity: 0; transform: translateY(6px); } }
+
+  #picker { grid-area: picker; display: flex; gap: .5rem; }
+  .chip {
+    display: flex; align-items: center; gap: .6rem;
+    max-width: 15rem; height: 3rem; padding: 0 1rem 0 .45rem;
+    font: 600 1rem var(--ui); color: var(--ink);
+    background: rgba(246, 241, 231, .05);
+    border: 1px solid var(--line); border-radius: 999px;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .15s var(--ease);
+  }
+  .chip span:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .chip .n {
+    flex: none; display: grid; place-items: center;
+    width: 2.1rem; height: 2.1rem; border-radius: 50%;
+    font: 700 .95rem var(--ui); color: var(--gold);
+    border: 1.5px solid currentColor;
+  }
+  .chip:hover { background: rgba(246, 241, 231, .1); border-color: rgba(246, 241, 231, .25); }
+  .chip[aria-current="true"] { background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+  .chip[aria-current="true"] .n { color: var(--on-gold); background: rgba(29, 22, 8, .1); }
+
+  #clock { grid-area: clock; text-align: right; min-width: 8.5rem; }
+  #clock b { display: block; font: 600 2rem/1 var(--display); font-variant-numeric: tabular-nums; }
+  #clock span { display: block; margin-top: .35rem; color: var(--ink-soft); font-size: .95rem; }
+  footer.paused #clock b { color: var(--gold); }
+
+  #transport { grid-area: transport; display: flex; align-items: center; gap: .5rem; }
+  .icon {
+    display: grid; place-items: center;
+    width: 3.25rem; height: 3.25rem; padding: 0;
+    color: var(--ink); background: transparent;
+    border: 1px solid var(--line); border-radius: 50%;
+    cursor: pointer;
+    transition: background .2s, border-color .2s, transform .15s var(--ease);
+  }
+  .icon:hover { background: rgba(246, 241, 231, .1); border-color: rgba(246, 241, 231, .25); }
+  .icon svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  #play { width: 4rem; height: 4rem; background: var(--gold); border-color: var(--gold); color: var(--on-gold); }
+  #play:hover { background: var(--gold-hi); }
+  #play svg { width: 1.75rem; height: 1.75rem; fill: currentColor; stroke: none; }
+  #full { margin-left: .75rem; border-radius: 14px; }
+  .chip:active, .icon:active { transform: scale(.96); }
+  button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 2200px) {
+    footer { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "now clock transport" "picker picker picker"; }
+    #picker { padding-top: 1rem; border-top: 1px solid var(--line); }
+    .chip { flex: 1 1 0; max-width: none; min-width: 0; }
+  }
+  @media (max-width: 760px) {
+    footer { grid-template-columns: 1fr auto; grid-template-areas: "now now" "clock transport" "picker picker"; padding: 1rem; }
+    #clock { text-align: left; }
+    #picker { flex-wrap: wrap; }
+    .chip { flex-basis: calc(50% - .25rem); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<iframe id="stage" title="Student project" allow="autoplay"></iframe>
+<footer>
+  <div id="progress"></div>
+  <div id="now"><h1></h1><p></p></div>
+  <nav id="picker" aria-label="Choose a project"></nav>
+  <div id="clock" aria-live="polite"><b></b><span></span></div>
+  <div id="transport">
+    <button class="icon" id="prev" aria-label="Previous project" title="Previous (←)">
+      <svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>
+    </button>
+    <button class="icon" id="play" aria-label="Pause rotation" title="Pause / play (Space)">
+      <svg viewBox="0 0 24 24" id="ico-pause"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+      <svg viewBox="0 0 24 24" id="ico-play" hidden><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>
+    </button>
+    <button class="icon" id="next" aria-label="Next project" title="Next (→)">
+      <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    </button>
+    <button class="icon" id="full" aria-label="Full screen" title="Full screen (F)">
+      <svg viewBox="0 0 24 24" id="ico-enter"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+      <svg viewBox="0 0 24 24" id="ico-exit" hidden><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+    </button>
+  </div>
+</footer>
+<script>
+// Add a line here for each new student file (file name must match exactly).
+const PROJECTS = [
+  { file: "germany.html", title: "Tannenbaum Traditions",        place: "Germany",     by: "" },
+  { file: "philippines-pasko.html", title: "Maligayang Pasko",             place: "Philippines", by: "" },
+  { file: "philippines-tree.html", title: "A Philippine Christmas Tree",  place: "Philippines", by: "Zac Freshwater" },
+  { file: "philippines-infographic.html", title: "Christmas in the Philippines", place: "Philippines", by: "" },
+];
+
+const SECONDS = 60 * (+new URLSearchParams(location.search).get("min") || 20); // e.g. index.html?min=5
+// Pause while someone is using a project. If the page can see inside the project (served from a
+// local web server), rotation resumes 1 min after the last touch. Opened as a plain file, the
+// browser only reveals the first click into a project, so it holds for 5 min after that click.
+const IDLE_RESUME = 60;
+const CLICK_RESUME = 300;
+
+const $ = id => document.getElementById(id);
+const foot = document.querySelector("footer");
+const fmt = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
+let i = 0, playing = true, left = SECONDS, held = 0, canSeeInside = false;
+
+function activity(sec) { if (sec > held) { held = sec; draw(); } }
+
+$("stage").addEventListener("load", () => {
+  const doc = $("stage").contentDocument; // null when the browser keeps the project sealed off
+  canSeeInside = !!doc;
+  if (doc) ["pointerdown", "pointermove", "keydown", "wheel", "touchstart"].forEach(t =>
+    doc.addEventListener(t, () => activity(IDLE_RESUME), { capture: true, passive: true }));
+});
+
+PROJECTS.forEach((p, n) => {
+  const b = document.createElement("button");
+  b.className = "chip";
+  b.title = p.title;
+  const num = document.createElement("span"); num.className = "n"; num.textContent = n + 1;
+  const txt = document.createElement("span"); txt.textContent = p.title;
+  b.append(num, txt);
+  b.onclick = () => show(n);
+  $("picker").append(b);
+});
+
+function show(n) {
+  i = (n + PROJECTS.length) % PROJECTS.length;
+  const p = PROJECTS[i];
+  $("stage").src = encodeURI(p.file);
+  $("now").querySelector("h1").textContent = p.title;
+  $("now").querySelector("p").textContent = [p.place, p.by && "by " + p.by].filter(Boolean).join(" · ");
+  $("now").classList.remove("enter"); void $("now").offsetWidth; $("now").classList.add("enter");
+  [...$("picker").children].forEach((b, k) => b.setAttribute("aria-current", k === i));
+  left = SECONDS;
+  held = 0;
+  draw();
+}
+
+function draw() {
+  const inUse = playing && held > 0;
+  foot.classList.toggle("paused", !playing || inUse);
+  $("clock").querySelector("b").textContent = playing && !inUse ? fmt(left) : "Paused";
+  $("clock").querySelector("span").textContent =
+    !playing ? "Press play to continue"
+    : inUse ? `In use · resumes in ${fmt(held)}`
+    : `until ${PROJECTS[(i + 1) % PROJECTS.length].title}`;
+  $("progress").style.transform = `scaleX(${1 - left / SECONDS})`;
+  $("ico-pause").hidden = !playing;
+  $("ico-play").hidden = playing;
+  $("play").setAttribute("aria-label", playing ? "Pause rotation" : "Play rotation");
+}
+
+setInterval(() => {
+  if (!playing) return;
+  if (held > 0) { held--; draw(); return; }
+  if (--left <= 0) show(i + 1); else draw();
+}, 1000);
+
+window.addEventListener("blur", () => setTimeout(() => {
+  if (document.activeElement === $("stage")) activity(canSeeInside ? IDLE_RESUME : CLICK_RESUME);
+}));
+
+$("prev").onclick = () => show(i - 1);
+$("next").onclick = () => show(i + 1);
+$("play").onclick = () => { playing = !playing; draw(); };
+$("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener("fullscreenchange", () => {
+  const fs = !!document.fullscreenElement;
+  $("ico-enter").hidden = fs; $("ico-exit").hidden = !fs;
+  $("full").setAttribute("aria-label", fs ? "Exit full screen" : "Full screen");
+});
+
+addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") show(i + 1);
+  else if (e.key === "ArrowLeft") show(i - 1);
+  else if (e.key === " ") { e.preventDefault(); $("play").click(); }
+  else if (e.key.toLowerCase() === "f") $("full").click();
+  else if (PROJECTS[e.key - 1]) show(e.key - 1);
+});
+
+show(0);
+</script>
+</body>
+</html>
