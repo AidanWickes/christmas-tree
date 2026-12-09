@@ -329,6 +329,8 @@ const TUNES=[
  {n:'Wish',beat:.42,bpb:3,pre:1,m:[[2,1],[7,1],[7,.5],[9,.5],[7,.5],[6,.5],[4,1],[4,1],[4,1],[9,1],[9,.5],[11,.5],[9,.5],[7,.5],[6,1],[2,1],[2,1],[11,1],[11,.5],[12,.5],[11,.5],[9,.5],[7,1],[4,1],[2,.5],[2,.5],[4,1],[9,1],[6,1],[7,2]],h:[...'GCDDGCDG'].map(c=>RT[c])},
  {n:'Jingle Bells',beat:.36,bpb:4,pre:0,get m(){return SONG.map(([s,d])=>[12+s,d])},h:[...'CCCGFCGC'].map(c=>RT[c])}];
 let musOn=true,musOut,musT,tuneI=0;
+/* music levels, matched to the other trees (about -21 dB average): music box was .6 (about -32 dB), carol was .9 (about -7 dB) */
+const MUS_VOL=1.8,CAROL_VOL=.18;
 const hz=s=>261.63*Math.pow(2,s/12);
 function bell(f,at,d,v){tone(f,at,d,v,'sine',musOut);tone(f*2,at,d*.5,v*.35,'sine',musOut);tone(f*3.01,at,d*.2,v*.15,'sine',musOut)}
 function playTune(){if(!musOn||!ac||!musOut)return;const T=TUNES[tuneI++%TUNES.length],b=T.beat,t0=ac.currentTime+.15;let at=t0+T.pre*b,tot=T.pre;
@@ -337,7 +339,7 @@ function playTune(){if(!musOn||!ac||!musOut)return;const T=TUNES[tuneI++%TUNES.l
  if(T.n==='Jingle Bells')for(let i=0;i<tot;i++)noise(t0+i*b,.06,.03,'highpass',6500,1,musOut);
  musT=setTimeout(playTune,(tot*b+2.2)*1000)}
 function updMus(){$('bMus').setAttribute('aria-pressed',musOn);$('bMus').textContent=musOn?'Music on':'Music off'}
-function startMusic(){if(!audio())return;musOn=true;clearTimeout(musT);if(musOut)musOut.disconnect();musOut=ac.createGain();musOut.gain.value=.6;musOut.connect(ac.destination);tuneI=0;playTune();updMus()}
+function startMusic(){if(!audio())return;musOn=true;clearTimeout(musT);if(musOut)musOut.disconnect();musOut=ac.createGain();musOut.gain.value=MUS_VOL;musOut.connect(ac.destination);tuneI=0;playTune();updMus()}
 function toggleMusic(){if(musOn&&musOut){musOn=false;clearTimeout(musT);musOut.disconnect();musOut=null;updMus()}else startMusic()}
 function firstGesture(e){if(e.target&&e.target.id==='bMus')return;removeEventListener('pointerdown',firstGesture);removeEventListener('keydown',firstGesture);if(musOn&&!musOut)startMusic()}
 addEventListener('pointerdown',firstGesture);addEventListener('keydown',firstGesture);
@@ -358,12 +360,12 @@ function voice(f,at,d,v,out,vol){const o=ac.createOscillator(),g=ac.createGain()
 /* Jingle Bells chorus (James Lord Pierpont, 1857, public domain): [semitones from C5, beats, vowel] */
 const SONG=[[4,1,'i'],[4,1,'e'],[4,2,'e'],[4,1,'i'],[4,1,'e'],[4,2,'e'],[4,1,'i'],[7,1,'e'],[0,1.5,'o'],[2,.5,'u'],[4,4,'e'],[5,1,'o'],[5,1,'a'],[5,1.5,'a'],[5,.5,'i'],[5,1,'i'],[4,1,'u'],[4,1,'a'],[4,.5,'i'],[4,.5,'a'],[7,1,'a'],[7,1,'o'],[5,1,'o'],[2,1,'e'],[0,4,'e']];
 const LYRICS='Jingle bells, jingle bells, jingle all the way! Oh what fun it is to ride in a one-horse open sleigh!';
-function toggleSong(){playing=!playing;if(musOut)musOut.gain.value=playing?.15:.6;$('bSing').setAttribute('aria-pressed',playing);$('bSing').textContent=playing?'Stop carol':'Play carol';clearTimeout(songTimer);if(songOut){songOut.disconnect();songOut=null}
+function toggleSong(){playing=!playing;if(musOut)musOut.gain.value=playing?MUS_VOL/4:MUS_VOL;$('bSing').setAttribute('aria-pressed',playing);$('bSing').textContent=playing?'Stop carol':'Play carol';clearTimeout(songTimer);if(songOut){songOut.disconnect();songOut=null}
  if(!playing||!audio())return;$('ct').textContent='Jingle Bells';$('cp').textContent='🎶 '+LYRICS+' 🎶';$('card').hidden=false;
- songOut=ac.createGain();songOut.gain.value=.9;songOut.connect(ac.destination);
+ songOut=ac.createGain();songOut.gain.value=CAROL_VOL;songOut.connect(ac.destination);
  (function loop(){let at=ac.currentTime+.1;const beat=.3;
   for(const[s,d,v]of SONG){const f=523.25*Math.pow(2,s/12);[[f,1.5],[f*1.004,1.1],[f/2,1.6]].forEach(([ff,g])=>voice(ff,at,d*beat*.92,v,songOut,g));noise(at,.05,.05,'highpass',6000,1,songOut);at+=d*beat}
-  songTimer=setTimeout(loop,(at-ac.currentTime+.9)*1000)})()}
+  songTimer=setTimeout(toggleSong,(at-ac.currentTime+.9)*1000)})()}
 function ringBells(){swing=now;if(!audio())return;for(let i=0;i<4;i++){const at=ac.currentTime+i*.75;for(const[f,v]of[[392,.16],[784,.07],[1175,.04]])tone(f,at,1.6,v,'sine')}}
 function sfxBoom(){if(!ac)return;const at=ac.currentTime+.15,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(500,at-.15);o.frequency.exponentialRampToValueAtTime(1800,at);g.gain.setValueAtTime(.05,at-.15);g.gain.linearRampToValueAtTime(0,at);o.connect(g);g.connect(ac.destination);o.start(at-.15);o.stop(at+.01);noise(at,1.4,.5,'lowpass',180);for(let i=0;i<7;i++)noise(at+.05+Math.random()*.8,.05,.1,'highpass',3500)}
 function sfx(t){if(!audio())return;const at=ac.currentTime+.02;

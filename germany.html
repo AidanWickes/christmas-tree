@@ -1166,6 +1166,7 @@ const strike = () => { noise(0.18, 'bandpass', 3800, 0.25); const ctx = audio();
 // O Tannenbaum, first phrase: [midi note, beats]
 const TUNE = [[74, 1], [79, 0.75], [79, 0.25], [79, 1.5], [81, 0.5], [83, 0.75], [83, 0.25], [83, 1.5], [83, 0.5], [81, 0.5], [83, 0.5], [84, 1], [78, 1], [81, 1], [79, 2]];
 const BEAT = 0.42;
+const TUNE_VOL = 0.44; // music level, matched to the other trees (was 0.22, about -27 dB; now about -21 dB)
 const PENTA = [72, 74, 76, 79, 81, 84, 86];
 
 // ---------- UI + interactions ----------
@@ -1269,7 +1270,7 @@ function playStar() {
   const at = wp.clone();
   for (const [m, len] of TUNE) {
     const offset = beats * BEAT;
-    if (ctx) bell(midi(m), t0 + offset, 0.22);
+    if (ctx) bell(midi(m), t0 + offset, TUNE_VOL);
     setTimeout(() => {
       U.uFlash.value = 1;
       burst(at, 22, { colors: [GOLD, SPARK], speed: 2.2, up: 0.3, gravity: 1.2, life: 1.4, size: 0.08, spread: 0.2 });

@@ -1549,7 +1549,9 @@ var audioCtx = null, hornBusy = false, christmasMusicStarted = false;
    The player is kept off-screen (not display:none) so YouTube can initialise it.
    Playback is started from the first real visitor gesture to satisfy browser policy. */
 var musicOn = true, ytFrame = null, ytPlaying = false, synth = null;
-function ytCmd(fn){ if (ytFrame && ytFrame.contentWindow) ytFrame.contentWindow.postMessage(JSON.stringify({event:"command", func:fn, args:""}), "*"); }
+/* music levels, matched to the other trees (about -21 dB average) */
+var SYNTH_VOL = 0.4, YT_VOL = 35; /* synth was about -13 dB; YouTube was at full volume */
+function ytCmd(fn, args){ if (ytFrame && ytFrame.contentWindow) ytFrame.contentWindow.postMessage(JSON.stringify({event:"command", func:fn, args:args || ""}), "*"); }
 function synthLevel(){ if (synth) synth.out.gain.setTargetAtTime(musicOn && !ytPlaying ? 0.9 : 0, audioCtx.currentTime, 0.4); }
 window.addEventListener("message", function(e){
   if (!ytFrame || e.source !== ytFrame.contentWindow) return;
@@ -1571,7 +1573,7 @@ function startChristmasMusic(){
   ytFrame.style.cssText = "position:fixed;left:-220px;top:0;width:200px;height:200px;border:0;opacity:0.001;pointer-events:none;z-index:-1;";
   ytFrame.onload = function(){
     ytFrame.contentWindow.postMessage(JSON.stringify({event:"listening", id:1, channel:"widget"}), "*");
-    [800, 2000, 4000].forEach(function(ms){ setTimeout(function(){ if (!ytPlaying){ ytCmd("unMute"); ytCmd("playVideo"); } }, ms); });
+    [800, 2000, 4000].forEach(function(ms){ setTimeout(function(){ if (!ytPlaying){ ytCmd("unMute"); ytCmd("setVolume", [YT_VOL]); ytCmd("playVideo"); } }, ms); });
   };
   ytFrame.src = "https://www.youtube.com/embed/ppsWSYth0rE?autoplay=1&controls=0&start=5&loop=1&playlist=ppsWSYth0rE&playsinline=1&rel=0&enablejsapi=1&origin=" + encodeURIComponent(location.origin);
   document.body.appendChild(ytFrame);
@@ -1580,7 +1582,7 @@ function startSynth(){
   var c = ensureAudio();
   if (synth) return;
   var out = c.createGain(); out.gain.value = musicOn ? 0.9 : 0;
-  var comp = c.createDynamicsCompressor(); out.connect(comp); comp.connect(c.destination);
+  var comp = c.createDynamicsCompressor(); out.connect(comp); var lvl = c.createGain(); lvl.gain.value = SYNTH_VOL; comp.connect(lvl); lvl.connect(c.destination);
   /* generated hall reverb */
   var len = c.sampleRate * 2.8 | 0, ir = c.createBuffer(2, len, c.sampleRate);
   for (var ch = 0; ch < 2; ch++){ var d = ir.getChannelData(ch); for (var i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2.6); }

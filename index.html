@@ -156,11 +156,12 @@ const SECONDS = 60 * (+new URLSearchParams(location.search).get("min") || 20); /
 // browser only reveals the first click into a project, so it holds for 5 min after that click.
 const IDLE_RESUME = 60;
 const CLICK_RESUME = 300;
+const PAUSE_RESUME = 300; // pause button: rotation restarts by itself after 5 min
 
 const $ = id => document.getElementById(id);
 const foot = document.querySelector("footer");
 const fmt = t => `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`;
-let i = 0, playing = true, left = SECONDS, held = 0, canSeeInside = false;
+let i = 0, playing = true, left = SECONDS, held = 0, canSeeInside = false, resumeIn = 0;
 
 function activity(sec) { if (sec > held) { held = sec; draw(); } }
 
@@ -200,7 +201,7 @@ function draw() {
   foot.classList.toggle("paused", !playing || inUse);
   $("clock").querySelector("b").textContent = playing && !inUse ? fmt(left) : "Paused";
   $("clock").querySelector("span").textContent =
-    !playing ? "Press play to continue"
+    !playing ? `Resumes in ${fmt(resumeIn)}`
     : inUse ? `In use · resumes in ${fmt(held)}`
     : `until ${PROJECTS[(i + 1) % PROJECTS.length].title}`;
   $("progress").style.transform = `scaleX(${1 - left / SECONDS})`;
@@ -210,7 +211,7 @@ function draw() {
 }
 
 setInterval(() => {
-  if (!playing) return;
+  if (!playing) { if (--resumeIn <= 0) playing = true; draw(); return; }
   if (held > 0) { held--; draw(); return; }
   if (--left <= 0) show(i + 1); else draw();
 }, 1000);
@@ -221,7 +222,7 @@ window.addEventListener("blur", () => setTimeout(() => {
 
 $("prev").onclick = () => show(i - 1);
 $("next").onclick = () => show(i + 1);
-$("play").onclick = () => { playing = !playing; draw(); };
+$("play").onclick = () => { playing = !playing; resumeIn = PAUSE_RESUME; draw(); };
 $("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.addEventListener("fullscreenchange", () => {
   const fs = !!document.fullscreenElement;
